@@ -100,7 +100,10 @@ It works, but it is plain and hard to use. Make it as neat as a first-class prod
 It runs on the owner's Enyo 1.0. Only the name and the character change to suit the company. Study how it works on chanrainigeria (src/lib/ai.ts, src/lib/enyo.ts, src/app/api/enyo/route.ts, src/components/site/Enyo.tsx, src/lib/assistant.ts) and write it again cleanly for this site. Do not change that repository.
 
 ## 16. Connection
-- [ ] The same server settings: ENYO_LLM_BASE_URL, ENYO_LLM_API_KEY, ENYO_LLM_MODEL, ENYO_LLM_FAST_MODEL, with the same fallback models and time limits. Add them, empty, to .env.example. The key stays on the server and never reaches the browser, the admin or the repository.
+- [ ] Enyo 1.0 now runs on Claude, by the owner's decision: Claude only, no Groq and no other provider. Use Anthropic's own Messages API (https://api.anthropic.com/v1/messages), not the OpenAI-style address, with streaming, tool use and prompt caching for the fixed instructions and site content. Read the current documentation on docs.claude.com before writing this part.
+- [ ] Server settings: ENYO_LLM_API_KEY, ENYO_LLM_MODEL (claude-sonnet-5-6: harder questions and the staff helper), ENYO_LLM_FAST_MODEL (claude-haiku-5-5: visitors' usual questions). If one model fails, try the other, then the basic mode. Add them, empty, to .env.example. The key stays on the server and never reaches the browser, the admin or the repository.
+- [ ] Costs under control: short answers, only the relevant site content sent, a limit per visitor and a monthly limit set in the admin, with the month's use shown there. At the limit it changes to the basic mode.
+- [ ] The visitor never sees which AI company or model is behind it. If asked, it says that it is the AI assistant of Afri Ventures, and never claims to be a person.
 - [ ] Without a key, or if the service is down, it still helps in a basic mode: finds the right page and takes a message. It never shows an error to a visitor.
 - [ ] A "Test connection" button in the admin says in plain words what is wrong.
 
