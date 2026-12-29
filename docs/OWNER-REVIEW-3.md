@@ -13,8 +13,8 @@ These points replace anything different in the earlier lists. Tick each line aft
 - [x] On phones the lines and arrows were moved to the top of the picture. Move them back to the bottom of the opening, below the buttons, with the design they have now. They stay clear of the figure cards that rise over the opening. The cookie panel may cover them until the visitor answers it.
 
 ## 3. Corporate video
-- [ ] Put the cover back as it was before: the photograph of the Sagamu plant (pictures.sagamuPlant) with the large play button, the title and the length. No globe, lines or specks on it.
-- [ ] Keep this, the owner likes it: any "Watch our corporate video" button plays the video at once, without going to a section.
+- [x] Put the cover back as it was before: the photograph of the Sagamu plant (pictures.sagamuPlant) with the large play button, the title and the length. No globe, lines or specks on it.
+- [x] Keep this, the owner likes it: any "Watch our corporate video" button plays the video at once, without going to a section.
 
 ## 4. "Touching Lives Across Africa" in the footer
 - [ ] Bring the globe here, on every page. In the band above the footer: the words on the left, and the upper part of a slowly turning globe on the right, rising from the lower edge, facing Africa. On phones the globe rises behind the words, faint enough for them to stay easy to read.

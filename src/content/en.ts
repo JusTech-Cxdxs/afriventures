@@ -46,7 +46,7 @@ export const en: SiteContent = {
     length: "7 minutes",
     playLabel: "Play the corporate video",
     closeLabel: "Close",
-    poster: { src: "/images/film-poster.jpg", alt: "" },
+    poster: pictures.sagamuPlant,
   },
   brands: [
     { id: "soueast", name: "Soueast", picture: { src: "/brands/soueast.jpg", alt: "A green Soueast S09 SUV" }, film: "/brands/soueast.mp4", text: "The S05, S06, S07 and S09 SUVs, in Nigeria since April 2026. The S07 has been assembled in Isolo since 20 October 2026.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
@@ -407,7 +407,7 @@ export const en: SiteContent = {
       eyebrow: "About us",
       title: "Over 165 Years of Innovation. A Future of Opportunity.",
       text: "Transforming lives across the continent.",
-      picture: { src: "/images/film-poster.jpg", alt: "Afri Ventures" },
+      picture: pictures.sagamuPlant,
       more: { label: "Read our story", href: "/about" },
     },
     impact: {
