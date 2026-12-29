@@ -95,6 +95,10 @@ export type ContentPage = {
   contact: { title: string; text: string; link: Link };
 };
 
+export type LegalPage = { slug: string; title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
+
+export type Article = { slug: string; title: string; date: string; summary: string; text: string[]; picture?: Picture };
+
 export type SiteContent = {
   brands: Brand[];
   businessPages: ContentPage[];
@@ -107,7 +111,16 @@ export type SiteContent = {
     picture: Picture;
     teams: { id: string; who: string; text: string }[];
   };
-  privacyPage: { title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
+  legalPages: LegalPage[];
+  news: {
+    title: string;
+    description: string;
+    back: string;
+    /** Newest first. While empty, News is not linked anywhere and its pages do not exist. */
+    articles: Article[];
+  };
+  theme: { label: string; light: string; dark: string; system: string };
+  cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
@@ -119,6 +132,8 @@ export type SiteContent = {
     esg: Link;
     careers: Link;
     contact: Link;
+    /** News, once there is an article */
+    more: Link[];
     contactButton: Link;
     home: string;
     menu: string;
@@ -133,7 +148,8 @@ export type SiteContent = {
     contactHeading: string;
     businesses: Link[];
     company: Link[];
-    privacy: Link;
+    legal: Link[];
+    top: string;
     copyright: string;
   };
   home: {

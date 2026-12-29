@@ -1,7 +1,7 @@
 import { pictures as p } from "./pictures";
 import type { ContentPage, SiteContent } from "./types";
 
-// About, ESG, Careers, Contact and Privacy. Company facts come from the approved content and the film.
+// About, ESG, Careers and Contact. Company facts come from the approved content and the film.
 
 export const companyPages: ContentPage[] = [
   {
@@ -188,36 +188,5 @@ export const contactPage: SiteContent["contactPage"] = {
     { id: "other-ventures", who: "Other Ventures", text: "Industrial chemicals, healthcare and insurance." },
     { id: "careers", who: "Job seekers", text: "Send your CV." },
     { id: "media", who: "Journalists", text: "Ask us for information." },
-  ],
-};
-
-export const privacyPage: SiteContent["privacyPage"] = {
-  title: "Privacy",
-  description: "How this website treats information about its visitors.",
-  updated: "Last updated December 2026",
-  sections: [
-    {
-      title: "What this website collects",
-      text: [
-        "This website sets no cookies, runs no advertising or tracking tools and has no sign-up for visitors.",
-        "As with any website, the servers that deliver it record technical details of each request, such as the address of your connection, the page asked for and the time. These records are used to keep the site running and secure.",
-      ],
-    },
-    {
-      title: "When you write to us",
-      text: [
-        "If you email us, we receive your email address and whatever you choose to tell us. We use it to answer you and to pass your message to the right team.",
-      ],
-    },
-    {
-      title: "Films and other websites",
-      text: [
-        "Our corporate film is fetched from a separate server only when you press play. Links to our brand websites take you to sites with their own privacy terms.",
-      ],
-    },
-    {
-      title: "Your choices",
-      text: ["You may ask what we hold about you, ask us to correct it or ask us to delete it. Write to africa@afriventures.com."],
-    },
   ],
 };

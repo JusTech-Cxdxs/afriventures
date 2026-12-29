@@ -1,0 +1,10 @@
+.article { max-width: 48rem; }
+.article h1 { margin-bottom: 0.75rem; }
+.article h2 { font-size: 1.5rem; margin-block: 2.5rem 0.75rem; }
+.article section p + p { margin-top: 0.75rem; }
+.date { color: var(--muted); font-size: 0.95rem; }
+.list { display: grid; gap: 1.5rem; margin-top: 2rem; list-style: none; }
+.list li { border-top: 3px solid var(--accent); padding-top: 1rem; }
+.list a { display: block; min-height: 2.75rem; text-decoration: none; }
+.picture { position: relative; aspect-ratio: 16 / 9; margin-block: 1.5rem; }
+.picture img { object-fit: cover; }

@@ -15,7 +15,7 @@ function words(s: Section | Item): string {
 
 /** Everything a visitor can search, taken from the same content the pages are built from. */
 export function searchEntries(content: SiteContent): SearchEntry[] {
-  const { home, businessPages, companyPages, contactPage, brands, company } = content;
+  const { home, businessPages, companyPages, contactPage, news, brands, company } = content;
   const front = (title: string, anchor: string, text: string[]): SearchEntry => ({
     title,
     page: company.name,
@@ -36,6 +36,7 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
         .map((s) => ({ title: s.title, page: p.title, href: `/${p.slug}#${s.id}`, text: words(s) })),
     ]),
     ...contactPage.teams.map((t) => ({ title: t.who, page: contactPage.title, href: `/contact#${t.id}`, text: t.text })),
+    ...news.articles.map((a) => ({ title: a.title, page: news.title, href: `/news/${a.slug}`, text: `${a.summary} ${a.text.join(" ")}` })),
     ...brands.map((b) => ({ title: b.name, page: "Mobility Solutions", href: `/mobility-solutions#${b.id}`, text: b.text })),
   ];
 }

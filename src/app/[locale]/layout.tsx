@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
+import { CookieNotice } from "@/components/Cookies";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
 import { getContent, locales } from "@/content";
 import { siteUrl } from "@/lib/site-url";
+import { applyTheme } from "@/lib/theme";
 import { display, text } from "../fonts";
 import "../globals.css";
 
@@ -29,17 +31,22 @@ export default async function Layout({ children, params }: Props & { children: R
   const { locale } = await params;
   const content = getContent(locale);
   return (
-    <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`}>
-      <body>
+    <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`} data-theme="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: `(${applyTheme.toString()})()` }} />
+      </head>
+      <body id="top">
         <a className="visually-hidden skip" href="#main">
           {content.header.skip}
         </a>
         <Header header={content.header} menu={content.menu} groupLine={content.company.groupLine}
           search={content.search}
           searchIndex={locale === "en" ? "/search-index" : `/${locale}/search-index`}
+          theme={content.theme}
         />
         <main id="main">{children}</main>
-        <Footer company={content.company} footer={content.footer} />
+        <Footer company={content.company} footer={content.footer} cookieLabel={content.cookies.settings} />
+        <CookieNotice cookies={content.cookies} />
         <Reveal />
       </body>
     </html>

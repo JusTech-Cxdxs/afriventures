@@ -1,5 +1,7 @@
 import { businessPages } from "./en-businesses";
-import { companyPages, contactPage, privacyPage } from "./en-company";
+import { companyPages, contactPage } from "./en-company";
+import { legalPages } from "./en-legal";
+import { news, newsLinks } from "./en-news";
 import { pictures } from "./pictures";
 import type { SiteContent } from "./types";
 
@@ -40,7 +42,17 @@ export const en: SiteContent = {
   businessPages,
   companyPages,
   contactPage,
-  privacyPage,
+  legalPages,
+  news,
+  theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device" },
+  cookies: {
+    title: "Your choice on cookies",
+    text: "This site works without tracking. With your permission we may also count visits, to improve it.",
+    accept: "Accept",
+    reject: "Reject",
+    more: { label: "Cookies page", href: "/cookies" },
+    settings: "Cookie settings",
+  },
   businessLabels: {
     onThisPage: "On this page",
     where: "Where we do it",
@@ -66,6 +78,7 @@ export const en: SiteContent = {
     esg: { label: "ESG", href: "/esg" },
     careers: { label: "Careers", href: "/careers" },
     contact: { label: "Contact", href: "/contact" },
+    more: newsLinks,
     contactButton: { label: "Contact us", href: "/contact" },
     home: "Afri Ventures, home",
     menu: "Menu",
@@ -181,8 +194,14 @@ export const en: SiteContent = {
       { label: "ESG", href: "/esg" },
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
+      ...newsLinks,
     ],
-    privacy: { label: "Privacy", href: "/privacy" },
+    legal: [
+      { label: "Privacy", href: "/privacy" },
+      { label: "Cookies", href: "/cookies" },
+      { label: "Terms of use", href: "/terms" },
+    ],
+    top: "Back to top",
     copyright: "© Afri Ventures. A Kewalram Chanrai Group company.",
   },
   home: {

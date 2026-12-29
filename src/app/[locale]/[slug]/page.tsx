@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { LegalArticle } from "@/components/page/LegalArticle";
 import { ContentSection } from "@/components/page/Sections";
 import { Gallery } from "@/components/slider/Gallery";
 import { Slider } from "@/components/slider/Slider";
@@ -14,17 +15,19 @@ async function find({ params }: Props) {
   const { locale, slug } = await params;
   const content = getContent(locale);
   const page = [...content.businessPages, ...content.companyPages].find((p) => p.slug === slug);
-  if (!page) notFound();
-  return { content, page };
+  const legal = content.legalPages.find((p) => p.slug === slug);
+  if (!page && !legal) notFound();
+  return { content, page, legal };
 }
 
 export const generateStaticParams = () => {
-  const { businessPages, companyPages } = getContent("en");
-  return [...businessPages, ...companyPages].map((p) => ({ slug: p.slug }));
+  const { businessPages, companyPages, legalPages } = getContent("en");
+  return [...businessPages, ...companyPages, ...legalPages].map((p) => ({ slug: p.slug }));
 };
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { page } = await find(props);
+  const { page, legal } = await find(props);
+  if (!page) return { title: legal?.title, description: legal?.description };
   return {
     title: page.title,
     description: page.description,
@@ -47,7 +50,8 @@ const photographs = (page: ContentPage) => {
 };
 
 export default async function Page(props: Props) {
-  const { content, page } = await find(props);
+  const { content, page, legal } = await find(props);
+  if (!page) return <LegalArticle page={legal!} />;
   const labels = content.businessLabels;
   const business = content.businessPages.includes(page);
   const context = { brands: content.brands, labels, slider: content.slider };
