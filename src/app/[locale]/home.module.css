@@ -1,5 +1,5 @@
 .figures { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; margin-top: -3.5rem; list-style: none; }
-.figures li { padding: 1rem 1.1rem; border: 1px solid var(--glass-line); border-top: 2px solid var(--gold); border-radius: var(--radius); background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow); font-size: 0.85rem; line-height: 1.35; }
+.figures li { padding: 1rem 1.1rem; border: 1px solid var(--glass-line); border-top: 2px solid var(--mark); border-radius: var(--radius); background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow); font-size: 0.85rem; line-height: 1.35; }
 .number { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.75rem); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 
 .band { padding-block: clamp(3.5rem, 7vw, 7.5rem); }
@@ -22,7 +22,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .card:active { translate: 0; scale: 0.99; }
 .cardText { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; padding: 1.35rem; font-size: 0.95rem; line-height: 1.45; color: rgb(255 255 255 / 0.85); }
 .cardTitle { font-family: var(--font-display), serif; font-weight: 500; font-size: 1.75rem; line-height: 1.15; color: #fff; }
-.cardTitle::before { content: ""; display: block; width: 2rem; height: 2px; margin-bottom: 0.75rem; background: var(--gold); transition: width 0.45s var(--ease); }
+.cardTitle::before { content: ""; display: block; width: 2rem; height: 2px; margin-bottom: 0.75rem; background: var(--mark); transition: width 0.45s var(--ease); }
 .card:hover .cardTitle::before { width: 4rem; }
 .arrow { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: 0.75rem; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff; transition: background-color 0.3s, color 0.3s; }
 .card:hover .arrow { background: #fff; color: #0b2a1c; }
@@ -63,7 +63,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
   .impactPicture { animation: drift linear both; animation-timeline: view(); }
 }
 @keyframes drift { from { transform: translateY(-6%); } to { transform: translateY(6%); } }
-.kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #e4cc97; }
+.kicker { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #a7e3bc; }
 .impact h2.proof { margin-block: 0.75rem 0.25rem; font-size: clamp(3rem, 1rem + 6.5vw, 6.5rem); line-height: 1; letter-spacing: -0.03em; color: #fff; }
 .proofText { max-width: 32rem; font-size: 1.1rem; }
 .pillars { display: grid; gap: 0.75rem; margin-block: 2rem 1rem; list-style: none; }
@@ -79,7 +79,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .careers h2 { color: #fff; font-size: clamp(1.85rem, 1.2rem + 1.8vw, 2.75rem); }
 .routes { display: grid; gap: 0.6rem; margin-top: 1.25rem; list-style: none; }
 .routes a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.9rem 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); text-decoration: none; line-height: 1.4; font-size: 0.95rem; transition: border-color 0.3s, translate 0.3s var(--ease), box-shadow 0.3s; }
-.routes a:hover { border-color: var(--gold); translate: 0.35rem 0; box-shadow: var(--shadow); }
+.routes a:hover { border-color: var(--mark); translate: 0.35rem 0; box-shadow: var(--shadow); }
 .routes strong { display: block; font-family: var(--font-display), serif; font-weight: 500; font-size: 1.2rem; color: var(--ink); }
 
 @media (min-width: 48rem) {

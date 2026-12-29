@@ -47,7 +47,7 @@ First compare this list with what is already on main. Skip anything already done
 - [x] The Afri Ventures picture with the globe (material/brand/film-poster.jpg): use it as the cover of the corporate video and at the top of the heritage part of About, brought to life with a slow turning globe, drifting particles and a soft shine across the logo.
 
 ## 8. Colour
-- [ ] Remove gold from the whole site: lines, numbers, labels, map and footer. Use greens only: deep #0B2A1C, brand #1F7A3D, bright leaf #2FBF5B, soft mint #A7E3BC. On the map: Origins bright leaf, Markets blue-teal, Captive insurance pale mint with a ring, so the three stay easy to tell apart.
+- [x] Remove gold from the whole site: lines, numbers, labels, map and footer. Use greens only: deep #0B2A1C, brand #1F7A3D, bright leaf #2FBF5B, soft mint #A7E3BC. On the map: Origins bright leaf, Markets blue-teal, Captive insurance pale mint with a ring, so the three stay easy to tell apart.
 
 ## 9. Cookies
 - [ ] Cookie settings as on kewalramnigeria: a panel titled "Your cookie choices" with the shield icon, the present choice, Essential "Always on", Visit statistics with a switch, and Decline, Save my choice, Accept. On phones nothing is cut off at the top.
