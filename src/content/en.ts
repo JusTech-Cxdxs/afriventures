@@ -2,6 +2,7 @@ import { businessPages } from "./en-businesses";
 import { companyPages, contactPage } from "./en-company";
 import { legalPages } from "./en-legal";
 import { news, newsLinks } from "./en-news";
+import { offices } from "./en-offices";
 import { pictures } from "./pictures";
 import type { SiteContent } from "./types";
 
@@ -57,6 +58,7 @@ export const en: SiteContent = {
   contactPage,
   legalPages,
   news,
+  offices,
   // Added by the client in the admin. While empty, nothing is shown.
   jobs: { title: "Current openings", closing: "Closes", apply: "Apply", openings: [] },
   theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
@@ -87,7 +89,21 @@ export const en: SiteContent = {
     open: "View full screen",
     close: "Close",
   },
-  search: { open: "Search", title: "Search this site", label: "What are you looking for?", none: "Nothing matches. Try another word, or contact us.", close: "Close", hint: "For example: fertilizer, Foton, cashew" },
+  search: {
+    open: "Search",
+    title: "Search this site",
+    label: "What are you looking for?",
+    close: "Close",
+    popularTitle: "Popular searches",
+    popular: ["Fertilizer", "Cashew", "Foton", "Sunola", "Tractors", "Careers"],
+    businesses: "Businesses",
+    pages: "Pages",
+    companies: "Companies",
+    news: "News",
+    latest: "Latest news",
+    none: "Nothing matches “{query}”. Try one of these:",
+    contact: { label: "Or ask us directly", href: "/contact" },
+  },
   header: {
     start: { label: "Home", href: "/" },
     about: { label: "About", href: "/about" },

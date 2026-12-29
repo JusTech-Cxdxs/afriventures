@@ -19,7 +19,7 @@ First compare this list with what is already on main. Skip anything already done
 - [x] Contact us button, language and theme arranged as one tidy block, not three separate heavy ones.
 
 ## 3. Search
-- [ ] When search opens it is not empty: popular searches, the five businesses with small pictures, and the latest news. While typing: instant results grouped as Pages, Businesses, Companies, News, with the match shown in bold. When nothing is found: helpful suggestions and a link to Contact.
+- [x] When search opens it is not empty: popular searches, the five businesses with small pictures, and the latest news. While typing: instant results grouped as Pages, Businesses, Companies, News, with the match shown in bold. When nothing is found: helpful suggestions and a link to Contact.
 
 ## 4. Contact page and enquiries
 - [ ] Keep the present team cards. Add the form above them, or beside them on a desktop: name, email, phone, company, country, team, message, and CV upload for job seekers (PDF or Word, up to 5 MB, checked and stored privately).
