@@ -1,6 +1,6 @@
 # Afri Ventures website: design
 
-Status: approved. The home page, header, menu and footer are built first. The admin, forms and email follow after the home page is approved.
+Status: all public pages are built. The database, admin, forms, email and assistant follow after the pages are approved.
 
 The site presents one pan-African group: agriculture, mobility and other ventures, its people and its impact. It is not a product catalogue. Within five seconds a visitor should know who the group is, what it does and where.
 
@@ -10,7 +10,7 @@ The site presents one pan-African group: agriculture, mobility and other venture
 |---|---|---|
 | 1 | **One group story.** Every page leads back to the group, its businesses, its countries and its impact. | From the home page, a customer, farmer or supplier, partner, job seeker or journalist reaches the right place in two taps. |
 | 2 | **Fast on a Nigerian phone.** Pages are built once and served ready-made, then rebuilt when staff press Publish. The earlier home pages are rebuilt on every visit. | Main picture within 2.5 s on 4G. Lighthouse mobile: performance 90+, the other three 95+. |
-| 3 | **Designed for the phone first.** Short screens, a menu within thumb reach, no self-moving sliders, pictures never cropped through a sign or logo. | No sideways scrolling at 360, 390, 768, 1024 and 1440 px. Every tap target 44 px or more. |
+| 3 | **Designed for the phone first.** Short screens, a menu within thumb reach, only one slider on a screen moves by itself, pictures never cropped through a sign or logo. | No sideways scrolling at 360, 390, 768, 1024 and 1440 px. Every tap target 44 px or more. |
 | 4 | **Real languages.** French and Portuguese are proper pages with their own addresses, checked by a person. No translation widget. | `/`, `/fr`, `/pt` with correct language tags. A language shows only when complete. |
 | 5 | **Lean and easy to hand over.** Only what this site needs, pictures handled by the admin, one plain database migration, an admin with preview. | The unused-code check comes back empty. A staff member changes a heading and a photo without help. |
 
@@ -21,7 +21,7 @@ The draft's order and wording are kept. New sections are marked **+**.
 | | Section | What the visitor sees |
 |---|---|---|
 | 0 | Header | Group strip, logo, About, Our Businesses, ESG, Careers, search, language switch (once a second language exists), Contact us. On phones: logo, search, menu. |
-| 1 | Hero | "165+ Years of Heritage", the draft heading and text, "Explore our businesses", "Watch our corporate video", and one large real photograph: the smiling colleague in the laboratory. It sits beside the words on a wide screen and above them on a phone, never stretched past the size at which it is sharp. Three plain links to the three businesses follow. Nothing moves by itself. |
+| 1 | Hero | "165+ Years of Heritage", the draft heading and text, "Explore our businesses", "Watch our corporate video", and a slider of real photographs that starts with the colleague in the laboratory and changes about every six seconds, with pause. Beside the words on a wide screen, above them on a phone. Three plain links to the three businesses follow. |
 | 2 | Figures | 165+, 21+, 2,600+, 20+, counting up once. No country names beside 20+. |
 | 3 | Our businesses | The draft text, then three large alternating picture-and-text blocks, each listing its parts as links. A quiet line, "Our partners and brands", names them in text. No logos until the client gives permission. Under Mobility, a slow strip of the vehicle brands (Foton, Isuzu, Soueast, BAIC, Arcfox) with a pause button; it stands still with reduced motion. |
 | 4 | Where we work **+** | A drawn map. **The memorable moment:** when it comes into view it draws itself outward from Nigeria to the other countries, once. With reduced motion it shows complete. Choose a country, on the map or in the list, to see what the group does there. |
@@ -43,16 +43,31 @@ The draft's order and wording are kept. New sections are marked **+**.
 
 ## 4. Page layouts
 
-**Business pages** (Agro Inputs, Agro Processing, Agro Commodities, Mobility Solutions, Other Ventures) share one shape:
+Pages are built from seven section layouts, and no two neighbours look the same:
 
-1. Title, one line, one photograph, and jump links to each part.
-2. **What we do:** every menu item has its own anchor. Items with real facts get a full block; items without yet get a short line in a list, not padded text.
-3. **Where:** the countries, linking to the map.
-4. **Proof:** facts and certifications from the approved content only.
-5. **Pictures:** a small captioned gallery.
-6. **Who to contact:** the enquiry form, already set to that team.
+| Layout | What it is |
+|---|---|
+| Journey | Numbered steps joined by a line on green: seed to harvest, farm to export, assembly to service, the heritage |
+| Wide | A short heading and line, then a picture across the whole screen |
+| Split | Words beside a picture, sides alternating |
+| Figure | One large number with what proves it |
+| Cards | A row the visitor moves sideways |
+| Duo or trio | Two or three equal parts side by side |
+| Quiet | Text alone, with certificates where they apply |
 
-**About:** the heritage told in chapters (group, seven generations, Africa, today), using only supplied facts, with no invented dates. **ESG:** the three pillars, then community health with pictures. **Careers:** people, learning, send your CV. **Contact:** choose who you are, then a short form. **Privacy:** written for this site. **News:** list and article pages.
+**Each page tells one story.** Agro Inputs from seed to harvest. Agro Processing from raw crop to kitchen. Agro Commodities from farm to global market. Mobility from assembly to road to service. Other Ventures as four businesses. About as the heritage journey.
+
+A business page is: title with a slider, jump links, its sections, every picture in a gallery that opens full screen, where it happens, who to contact, and the other businesses.
+
+**One slider** serves the whole site: swipe, arrows, dots, keyboard and captions. Only the first picture loads at the start. One that moves by itself has pause, stops when touched and stays still with reduced motion.
+
+**Colour modes.** Light (the default), dark, or the same as the device, chosen in the header, remembered and applied before the page is drawn.
+
+**Cookies.** A small notice with Accept and Reject of equal size, a Cookies page and "Cookie settings" in the footer. Nothing optional is stored before consent.
+
+**News** has a list and article pages. While there is no article, the pages do not exist and nothing links to them.
+
+**Movement.** The phone menu slides in as a drawer and its items follow one another; the desktop menu drops with its columns in turn; headings and sections rise into place; buttons and pictures answer the pointer; the footer closes with two greens drifting. All of it stops with reduced motion.
 
 ## 5. How the special features work
 
@@ -86,7 +101,8 @@ The film's map labels countries as origins or markets. Where nothing more is kno
 
 1. Confirm the figures 20+, 21+ and 2,600+, and what the group does in Ghana, Kenya, Tanzania, Malawi, South Africa and China.
 2. Phone number, head office address, the exact name of the Abuja eye hospital.
-3. Text for items with no facts yet, such as Cocoa, Pulses, Coffee Beans, Farm Implements and Multigrain Processing.
+3. Text for items with no facts yet, such as Cocoa, Pulses, Coffee Beans and Multigrain Processing.
 4. Original high-resolution photographs. The film frames are real but soft at full width.
-5. Several draft pictures look like mock-ups, collages or computer-made (for example a showroom sign reading "DEALER NAME"). Real photographs from the film are used first; please confirm any draft picture that is genuine.
-6. Are BAIC and Arcfox brands to be listed? They are left out until confirmed.
+5. Whether the certificates dated March 2024 are still current.
+6. Confirm BAIC and Arcfox, which are listed, and the country of the factory opening picture.
+7. The draft picture of a showroom reading "DEALER NAME" is left off.
