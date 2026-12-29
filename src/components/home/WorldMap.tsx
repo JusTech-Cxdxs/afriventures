@@ -36,7 +36,21 @@ function Outline({ code }: { code: string }) {
 const vars = (seconds: number, more?: Record<string, string>) => ({ "--delay": `${seconds.toFixed(2)}s`, ...more }) as React.CSSProperties;
 const place = (code: string) => ({ left: `${(points[code][0] / W) * 100}%`, top: `${(points[code][1] / H) * 100}%` });
 
-export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
+type Props = { map: SiteContent["home"]["map"]; offices: SiteContent["offices"]; email: string };
+
+/** Our companies in a country, each a link to write to it. */
+function Companies({ list }: { list: SiteContent["offices"]["countries"][number]["companies"] }) {
+  return list.map((x) => (
+    <li key={x.name} className={styles.company}>
+      <a href={`mailto:${x.email}`} title={x.email}>
+        {x.name}
+      </a>
+    </li>
+  ));
+}
+
+export function WorldMap({ map, offices, email }: Props) {
+  const companies = (code: string) => offices.countries.find((o) => o.code === code)?.companies ?? [];
   const [chosen, setChosen] = useState(HOME);
   const [group, setGroup] = useState<Country["role"]>("origin");
   const [draw, setDraw] = useState<"complete" | "waiting" | "drawing">("complete");
@@ -196,12 +210,19 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
               {c.facts.slice(0, 3).map((f) => (
                 <li key={f}>{f}</li>
               ))}
+              {c.facts.length ? null : <Companies list={companies(c.code).slice(0, 3)} />}
             </ul>
-            {c.facts.length > 3 ? (
+            {(c.facts.length ? c.facts.length > 3 || companies(c.code).length : companies(c.code).length > 3) ? (
               <button type="button" className={styles.more} onClick={() => open(c)}>
-                {map.seeAll} ({c.facts.length})
+                {map.seeAll} ({c.facts.length + companies(c.code).length})
               </button>
             ) : null}
+            {/* Where we have no company of our own name, the group's address answers. */}
+            {companies(c.code).length ? null : (
+              <a className={styles.more} href={`mailto:${email}`}>
+                {email}
+              </a>
+            )}
           </li>
         ))}
       </ul>
@@ -215,6 +236,7 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
               {all.facts.map((f) => (
                 <li key={f}>{f}</li>
               ))}
+              <Companies list={companies(all.code)} />
             </ul>
             <button type="button" onClick={() => panel.current!.close()}>
               {map.close}

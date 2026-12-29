@@ -15,7 +15,7 @@ import styles from "./home.module.css";
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { news, home, film, brands, slider } = await getContent((await params).locale);
+  const { news, home, film, brands, slider, offices, company } = await getContent((await params).locale);
   const { opening, businesses, companies, map, impact, join } = home;
 
   return (
@@ -113,7 +113,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h2>{map.title}</h2>
           <p>{map.text}</p>
         </div>
-        <WorldMap map={map} />
+        <WorldMap map={map} offices={offices} email={company.email} />
       </section>
 
       {/* 7. Film and heritage */}

@@ -72,5 +72,5 @@ Every brand and mark seen in the corporate video is now in material/logos, as PN
 
 ## 12. Finish
 - [ ] Open every page on a phone, a tablet and a desktop. On each one, open the picture viewer, move every slider, and check that captions, titles and text share one left line.
-- [ ] Map cards: replace the general lines with the companies in material/CONTACTS.md.
+- [x] Map cards: replace the general lines with the companies in material/CONTACTS.md.
 - [ ] Look at every page once more beside the two reference sites. List what is still weaker, then fix it.
