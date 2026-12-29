@@ -3,6 +3,7 @@ import { LoadingLeaf } from "@/components/loading/Leaf";
 import { startTransition, useActionState, useEffect, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { sendEnquiry } from "./send-enquiry";
+import { CV_DIRECT, CV_MOST, CV_PIECE } from "@/lib/cv";
 import styles from "./ContactForm.module.css";
 
 type Props = { teams: SiteContent["contactPage"]["teams"]; labels: SiteContent["contactPage"]["form"]; countries: string[] };
@@ -10,6 +11,31 @@ type Props = { teams: SiteContent["contactPage"]["teams"]; labels: SiteContent["
 export function ContactForm({ teams, labels, countries }: Props) {
   const [result, send, busy] = useActionState(sendEnquiry, null);
   const [team, setTeam] = useState("");
+  // A large CV goes ahead of the message, in two pieces.
+  const [uploading, setUploading] = useState(false);
+  const [problem, setProblem] = useState<"cv" | "failed" | null>(null);
+
+  const submit = async (data: FormData) => {
+    setProblem(null);
+    const file = data.get("cv");
+    if (file instanceof File && file.size > CV_DIRECT) {
+      if (file.size > CV_MOST) return setProblem("cv");
+      setUploading(true);
+      const id = Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join("");
+      for (const part of [0, 1]) {
+        const response = await fetch(`/api/cv?id=${id}&part=${part}`, { method: "POST", body: file.slice(part * CV_PIECE, (part + 1) * CV_PIECE) }).catch(() => null);
+        if (!response?.ok) {
+          setUploading(false);
+          return setProblem("failed");
+        }
+      }
+      setUploading(false);
+      data.delete("cv");
+      data.set("cvId", id);
+      data.set("cvName", file.name);
+    }
+    startTransition(() => send(data));
+  };
   // When the form appeared: a form filled in faster than a person can is a machine's.
   const [shown, setShown] = useState(0);
   useEffect(() => {
@@ -33,8 +59,7 @@ export function ContactForm({ teams, labels, countries }: Props) {
       action={send}
       onSubmit={(event) => {
         event.preventDefault();
-        const data = new FormData(event.currentTarget);
-        startTransition(() => send(data));
+        submit(new FormData(event.currentTarget));
       }}
       className={styles.form}
       id="write"
@@ -76,8 +101,8 @@ export function ContactForm({ teams, labels, countries }: Props) {
       <p className={styles.privacy}>
         {labels.privacy} <a href="/privacy">{labels.privacyLink}</a>
       </p>
-      {result?.error ? <p className={styles.error} role="alert">{labels.errors[result.error]}</p> : null}
-      <button type="submit" className="button" disabled={busy}>{busy ? <LoadingLeaf label={labels.sending} /> : labels.send}</button>
+      {problem || result?.error ? <p className={styles.error} role="alert">{labels.errors[problem ?? result!.error!]}</p> : null}
+      <button type="submit" className="button" disabled={busy || uploading}>{busy || uploading ? <LoadingLeaf label={labels.sending} /> : labels.send}</button>
     </form>
   );
 }
