@@ -115,6 +115,8 @@ export const en: SiteContent = {
     none: "Nothing matches “{query}”. Try one of these:",
     contact: { label: "Or ask us directly", href: "/contact" },
   },
+  // The leaf, name and tagline shown while a page arrives.
+  welcome: { show: true, seconds: "3" },
   header: {
     start: { label: "Home", href: "/" },
     about: { label: "About", href: "/about" },

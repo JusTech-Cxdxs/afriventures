@@ -139,6 +139,7 @@ export type Logo = { name: string; src: string; href: string; hidden: boolean };
 export type Certification = { name: string; note: string; mark: string; href: string; hidden: boolean };
 
 export type SiteContent = {
+  welcome: { show: boolean; seconds: string };
   logos: { partners: Logo[]; certifications: Certification[]; community: Logo[] };
   brands: Brand[];
   businessPages: ContentPage[];

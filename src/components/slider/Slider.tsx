@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
-import { Children, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import { Children, type ReactNode, useEffect, useRef, useState } from "react";
 import type { Picture, SliderLabels } from "@/content/types";
 import styles from "./Slider.module.css";
+import { useEndless } from "./useEndless";
 
 type Props = {
   /** What the slider shows, for screen readers */
@@ -31,25 +32,15 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
   const cards = Children.toArray(children);
   const count = slides?.length ?? cards.length;
   const track = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
   const [reach, setReach] = useState(0);
   const [seen, setSeen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
   const [still, setStill] = useState(true);
   const [pages, setPages] = useState(true);
+  const { order, at: index, turning, move, show } = useEndless(track, count);
 
-  const goTo = useCallback(
-    (to: number) => {
-      const el = track.current;
-      const slide = el?.children[(to + count) % count] as HTMLElement | undefined;
-      if (!el || !slide) return;
-      if (to < 0) setReach(count - 1);
-      const gentle = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      el.scrollTo({ left: slide.offsetLeft - (el.children[0] as HTMLElement).offsetLeft, behavior: gentle ? "smooth" : "instant" });
-    },
-    [count],
-  );
+  useEffect(() => setReach((r) => Math.max(r, index + 1)), [index]);
 
   useEffect(() => {
     const el = track.current;
@@ -76,25 +67,9 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
   const moving = auto && !still && !paused && !held && seen && count > 1;
   useEffect(() => {
     if (!moving) return;
-    const next = setTimeout(() => goTo(index + 1), SECONDS * 1000);
+    const next = setTimeout(() => move(1), SECONDS * 1000);
     return () => clearTimeout(next);
-  }, [moving, index, goTo]);
-
-  const onScroll = () => {
-    const el = track.current;
-    if (!el) return;
-    const first = (el.children[0] as HTMLElement).offsetLeft;
-    const atEnd = el.scrollLeft >= el.scrollWidth - el.clientWidth - 4;
-    let nearest = 0;
-    let gap = Infinity;
-    [...el.children].forEach((c, i) => {
-      const d = Math.abs((c as HTMLElement).offsetLeft - first - el.scrollLeft);
-      if (d < gap) [nearest, gap] = [i, d];
-    });
-    const now = atEnd && el.scrollLeft > 0 ? count - 1 : nearest;
-    setIndex(now);
-    setReach((r) => Math.max(r, now + 1));
-  };
+  }, [moving, index, move]);
 
   const hold = () => {
     setHeld(true);
@@ -118,47 +93,50 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
       <div
         ref={track}
         className={styles.track}
-        onScroll={onScroll}
         tabIndex={multiple ? 0 : undefined}
         onKeyDown={(e) => {
           if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
           e.preventDefault();
-          goTo(index + (e.key === "ArrowRight" ? 1 : -1));
+          move(e.key === "ArrowRight" ? 1 : -1);
         }}
       >
-        {slides
-          ? slides.map((s, i) => (
-              <figure key={s.src} className={styles.slide} data-current={i === index || undefined}>
-                <div className={`waits ${styles.frame} ${s.whole ? styles.whole : ""}`}>
-                  {i <= reach ? (
-                    <Image
-                      src={s.src}
-                      alt={s.alt}
-                      fill
-                      sizes={sizes}
-                      quality={90}
-                      preload={priority && i === 0}
-                      fetchPriority={priority && i === 0 ? "high" : undefined}
-                      loading={priority && i === 0 ? undefined : "lazy"}
-                      style={{ objectPosition: s.focus }}
-                    />
-                  ) : null}
-                </div>
-                {s.caption && s.caption.toLowerCase() !== title?.toLowerCase() ? <figcaption>{s.caption}</figcaption> : <figcaption aria-hidden />}
-              </figure>
-            ))
-          : cards.map((child, i) => (
+        {order.map((i) => {
+          if (!slides)
+            return (
               <div key={i} className={styles.slide}>
-                {child}
+                {cards[i]}
               </div>
-            ))}
+            );
+          const p = slides[i];
+          return (
+            <figure key={p.src} className={styles.slide} data-current={i === index || undefined}>
+              <div className={`waits ${styles.frame} ${p.whole ? styles.whole : ""}`}>
+                {/* The one before is fetched too: the row can be drawn either way. */}
+                {i <= reach || (turning && seen && i === (index - 1 + count) % count) ? (
+                  <Image
+                    src={p.src}
+                    alt={p.alt}
+                    fill
+                    sizes={sizes}
+                    quality={90}
+                    preload={priority && i === 0}
+                    fetchPriority={priority && i === 0 ? "high" : undefined}
+                    loading={priority && i === 0 ? undefined : "lazy"}
+                    style={{ objectPosition: p.focus }}
+                  />
+                ) : null}
+              </div>
+              {p.caption && p.caption.toLowerCase() !== title?.toLowerCase() ? <figcaption>{p.caption}</figcaption> : <figcaption aria-hidden />}
+            </figure>
+          );
+        })}
       </div>
 
       {multiple ? (
         <div className={styles.controls}>
           <div className={styles.dots} data-moving={moving || undefined}>
             {Array.from({ length: count }, (_, i) => (
-              <button key={i} type="button" aria-label={name(i)} aria-current={i === index || undefined} onClick={() => goTo(i)}>
+              <button key={i} type="button" aria-label={name(i)} aria-current={i === index || undefined} onClick={() => show(i)}>
                 <span />
               </button>
             ))}
@@ -171,10 +149,10 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
               <span className={paused ? styles.playIcon : styles.pauseIcon} aria-hidden />
             </button>
           ) : null}
-          <button type="button" className={styles.round} onClick={() => goTo(index - 1)} aria-label={labels.previous}>
+          <button type="button" className={styles.round} onClick={() => move(-1)} aria-label={labels.previous}>
             <span className={styles.back} aria-hidden />
           </button>
-          <button type="button" className={styles.round} onClick={() => goTo(index === count - 1 ? 0 : index + 1)} aria-label={labels.next}>
+          <button type="button" className={styles.round} onClick={() => move(1)} aria-label={labels.next}>
             <span className={styles.forward} aria-hidden />
           </button>
         </div>
