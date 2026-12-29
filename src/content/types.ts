@@ -99,7 +99,7 @@ export type ContentPage = {
 
 export type LegalPage = { slug: string; title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
 
-export type Article = { slug: string; title: string; date: string; summary: string; text: string[]; picture?: Picture };
+export type Article = { slug: string; category: string; title: string; date?: string; summary: string; text: string[]; picture: Picture; link: Link };
 
 type Band = { title: string; text: string };
 
@@ -137,7 +137,9 @@ export type SiteContent = {
   news: {
     title: string;
     description: string;
-    back: string;
+    homeText: string;
+    read: string;
+    all: string;
     /** Newest first. While empty, News is not linked anywhere and its pages do not exist. */
     articles: Article[];
   };

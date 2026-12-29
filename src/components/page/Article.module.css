@@ -1,13 +1,17 @@
+.head { padding-block: clamp(1.25rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3.5rem); background: var(--pale); }
+.head h1 { margin-block: 0.75rem 1rem; max-width: 22ch; }
+.narrow { max-width: 56rem; }
+.body { padding-block: clamp(2rem, 4vw, 3rem); }
+.body p { margin-top: 1rem; font-size: 1.1rem; line-height: 1.7; }
+.picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--radius); margin-bottom: 1rem; }
+.picture img { object-fit: cover; }
+.others { background: var(--pale); }
+.others h2 { margin-bottom: 1.75rem; }
 .article { max-width: 48rem; }
 .article h1 { margin-bottom: 0.75rem; }
 .article h2 { font-size: 1.5rem; margin-block: 2.5rem 0.75rem; }
 .article section p + p { margin-top: 0.75rem; }
 .date { color: var(--muted); font-size: 0.95rem; }
-.list { display: grid; gap: 1.5rem; margin-top: 2rem; list-style: none; }
-.list li { border-top: 3px solid var(--accent); padding-top: 1rem; }
-.list a { display: block; min-height: 2.75rem; text-decoration: none; }
-.picture { position: relative; aspect-ratio: 16 / 9; margin-block: 1.5rem; }
-.picture img { object-fit: cover; }
 .legal { display: grid; gap: 2rem; align-items: start; }
 .side { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
 .side a { display: flex; align-items: center; min-height: 3rem; min-width: 2.75rem; border-bottom: 2px solid transparent; font-weight: 600; color: var(--ink); text-decoration: none; }

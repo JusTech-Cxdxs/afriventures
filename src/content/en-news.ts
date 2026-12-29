@@ -1,12 +1,60 @@
+import { pictures } from "./pictures";
 import type { Link, SiteContent } from "./types";
 
-// News stays out of sight until the first article is added to this list.
+// Every sentence here comes from the approved content. A date is given only where it is confirmed.
+// With no articles, News is linked nowhere and its pages do not exist.
 
 export const news: SiteContent["news"] = {
-  title: "News",
-  description: "News from Afri Ventures and its businesses.",
-  back: "All news",
-  articles: [],
+  title: "News & Insights",
+  description: "News and insights from Afri Ventures and its businesses.",
+  homeText: "What we are building, growing and caring for.",
+  read: "Read the story",
+  all: "All news and insights",
+  articles: [
+    {
+      slug: "isolo-assembly-soueast-s07",
+      category: "Mobility",
+      title: "Isolo assembly: from the Foton Auman to the Soueast S07",
+      date: "20 October 2026",
+      summary: "Our assembly line in Isolo, Lagos, started with a Foton Auman in 2016. Since 20 October 2026 it has also assembled the Soueast S07.",
+      picture: pictures.assemblyHall,
+      text: [
+        "In 2016 a Foton Auman was the first vehicle off the group's assembly line in Isolo, Lagos.",
+        "The Isolo hub also assembles Isuzu light, medium and heavy trucks, offered through Koncept Autocentre.",
+        "Soueast came to Nigeria in April 2026 with the S05, S06, S07 and S09 SUVs. Since 20 October 2026 the S07 has been assembled in Isolo.",
+        "Our assembly plant builds vehicles engineered for African roads, with assembly, painting and inspection.",
+      ],
+      link: { label: "Mobility Solutions", href: "/mobility-solutions" },
+    },
+    {
+      slug: "afcott-cashew-yamoussoukro",
+      category: "Agro Processing",
+      title: "Afcott Cashew in Yamoussoukro",
+      summary: "A leading cashew processor in Côte d'Ivoire, with globally recognised certifications.",
+      picture: pictures.cashewBuilding,
+      text: [
+        "Afcott Cashew, in Yamoussoukro, is a leading processor of raw cashew in Côte d'Ivoire.",
+        "It is accredited with globally recognised certifications, a mark of our commitment to quality, safety and ethical practices.",
+        "The business supports more than 4,000 additional jobs.",
+        "With new facilities in India and Vietnam, we are set to meet growing global demand for cashew.",
+      ],
+      link: { label: "Cashew Processing", href: "/agro-processing#cashew-processing" },
+    },
+    {
+      slug: "community-health-centres",
+      category: "ESG",
+      title: "Health centres that have served over 1.7 million people",
+      summary: "The group's primary healthcare centres put women and children first.",
+      picture: pictures.healthTalk,
+      text: [
+        "The group's primary healthcare centres, including G. D. Chanrai Memorial Hospital in Yola and G. K. Chanrai Memorial Hospital in Zaria, have served over 1.7 million people.",
+        "The centres focus on women and children, including malnourished children, with care before and after birth.",
+        "We also support Indo Eye Care in Lagos and Abuja Eye Hospital in Abuja.",
+        "Blood donation drives and revived healthcare centres help to build healthier communities.",
+      ],
+      link: { label: "ESG", href: "/esg" },
+    },
+  ],
 };
 
 export const newsLinks: Link[] = news.articles.length ? [{ label: news.title, href: "/news" }] : [];

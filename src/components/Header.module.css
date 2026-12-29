@@ -81,13 +81,13 @@
 @media (max-width: 23.5rem) {
   .logo { height: 2.1rem; }
 }
-@media (min-width: 72rem) {
+@media (min-width: 78rem) {
   .nav { display: flex; align-items: center; }
   .wide { display: block; }
   .tools .cta { display: inline-flex; }
   .burger { display: none; }
 }
-@media (max-width: 71.99rem) {
+@media (max-width: 77.99rem) {
   .panel { display: none; }
 }
 

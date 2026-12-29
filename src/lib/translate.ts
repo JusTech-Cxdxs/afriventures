@@ -16,7 +16,7 @@ export const languages: Record<string, string> = {
 };
 
 // Company and brand names stay as they are. Longer names come first.
-const names = ["Kewalram Chanrai Group", "Kewalram", "Chanrai Healthcare", "Chanrai", "Afri Ventures", "Afcott Nigeria", "Afcott Cashew", "Afcott Grains", "Afcott", "Sunola Food Park", "Sunola", "Sunseed", "Springfield Agro", "Springfield", "Mahindra & Mahindra", "Mahindra", "Mitsubishi Motors", "Mitsubishi", "CFAO", "Sinotruk", "CNHTC", "Tata", "Hero", "Foton", "Isuzu", "Soueast", "BAIC", "Arcfox", "Omni Auto", "Koncept Autocentre", "Marsh", "Ecocert", "BRCGS", "Bosch", "NGK", "KYB", "Bridgestone", "Firestone"];
+const names = ["Kewalram Chanrai Group", "Kewalram", "Chanrai Memorial Hospital", "Chanrai Healthcare", "Chanrai", "Afri Ventures", "Afcott Nigeria", "Afcott Cashew", "Afcott Grains", "Afcott", "Sunola Food Park", "Sunola", "Sunseed", "Springfield Agro", "Springfield", "Mahindra & Mahindra", "Mahindra", "Mitsubishi Motors", "Mitsubishi", "CFAO", "Sinotruk", "CNHTC", "Tata", "Hero", "Foton", "Isuzu", "Soueast", "BAIC", "Arcfox", "Omni Auto", "Koncept Autocentre", "Marsh", "Ecocert", "BRCGS", "Bosch", "NGK", "KYB", "Bridgestone", "Firestone"];
 
 export function currentLanguage() {
   const code = document.cookie.match(/(?:^|; )googtrans=\/en\/([^;]+)/)?.[1];
