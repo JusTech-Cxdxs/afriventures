@@ -11,7 +11,7 @@ export async function mailSettings(): Promise<MailSettings | null> {
   return SMTP_HOST ? { host: SMTP_HOST, port: Number(SMTP_PORT) || 587, secure: SMTP_SECURE === "true", user: SMTP_USER ?? "", password: SMTP_PASS ?? "", from: SMTP_FROM || SMTP_USER || "" } : null;
 }
 
-export async function send(message: { to: string; subject: string; text: string; replyTo?: string }) {
+export async function send(message: { to: string; subject: string; text: string; replyTo?: string; attachments?: { filename: string; content: Buffer }[] }) {
   const settings = await mailSettings();
   if (!settings) throw new Error("No mail server is set yet");
   const { host, port, secure, user, password, from } = settings;

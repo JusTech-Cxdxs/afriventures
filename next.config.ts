@@ -52,7 +52,8 @@ const oldPages: [from: string, to: string][] = [
 const config: NextConfig = {
   poweredByHeader: false,
   // The styles are small: sending them inside the page saves a round trip on slow networks.
-  experimental: { inlineCss: true },
+  // The larger limit is for a CV sent with the contact form (kept under the hosting service's own limit).
+  experimental: { inlineCss: true, serverActions: { bodySizeLimit: "4.4mb" } },
   // WebP only: at these qualities it keeps fine detail that AVIF smooths away.
   images: { formats: ["image/webp"], qualities: [85, 90] },
   async headers() {

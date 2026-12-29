@@ -96,3 +96,10 @@ create table if not exists visits (
   total integer not null default 1,
   primary key (day, page, country, device, source)
 );
+
+-- Added after the first version; each line is safe to run again.
+alter table users add column if not exists team text not null default '';
+alter table enquiries add column if not exists country text not null default '';
+alter table enquiries add column if not exists cv bytea;
+alter table enquiries add column if not exists cv_name text not null default '';
+alter table notes add column if not exists sent boolean not null default false;

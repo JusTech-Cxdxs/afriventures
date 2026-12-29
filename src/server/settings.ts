@@ -3,7 +3,7 @@ import { getContent } from "@/content";
 import { hasDatabase, query } from "./db";
 
 export type MailSettings = { host: string; port: number; secure: boolean; user: string; password: string; from: string };
-export type Contacts = { fallback: string; teams: Record<string, { email: string; phone: string; address: string }> };
+export type Contacts = { fallback: string; test: string; launched: boolean; teams: Record<string, { email: string; phone: string; address: string }> };
 export type Reply = { subject: string; text: string };
 
 export async function readSetting<T>(key: string): Promise<T | null> {
@@ -17,8 +17,25 @@ export const writeSetting = (key: string, value: unknown) =>
 /** The people an enquiry can be sent to, as the contact page names them. */
 export const teams = async () => (await getContent("en")).contactPage.teams;
 
+// From material/CONTACTS.md. Until a team has its own address, the fallback receives its enquiries.
+const TEAM_EMAILS: Record<string, string> = {
+  "agro-inputs": "contactus@springfieldagro.com",
+  "agro-processing": "contactus@sunola.net",
+  "agro-commodities": "contactus@afcott.com",
+  mobility: "contactus@kewalramnigeria.com",
+};
+
 export async function contacts(): Promise<Contacts> {
-  return (await readSetting<Contacts>("contacts")) ?? { fallback: (await getContent("en")).company.email, teams: {} };
+  const saved = await readSetting<Partial<Contacts>>("contacts");
+  const list: Contacts["teams"] = {};
+  for (const { id } of await teams()) list[id] = { phone: "", address: "", ...saved?.teams?.[id], email: saved ? (saved.teams?.[id]?.email ?? "") : (TEAM_EMAILS[id] ?? "") };
+  return { fallback: saved?.fallback ?? (await getContent("en")).company.email, test: saved?.test ?? "", launched: saved?.launched ?? false, teams: list };
+}
+
+/** Where a team's mail goes. Until launch, everything goes to the test address and nowhere else. */
+export async function teamAddress(team: string) {
+  const list = await contacts();
+  return list.launched ? list.teams[team]?.email || list.fallback : list.test;
 }
 
 /** What visitors may see of the team details: never the receiving addresses. */

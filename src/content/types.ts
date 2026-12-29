@@ -141,13 +141,18 @@ export type SiteContent = {
       email: string;
       phone: string;
       company: string;
+      country: string;
+      otherCountry: string;
+      cv: string;
+      /** Shown when the website has no database yet */
+      offline: string;
       message: string;
       privacy: string;
       privacyLink: string;
       send: string;
       sending: string;
       sent: string;
-      errors: { check: string; busy: string; failed: string };
+      errors: { check: string; cv: string; busy: string; failed: string };
     };
   };
   legalPages: LegalPage[];

@@ -8,7 +8,7 @@ import { fingerprint, newToken } from "./secret";
 const COOKIE = "av_session";
 const HOURS = 12;
 
-export type User = { id: number; name: string; email: string; role: "admin" | "editor" };
+export type User = { id: number; name: string; email: string; role: "admin" | "editor"; team: string };
 
 export async function signIn(userId: number) {
   const token = newToken();
@@ -27,7 +27,7 @@ export async function signOut() {
 export const currentUser = cache(async (): Promise<User | null> => {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
-  const [user] = await query<User>("select u.id, u.name, u.email, u.role from sessions s join users u on u.id = s.user_id where s.token = $1 and s.expires_at > now()", [fingerprint(token)]);
+  const [user] = await query<User>("select u.id, u.name, u.email, u.role, u.team from sessions s join users u on u.id = s.user_id where s.token = $1 and s.expires_at > now()", [fingerprint(token)]);
   return user ?? null;
 });
 

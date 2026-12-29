@@ -14,6 +14,9 @@ export default async function Contacts() {
       <p>Where each kind of enquiry is sent, and the details of each team. Anything left empty uses the fallback address.</p>
       <ActionForm action={saveContacts} submit="Save">
         <label>Fallback address<input name="fallback" type="email" defaultValue={list.fallback} required /></label>
+        <label>Test address: until launch, all team mail goes here and nowhere else<input name="test" type="email" defaultValue={list.test} /></label>
+        <label className="check"><input name="launched" type="checkbox" defaultChecked={list.launched} />The site has launched: send each enquiry to its team</label>
+        <p className="muted">The team addresses came from the company’s present website. Confirm them with the client before launch.</p>
         {(await teams()).map((t) => (
           <fieldset key={t.id} className="card">
             <legend><strong>{t.who}</strong></legend>

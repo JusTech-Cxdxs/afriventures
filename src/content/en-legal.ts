@@ -18,7 +18,7 @@ export const legalPages: LegalPage[] = [
           "As with any website, the servers that deliver it record technical details of each request, such as the address of your connection, the page asked for and the time. These records are used to keep the site running and secure.",
         ],
       },
-      { title: "When you write to us", text: ["If you email us or use the contact form, we receive your email address and whatever you choose to tell us. We use it to answer you and to pass your message to the right team. Messages sent with the form are stored on our website’s server."] },
+      { title: "When you write to us", text: ["If you email us or use the contact form, we receive your email address and whatever you choose to tell us. We use it to answer you and to pass your message to the right team. Messages sent with the form, and a CV if you attach one, are stored privately on our website’s server and seen only by the team that handles them and the site’s administrators."] },
       { title: "Videos and other websites", text: ["Our corporate video is fetched from a separate server only when you press play. Links to our brand websites take you to sites with their own privacy terms."] },
       { title: "Your choices", text: ["You may ask what we hold about you, ask us to correct it or ask us to delete it. Write to africa@afriventures.com."] },
     ],

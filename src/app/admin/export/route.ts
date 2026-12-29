@@ -1,3 +1,4 @@
+import { seen } from "@/server/access";
 import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
 
@@ -11,9 +12,9 @@ const cell = (value: unknown) => {
 };
 
 export async function GET() {
-  await requireUser();
-  const columns = ["id", "created_at", "team", "name", "email", "phone", "company", "message", "status"];
-  const rows = await query(`select ${columns.join(", ")} from enquiries order by id desc`);
+  const own = seen(await requireUser(), 1);
+  const columns = ["id", "created_at", "team", "name", "email", "phone", "company", "country", "message", "status"];
+  const rows = await query(`select ${columns.join(", ")} from enquiries where ${own.sql} order by id desc`, own.values);
   const csv = [columns.join(","), ...rows.map((r) => columns.map((c) => cell(r[c])).join(","))].join("\r\n");
   return new Response(`\uFEFF${csv}`, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="enquiries.csv"', "cache-control": "no-store" } });
 }
