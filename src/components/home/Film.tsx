@@ -19,7 +19,7 @@ export function Film({ film, picture, children }: { film: SiteContent["film"]; p
       ) : (
         <>
           <button type="button" onClick={() => setPlaying(true)} aria-label={`${film.playLabel}, ${film.length}`}>
-            <Image src={picture.src} alt={picture.alt} fill sizes="100vw" />
+            <Image src={picture.src} alt={picture.alt} fill sizes="(max-aspect-ratio: 1/1) 340vw, 100vw" quality={90} />
             <span className={styles.control} aria-hidden>
               <span className={styles.play} />
               <span className={styles.label}>

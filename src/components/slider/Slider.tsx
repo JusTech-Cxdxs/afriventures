@@ -136,6 +136,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
                       alt={s.alt}
                       fill
                       sizes={sizes}
+                      quality={90}
                       preload={priority && i === 0}
                       fetchPriority={priority && i === 0 ? "high" : undefined}
                       loading={priority && i === 0 ? undefined : "lazy"}

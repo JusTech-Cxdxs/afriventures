@@ -41,7 +41,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {businesses.cards.map((c, i) => (
             <li key={c.href} data-reveal style={order(i)}>
               <Link href={c.href} className={`${styles.card} ${styles.tall}`}>
-                <Shot picture={c.picture} sizes="(min-width: 64rem) 26rem, 80vw" />
+                <Shot picture={c.picture} sizes="(min-width: 64rem) 50rem, 180vw" />
                 <span className={styles.cardText}>
                   <span className={styles.cardTitle}>{c.title}</span>
                   <span>{c.text}</span>
@@ -68,7 +68,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {companies.cards.map((c, i) => (
             <li key={c.title} data-reveal style={order(Math.min(i, 3))}>
               <div className={styles.card}>
-                <Shot picture={c.picture} sizes="(min-width: 48rem) 24rem, 75vw" />
+                <span className={styles.photo}>
+                  <Shot picture={c.picture} sizes="(min-width: 48rem) 30rem, 100vw" />
+                </span>
                 <span className={styles.cardText}>
                   <span className={styles.cardTitle}>{c.title}</span>
                   <span>{c.text}</span>
@@ -128,7 +130,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       {/* 8. Impact */}
       <section id="impact" className={styles.impact}>
         <div className={styles.impactPicture}>
-          <Shot picture={impact.picture} sizes="100vw" />
+          <Shot picture={impact.picture} sizes="(max-aspect-ratio: 1/1) 330vw, 100vw" quality={90} />
         </div>
         <div className="wrap" data-reveal>
           <p className={styles.kicker}>{impact.eyebrow}</p>
@@ -152,7 +154,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <section id="work-with-us" className={`${styles.band} ${styles.joinBand}`}>
         <div className={`wrap ${styles.join}`}>
           <div className={styles.careers} data-reveal>
-            <Shot picture={join.picture} sizes="(min-width: 64rem) 44rem, 100vw" />
+            <Shot picture={join.picture} sizes="(min-width: 64rem) 50rem, 200vw" />
             <div>
               <h2>{join.title}</h2>
               <p>{join.text}</p>

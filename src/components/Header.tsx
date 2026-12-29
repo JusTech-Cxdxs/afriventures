@@ -119,7 +119,7 @@ export function Header({ header, menu, search, searchIndex, theme }: Props) {
             {menu.map((g) => (
               <div key={g.title}>
                 <Link href={g.href} className={styles.thumb} onClick={close} tabIndex={-1} aria-hidden>
-                  <Image src={g.picture.src} alt="" fill sizes="16rem" />
+                  <Image src={g.picture.src} alt="" fill sizes="30rem" quality={85} />
                 </Link>
                 <p className="eyebrow">{g.family}</p>
                 <Link href={g.href} className={styles.groupTitle} onClick={close}>
@@ -173,7 +173,7 @@ export function Header({ header, menu, search, searchIndex, theme }: Props) {
             <details key={g.title} name="business">
               <summary>
                 <span className={styles.shot}>
-                  <Image src={g.picture.src} alt="" fill sizes="100vw" />
+                  <Image src={g.picture.src} alt="" fill sizes="180vw" quality={85} />
                 </span>
                 <span className={styles.shotName}>{g.title}</span>
               </summary>

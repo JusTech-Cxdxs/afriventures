@@ -49,7 +49,8 @@ const config: NextConfig = {
   poweredByHeader: false,
   // The styles are small: sending them inside the page saves a round trip on slow networks.
   experimental: { inlineCss: true },
-  images: { formats: ["image/avif", "image/webp"] },
+  // WebP only: at these qualities it keeps fine detail that AVIF smooths away.
+  images: { formats: ["image/webp"], qualities: [85, 90] },
   async headers() {
     return [{ source: "/:path*", headers }];
   },

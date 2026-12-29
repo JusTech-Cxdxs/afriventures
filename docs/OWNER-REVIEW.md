@@ -4,11 +4,11 @@ These points come before anything in the other documents. The model is chanraini
 
 ## 1. Picture and film quality (the main complaint)
 The softness was made on our side: brand films were reduced to 960 px, the phone film to 640 px, and pictures to 1600 px at quality 75.
-- [ ] New films are in material/opening (1920x1080 and 864x1080) and material/brands. Use them as they are. Do not shrink or re-encode them.
-- [ ] Pictures: go back to the originals in material/images at their full size (up to 1920 px). Next.js image quality 90 for full-width pictures, 85 for cards. Correct `sizes`, so phones with sharp screens receive large enough files.
-- [ ] Never show a picture wider than its real size. Client pictures of about 1550 px go in cards or behind a shade, not at full width on large screens.
-- [ ] Remove the blurred filler bars above and below pictures in cards (Afcott Grains, Afcott Nigeria). Crop properly with a focus point.
-- [ ] Speed: first picture first, films after the page is ready and only when in view. Quality wins over a perfect speed score.
+- [x] New films are in material/opening (1920x1080 and 864x1080) and material/brands. Use them as they are. Do not shrink or re-encode them.
+- [x] Pictures: go back to the originals in material/images at their full size (up to 1920 px). Next.js image quality 90 for full-width pictures, 85 for cards. Correct `sizes`, so phones with sharp screens receive large enough files.
+- [x] Never show a picture wider than its real size. Client pictures of about 1550 px go in cards or behind a shade, not at full width on large screens.
+- [x] Remove the blurred filler bars above and below pictures in cards (Afcott Grains, Afcott Nigeria). Crop properly with a focus point.
+- [x] Speed: first picture first, films after the page is ready and only when in view. Quality wins over a perfect speed score.
 
 ## 2. Films play by themselves
 - [ ] The opening film and every vehicle film start by themselves, silently, in a loop, as on the two reference sites. No play or pause buttons on them. They pause when off screen, and stay as pictures with reduced motion or data saving on.

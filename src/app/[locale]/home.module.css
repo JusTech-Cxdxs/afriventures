@@ -28,8 +28,11 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .card:hover .arrow { background: #fff; color: #0b2a1c; }
 
 .trio > li { width: min(80vw, 22rem); }
-.companies > li { width: min(72vw, 19rem); }
-.companies .card { aspect-ratio: 3 / 4; }
+.companies > li { display: flex; width: min(78vw, 22rem); }
+/* Company signs are shown whole: the words sit under the picture, never on it. */
+.companies .card { flex: 1; flex-direction: column; align-items: stretch; aspect-ratio: auto; background: #0b1c12; }
+.companies .card::after { display: none; }
+.photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
 .companies .cardTitle { font-size: 1.35rem; }
 
 .marquee { margin-top: clamp(2.5rem, 5vw, 4rem); overflow: hidden; border-block: 1px solid var(--rule); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }

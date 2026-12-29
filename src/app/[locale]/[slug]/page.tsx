@@ -66,7 +66,7 @@ export default async function Page(props: Props) {
           <p className="lead">{page.intro}</p>
         </div>
         <div className={styles.heroPictures}>
-          <Slider label={page.title} labels={content.slider} slides={page.hero} variant="hero" auto priority sizes="(min-width: 60rem) 62vw, 100vw" />
+          <Slider label={page.title} labels={content.slider} slides={page.hero} variant="hero" auto priority sizes="(min-width: 60rem) 70vw, 200vw" />
         </div>
       </header>
 
