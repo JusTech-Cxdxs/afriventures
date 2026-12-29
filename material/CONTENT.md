@@ -6,6 +6,7 @@ Sources, in order: (1) Mr Bhushan's draft, https://cozy-truffle-db6e9a.netlify.a
 
 ## To be confirmed by the client (keep editable in the admin)
 - "20+ countries" in the draft; the video map shows 13: Nigeria, Ghana, Cameroon, Ivory Coast, Kenya, Tanzania, Malawi, Mozambique, South Africa, plus markets in UAE, India, China, Vietnam. Do not list countries beside the "20+" figure until confirmed.
+- The film's "Global Network" map labels its countries in two groups. **Origins:** Nigeria, Ghana, Cameroon, Ivory Coast, Kenya, Tanzania, Malawi, Mozambique, South Africa. **Markets:** UAE, India, China, Vietnam. Where nothing more is known about a country, show only that label (Origin or Market) and nothing else.
 - 21+ products, 2,600+ customers
 - Head office address and phone number: leave out until supplied. Never print a placeholder on the page.
 - BAIC and Arcfox appear in his pictures but are not named in the video. Do not list them as brands until confirmed.
@@ -63,7 +64,7 @@ Committed to responsible growth, we create lasting value for our people, our par
 - **Environment:** sustainable farming through agricultural extension programmes; partnering with smallholder farmers; responsible sourcing and processing
 - **Social:** contract farming; group-owned public health centres focused on women and child care; continuous learning; specialised courses at renowned institutions in Finance, IT, Production, Business Management and more
 - **Governance:** 165+ years of heritage; sustainable value creation; enduring partnerships; joint ventures with reputable international partners
-- **Community health:** G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. Support for Indo Eye Care, Lagos, and an eye hospital in Abuja (confirm its exact name). Blood donation drives and revived healthcare centres.
+- **Community health:** the group's primary healthcare centres, including G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. (Do not say the two hospitals alone served that number.) Support for Indo Eye Care, Lagos, and an eye hospital in Abuja (confirm its exact name). Blood donation drives and revived healthcare centres.
 
 ## Careers
 Build your career with us. Explore opportunities across our businesses and locations. No open roles are supplied yet: invite CVs by email instead of showing an empty list.
