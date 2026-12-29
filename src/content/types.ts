@@ -202,7 +202,7 @@ export type SiteContent = {
     figures: { value: string; label: string }[];
     businesses: Band & { cards: Card[] };
     companies: Band & { link: Link; cards: (Omit<Card, "href">)[] };
-    brands: { title: string; text: string; partnersTitle: string; partners: string[] };
+    brands: { title: string; text: string; partnersTitle: string; /** A logo, once added, replaces the name */ partners: { name: string; logo?: string }[] };
     map: {
       title: string;
       text: string;

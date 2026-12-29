@@ -1,11 +1,12 @@
 import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LegalArticle } from "@/components/page/LegalArticle";
+import { PageHero } from "@/components/page/PageHero";
 import { ContentSection } from "@/components/page/Sections";
 import { Gallery } from "@/components/slider/Gallery";
-import { Slider } from "@/components/slider/Slider";
 import { getContent } from "@/content";
 import type { ContentPage } from "@/content/types";
 import styles from "./slug.module.css";
@@ -62,18 +63,13 @@ export default async function Page(props: Props) {
 
   return (
     <>
-      <header className={styles.hero}>
-        <div className={styles.heroText}>
-          {/* About and ESG have long headings: the menu name is used for them. */}
-          <Breadcrumb {...crumbs} current={[header.about, header.esg, header.careers].find((l) => l.href === `/${page.slug}`)?.label ?? page.title} />
-          <p className="eyebrow">{page.family}</p>
-          <h1>{page.title}</h1>
-          <p className="lead">{page.intro}</p>
-        </div>
-        <div className={styles.heroPictures}>
-          <Slider label={page.title} labels={content.slider} slides={page.hero} variant="hero" auto priority sizes="(min-width: 60rem) 70vw, 200vw" />
-        </div>
-      </header>
+      <PageHero pictures={page.hero} labels={content.slider} label={page.title}>
+        {/* About and ESG have long headings: the menu name is used for them. */}
+        <Breadcrumb {...crumbs} current={[header.about, header.esg, header.careers].find((l) => l.href === `/${page.slug}`)?.label ?? page.title} />
+        <p className="eyebrow">{page.family}</p>
+        <h1>{page.title}</h1>
+        <p className="lead">{page.intro}</p>
+      </PageHero>
 
       <nav className={styles.jump} aria-label={labels.onThisPage}>
         <ul className="wrap">
@@ -132,8 +128,9 @@ export default async function Page(props: Props) {
               .filter((p) => p.slug !== page.slug)
               .map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/${p.slug}`} className="more">
-                    {p.title}
+                  <Link href={`/${p.slug}`}>
+                    <Image src={p.hero[0].src} alt="" fill sizes="(min-width: 60rem) 24rem, 50vw" quality={85} style={{ objectPosition: p.hero[0].focus }} />
+                    <span>{p.title}</span>
                   </Link>
                 </li>
               ))}

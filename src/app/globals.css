@@ -65,9 +65,9 @@ ul { list-style: none; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
 h1, h2, h3 { font-family: var(--font-display), Georgia, serif; font-weight: 500; color: var(--ink); line-height: 1.12; letter-spacing: -0.012em; text-wrap: balance; }
-h1 { font-size: clamp(2.35rem, 1.3rem + 3.6vw, 4.25rem); line-height: 1.05; }
-h2 { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.75rem); letter-spacing: -0.02em; }
-h3 { font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.85rem); }
+h1 { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.75rem); line-height: 1.08; }
+h2 { font-size: clamp(1.75rem, 1.2rem + 1.8vw, 3rem); letter-spacing: -0.015em; }
+h3 { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem); }
 p { text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 

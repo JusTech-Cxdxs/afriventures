@@ -3,7 +3,7 @@
 .track::-webkit-scrollbar { display: none; }
 .track:focus-visible { outline-offset: -3px; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
-.frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--pale); }
+.frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--pale); }
 .frame img { object-fit: cover; transition: transform 7s ease-out, opacity 0.6s; }
 .whole { background: var(--pale); }
 .full .whole { background: none; }
@@ -60,3 +60,7 @@
   .wide .frame { aspect-ratio: 21 / 9; }
   .full .frame { height: 72dvh; }
 }
+
+/* Edge-to-edge pictures and the full-screen viewer keep square corners; cards are rounded by their card. */
+.wide .frame, .full .frame { border-radius: 0; }
+@media (min-width: 60rem) { .wide .slide { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); } .wide .frame { border-radius: var(--radius); } }

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { NewsCards } from "@/components/NewsCards";
-import styles from "@/components/page/Article.module.css";
+import { PageHero } from "@/components/page/PageHero";
 import { getContent } from "@/content";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -18,13 +18,11 @@ export default async function News({ params }: Props) {
   if (!news.articles.length) notFound();
   return (
     <>
-      <header className={styles.head}>
-        <div className="wrap">
-          <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={news.title} />
-          <h1>{news.title}</h1>
-          <p className="lead">{news.homeText}</p>
-        </div>
-      </header>
+      <PageHero pictures={[news.articles[0].picture]}>
+        <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={news.title} />
+        <h1>{news.title}</h1>
+        <p className="lead">{news.homeText}</p>
+      </PageHero>
       <div className="wrap section">
         <NewsCards news={news} level="h2" />
       </div>

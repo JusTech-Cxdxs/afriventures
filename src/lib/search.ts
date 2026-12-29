@@ -30,7 +30,7 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
     front(home.map.title, "#where-we-work", home.map.countries.flatMap((c) => [c.name, ...c.facts])),
     front(home.film.title, "#film", [home.film.text]),
     front(home.impact.eyebrow, "#impact", [home.impact.figure.value, home.impact.figure.text, ...home.impact.pillars.map((p) => `${p.title} ${p.text}`)]),
-    front(home.brands.partnersTitle, "#brands", home.brands.partners),
+    front(home.brands.partnersTitle, "#brands", home.brands.partners.map((p) => p.name)),
     ...[...businessPages, ...companyPages].flatMap((p) => [
       { title: p.title, page: p.family, href: `/${p.slug}`, text: [p.intro, ...(p.where ?? []).map((w) => `${w.place} ${w.what}`)].join(" ") },
       ...p.sections

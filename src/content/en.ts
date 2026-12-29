@@ -323,7 +323,7 @@ export const en: SiteContent = {
       title: "Vehicle brands",
       text: "Choose a brand to see its range.",
       partnersTitle: "Our partners and brands",
-      partners: ["Mahindra & Mahindra", "CFAO", "Mitsubishi", "Sinotruk", "Tata", "Hero", "Foton", "Isuzu", "Soueast", "BAIC", "Arcfox"],
+      partners: [{ name: "Mahindra & Mahindra" }, { name: "CFAO" }, { name: "Mitsubishi" }, { name: "Sinotruk" }, { name: "Tata" }, { name: "Hero" }, { name: "Foton" }, { name: "Isuzu" }, { name: "Soueast" }, { name: "BAIC" }, { name: "Arcfox" }],
     },
     map: {
       title: "Where we work",

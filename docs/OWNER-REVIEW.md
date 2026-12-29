@@ -50,9 +50,9 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 - [x] Choosing a country sends a brighter light along its line, and its card comes forward. Drawn with SVG or canvas in our own code, light on the battery, stopped when off screen and with reduced motion on.
 
 ## 8. Other corrections
-- [ ] Favicon: use material/brand/leaf.svg, favicon.ico and apple-touch-icon.png, the same leaf as the other two sites.
-- [ ] Other Ventures card: show the Mitsubishi Motors sign clearly in the picture, not cut or covered by the words.
-- [ ] The moving line of partner names stays as text for now, built so that real logos can replace the names from the admin later.
-- [ ] Headings: check every heading for size, spacing and line breaks beside the reference sites. No heading larger than it needs to be.
-- [ ] Light and dark mode: every section, menu and card checked in both.
-- [ ] Inner pages get the same new style as the homepage.
+- [x] Favicon: use material/brand/leaf.svg, favicon.ico and apple-touch-icon.png, the same leaf as the other two sites.
+- [x] Other Ventures card: show the Mitsubishi Motors sign clearly in the picture, not cut or covered by the words.
+- [x] The moving line of partner names stays as text for now, built so that real logos can replace the names from the admin later.
+- [x] Headings: check every heading for size, spacing and line breaks beside the reference sites. No heading larger than it needs to be.
+- [x] Light and dark mode: every section, menu and card checked in both.
+- [x] Inner pages get the same new style as the homepage.
