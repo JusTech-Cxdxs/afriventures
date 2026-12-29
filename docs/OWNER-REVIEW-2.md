@@ -36,14 +36,14 @@ First compare this list with what is already on main. Skip anything already done
 - [x] Mahindra, CFAO, Sinotruk, Tata and Hero: the owner will supply them. Until then leave these five out of the logo line. Do not mix logos and words.
 
 ## 7. Pictures and cards
-- [ ] Arcfox: use the new picture in material/brands/arcfox.jpg. It shows the same car as the film.
+- [x] Arcfox: use the new picture in material/brands/arcfox.jpg. It shows the same car as the film.
 - [x] Every card on the whole site (Careers "Our people, our strength", About "Our companies", business pages, news): caption, title and text start on the same left line. Now the caption sits at the card's edge while the title and text are pushed in. Fix it once in the shared card, then check every page.
 - [x] The same fault is on Mobility: "Diagnostics" and "Tyre showroom" sit at the card's edge, while the lines, title and text below are pushed in. Give the caption, lines, arrows, title and text one shared left margin inside the card.
 - [x] Mobility, on a desktop: the bar of section names (Assembly plant, Commercial Vehicles, Passenger Vehicles...) lies over the pictures. Give it a solid background, and stop the pictures and headings from sliding under it when a section is opened.
 - [x] The full-screen picture viewer is broken on every page that has "pictures": Close and the arrows are huge white boxes, their words and arrows cannot be seen, and one arrow is off the screen. Cause: in Gallery.module.css, ".gallery button" (width 100%, height, pale background) and ".gallery img" also reach the buttons inside the viewer. Limit those rules to the small pictures (".gallery li button", ".gallery li img").
 - [x] Then make the viewer worthy of the site: the picture as large as the screen allows and never cut, a round close button at the top right, clear previous and next buttons (at the two sides on a desktop, at the bottom on a phone), the caption and "3 / 12", and a row of small pictures on a desktop. Swipe, keyboard arrows, Escape, and a tap outside the picture to close. The phone's own back button closes the viewer and does not leave the page.
 - [x] The picture fills the card from side to side, with no white strip beside it and no separate rounded box inside the card. If the caption only repeats the title (Springfield Agro, Springfield Agro), leave the caption out.
-- [ ] Rows of cards on phones: a card always comes to rest whole at the left margin, with only a small part of the next one showing. Never cut on both sides. The row runs to the edge of the screen, and shadows are not cut off. Equal card heights, no empty space at the bottom.
+- [x] Rows of cards on phones: a card always comes to rest whole at the left margin, with only a small part of the next one showing. Never cut on both sides. The row runs to the edge of the screen, and shadows are not cut off. Equal card heights, no empty space at the bottom.
 - [ ] The Afri Ventures picture with the globe (material/brand/film-poster.jpg): use it as the cover of the corporate video and at the top of the heritage part of About, brought to life with a slow turning globe, drifting particles and a soft shine across the logo.
 
 ## 8. Colour

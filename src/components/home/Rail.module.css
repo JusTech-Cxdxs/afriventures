@@ -8,3 +8,11 @@
 .arrows button:hover:enabled { background: rgb(127 127 127 / 0.18); }
 .arrows button:disabled { opacity: 0.3; cursor: default; }
 @media (min-width: 48rem) { .list { gap: 1.25rem; } .arrows { display: flex; } }
+/* On phones a card rests whole at the left margin with a small part of the next showing: the gap is as wide as
+   the margin, so the one before is off the screen, and there is room for the last card to come to the margin too. */
+@media (max-width: 47.99rem) {
+  .list { --card: min(100vw - 2 * var(--gutter) - 2rem, 22rem); gap: var(--edge); }
+  .list > li { width: var(--card) !important; }
+  .list::after { content: ""; flex: 0 0 max(0px, 100vw - var(--card) - 3 * var(--edge)); }
+  .list::-webkit-scrollbar { display: none; }
+}
