@@ -76,7 +76,7 @@
 /* Every card is the same size. */
 .cards { --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2)); display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.6rem var(--edge) 0.5rem; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .cards::-webkit-scrollbar { display: none; }
-.cards > li { display: flex; flex: 0 0 min(18rem, 78vw); flex-direction: column; height: 17.5rem; padding: 1.1rem 1.2rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.1); border-top: 3px solid var(--group); border-radius: var(--radius); background: #0f2217; scroll-snap-align: start; transition: translate 0.35s var(--ease), border-color 0.3s, background-color 0.3s, box-shadow 0.35s; }
+.cards > li { display: flex; flex: 0 0 min(18rem, 78vw); flex-direction: column; height: 16rem; padding: 1.1rem 1.2rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.1); border-top: 3px solid var(--group); border-radius: var(--radius); background: #0f2217; scroll-snap-align: start; transition: translate 0.35s var(--ease), border-color 0.3s, background-color 0.3s, box-shadow 0.35s; }
 .cards > li:hover { background: #142d1e; }
 .cards > li[data-chosen] { translate: 0 -0.4rem; border-color: var(--group); background: #142d1e; box-shadow: 0 0.9rem 2rem rgb(0 0 0 / 0.35); }
 .choose { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.75rem; align-items: center; text-align: left; }
@@ -118,3 +118,8 @@
 /* Captive insurance is pale mint and wears a ring, so that it cannot be taken for the other two. */
 .halo { fill: none; stroke: var(--group); stroke-width: 1.6; pointer-events: none; }
 .tabs button[data-role="insurance"]::before { box-shadow: 0 0 0 2px #0b2a1c, 0 0 0 3.5px var(--group); }
+
+.cards ul li.company, .panel li.company { display: block; padding-block: 0; }
+.company a { display: inline-flex; align-items: center; min-height: 2.75rem; color: #fff; line-height: 1.35; text-decoration: underline; text-decoration-color: var(--group); text-underline-offset: 0.3em; }
+.panel li.company { border-top: 1px solid rgb(255 255 255 / 0.1); }
+a.more { display: inline-flex; align-items: center; overflow-wrap: anywhere; }
