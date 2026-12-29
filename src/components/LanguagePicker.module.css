@@ -1,0 +1,14 @@
+.box { position: relative; }
+.open { display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; min-width: 2.75rem; height: 2.75rem; padding-inline: 0.35rem; border-radius: 3rem; }
+.open:hover { background: rgb(127 127 127 / 0.16); }
+.open span { font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+.menu { position: absolute; right: -3rem; top: calc(100% + 0.5rem); z-index: 5; width: 13.5rem; max-height: min(36rem, calc(100svh - 6rem)); overflow-y: auto; padding-block: 0.35rem; border: 1px solid var(--rule); border-radius: 1rem; background: var(--card); box-shadow: var(--shadow); list-style: none; animation: pop 0.25s var(--ease) both; }
+.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; padding-inline: 1.1rem; text-align: start; color: var(--ink); }
+.menu button:hover { background: var(--pale); }
+.menu button[aria-pressed="true"] { font-weight: 700; color: var(--accent); }
+.menu button[aria-pressed="true"]::after { content: "✓"; }
+.note { padding: 0.5rem 1.1rem 0.35rem; border-top: 1px solid var(--rule); font-size: 0.75rem; line-height: 1.45; color: var(--muted); }
+@media (max-width: 23.5rem) {
+  .open span { display: none; }
+}
+@keyframes pop { from { opacity: 0; translate: 0 -0.5rem; } }

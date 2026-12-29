@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -51,7 +52,9 @@ const photographs = (page: ContentPage) => {
 
 export default async function Page(props: Props) {
   const { content, page, legal } = await find(props);
-  if (!page) return <LegalArticle page={legal!} others={content.footer.legal} />;
+  const { header } = content;
+  const crumbs = { label: header.breadcrumb, trail: [header.start] };
+  if (!page) return <LegalArticle page={legal!} others={content.footer.legal} crumbs={crumbs} />;
   const labels = content.businessLabels;
   const business = content.businessPages.includes(page);
   const context = { brands: content.brands, labels, slider: content.slider };
@@ -61,6 +64,8 @@ export default async function Page(props: Props) {
     <>
       <header className={styles.hero}>
         <div className={styles.heroText}>
+          {/* About and ESG have long headings: the menu name is used for them. */}
+          <Breadcrumb {...crumbs} current={[header.about, header.esg, header.careers].find((l) => l.href === `/${page.slug}`)?.label ?? page.title} />
           <p className="eyebrow">{page.family}</p>
           <h1>{page.title}</h1>
           <p className="lead">{page.intro}</p>

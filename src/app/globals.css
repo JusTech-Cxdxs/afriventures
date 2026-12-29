@@ -107,6 +107,9 @@ p { text-wrap: pretty; }
 .skip:focus { position: fixed; top: 0.5rem; left: 0.5rem; z-index: 100; width: auto; height: auto; clip-path: none; padding: 0.75rem 1rem; background: var(--paper); color: var(--ink); }
 .enter { animation: rise 0.55s var(--ease); }
 /* Room for the bar of buttons at the foot of a phone or tablet. */
-@media (max-width: 63.99rem) {
-  body { padding-bottom: calc(4.25rem + env(safe-area-inset-bottom)); background: var(--paper); }
-}
+
+/* The translator's own bar and pop-ups stay out of the layout. */
+.goog-te-banner-frame, .skiptranslate > iframe, #goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+body { top: 0 !important; }
+.goog-text-highlight { background: none !important; box-shadow: none !important; }
+.translated-rtl { direction: rtl; }

@@ -4,14 +4,18 @@ const dev = process.env.NODE_ENV !== "production";
 
 // Public pages are built ahead of time, so there is no per-request nonce: Next.js needs its own
 // inline scripts allowed. Nothing typed by a visitor is ever printed on these pages.
+// Google Translate is loaded only when a visitor picks a language; its addresses are allowed for that.
+const google = "https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com https://www.google.com";
+
 const contentSecurityPolicy = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline'${dev ? " 'unsafe-eval'" : ""}`,
-  "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data:",
+  `script-src 'self' 'unsafe-inline' ${google}${dev ? " 'unsafe-eval'" : ""}`,
+  `style-src 'self' 'unsafe-inline' ${google}`,
+  `img-src 'self' data: ${google} https://fonts.gstatic.com`,
   "font-src 'self'",
   "media-src 'self' https:", // the corporate film's address is a setting
-  `connect-src 'self'${dev ? " ws:" : ""}`,
+  `connect-src 'self' ${google}${dev ? " ws:" : ""}`,
+  `frame-src 'self' ${google}`,
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

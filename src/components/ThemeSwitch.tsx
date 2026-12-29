@@ -65,3 +65,27 @@ export function ThemeSwitch({ labels }: { labels: SiteContent["theme"] }) {
     </div>
   );
 }
+
+/** The same choice laid out as three buttons, for the phone menu. */
+export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
+  const [choice, setChoice] = useState<Choice>("light");
+  useEffect(() => setChoice((localStorage.getItem("theme") as Choice | null) ?? "light"), []);
+  return (
+    <div className={styles.choice} role="group" aria-label={labels.label}>
+      {choices.map((c) => (
+        <button
+          key={c}
+          type="button"
+          aria-pressed={choice === c}
+          onClick={() => {
+            localStorage.setItem("theme", c);
+            setChoice(c);
+            applyTheme();
+          }}
+        >
+          {c === "system" ? labels.device : labels[c]}
+        </button>
+      ))}
+    </div>
+  );
+}

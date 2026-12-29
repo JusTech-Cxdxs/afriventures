@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { getContent } from "@/content";
@@ -11,11 +12,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function Contact({ params }: Props) {
-  const { contactPage, company } = getContent((await params).locale);
+  const { contactPage, company, header } = getContent((await params).locale);
   return (
     <div className="wrap section">
       <div className={styles.top}>
         <div>
+      <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={contactPage.title} />
       <h1>{contactPage.title}</h1>
       <p className={`lead ${styles.intro}`}>{contactPage.intro}</p>
       <p>

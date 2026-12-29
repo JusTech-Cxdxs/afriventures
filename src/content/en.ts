@@ -45,7 +45,8 @@ export const en: SiteContent = {
   contactPage,
   legalPages,
   news,
-  theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device" },
+  theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
+  language: { label: "Language", note: "Translated by Google. Some words may be imperfect." },
   cookies: {
     title: "Your choice on cookies",
     text: "This site works without tracking. With your permission we may also count visits, to improve it.",
@@ -74,6 +75,7 @@ export const en: SiteContent = {
   },
   search: { open: "Search", title: "Search this site", label: "What are you looking for?", none: "Nothing matches. Try another word, or contact us.", close: "Close", hint: "For example: fertilizer, Foton, cashew" },
   header: {
+    start: { label: "Home", href: "/" },
     about: { label: "About", href: "/about" },
     businesses: "Our Businesses",
     esg: { label: "ESG", href: "/esg" },
@@ -83,10 +85,10 @@ export const en: SiteContent = {
     contactButton: { label: "Contact us", href: "/contact" },
     home: "Afri Ventures, home",
     menu: "Menu",
-    dock: { businesses: "Businesses" },
     close: "Close",
     skip: "Skip to content",
     navigation: "Main",
+    breadcrumb: "You are here",
   },
   menu: [
     {
@@ -192,6 +194,7 @@ export const en: SiteContent = {
       { label: "Other Ventures", href: ventures },
     ],
     company: [
+      { label: "Home", href: "/" },
       { label: "About", href: "/about" },
       { label: "ESG", href: "/esg" },
       { label: "Careers", href: "/careers" },

@@ -3,49 +3,39 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { MenuGroup, SiteContent } from "@/content/types";
+import type { MenuGroup, Picture, SiteContent } from "@/content/types";
 import styles from "./Header.module.css";
+import { LanguagePicker } from "./LanguagePicker";
 import { Search } from "./Search";
-import { ThemeSwitch } from "./ThemeSwitch";
-
-function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
-  return group.sections.map((s) => (
-    <div key={s.title ?? group.title}>
-      {s.title ? <p className={styles.sub}>{s.title}</p> : null}
-      <ul>
-        {s.links.map((l) => (
-          <li key={l.href}>
-            <Link href={l.href} onClick={onPick}>
-              {l.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  ));
-}
+import { ThemeChoice, ThemeSwitch } from "./ThemeSwitch";
 
 type Props = {
   header: SiteContent["header"];
   menu: MenuGroup[];
+  /** The picture for a menu link, by its address */
+  pictures: Record<string, Picture>;
   search: SiteContent["search"];
   searchIndex: string;
   theme: SiteContent["theme"];
+  language: SiteContent["language"];
 };
 
-export function Header({ header, menu, search, searchIndex, theme }: Props) {
+export function Header({ header, menu, pictures, search, searchIndex, theme, language }: Props) {
   const [panel, setPanel] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  // The phone's full-screen menu shows everything, or the businesses alone.
-  const [view, setView] = useState<"all" | "businesses">("all");
-  const sheet = useRef<HTMLDialogElement>(null);
+  // The wide menu: the business under the pointer, and the picture it or one of its links shows.
+  const [group, setGroup] = useState(0);
+  const [shown, setShown] = useState<Picture>(menu[0].picture);
+  const drawer = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
-  const path = usePathname();
+  const leaving = useRef(0);
+  // English pages are served without their prefix, so it is taken off before comparing.
+  const path = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
 
   const close = () => {
     setPanel(false);
-    sheet.current?.close();
+    drawer.current?.close();
   };
 
   useEffect(close, [path]);
@@ -56,11 +46,6 @@ export function Header({ header, menu, search, searchIndex, theme }: Props) {
     window.addEventListener("scroll", look, { passive: true });
     return () => window.removeEventListener("scroll", look);
   }, []);
-
-  const openSheet = (what: "all" | "businesses") => {
-    setView(what);
-    sheet.current?.showModal();
-  };
 
   useEffect(() => {
     if (!panel) return;
@@ -78,10 +63,26 @@ export function Header({ header, menu, search, searchIndex, theme }: Props) {
     };
   }, [panel]);
 
+  const pick = (i: number, picture = menu[i].picture) => {
+    setGroup(i);
+    setShown(picture);
+  };
+  const open = () => {
+    clearTimeout(leaving.current);
+    if (!panel) pick(Math.max(0, menu.findIndex((g) => g.href === path)));
+    setPanel(true);
+  };
+
+  const here = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
+  const mark = (href: string) => (here(href) ? ("page" as const) : undefined);
+  const inBusinesses = menu.some((g) => here(g.href));
+  const first = [header.start, header.about];
+  const after = [header.esg, ...header.more, header.careers];
+
   const logo = (
     <>
-      <Image src="/brand/logo.png" alt="" width={186} height={44} className={`${styles.logo} ${styles.onLight}`} loading="eager" />
-      <Image src="/brand/logo-on-dark.png" alt="" width={186} height={44} className={`${styles.logo} ${styles.onDark}`} loading="eager" />
+      <Image src="/brand/logo.png" alt="" width={186} height={50} className={`${styles.logo} ${styles.onLight}`} loading="eager" quality={90} />
+      <Image src="/brand/logo-on-dark.png" alt="" width={186} height={50} className={`${styles.logo} ${styles.onDark}`} loading="eager" quality={90} />
     </>
   );
 
@@ -93,108 +94,142 @@ export function Header({ header, menu, search, searchIndex, theme }: Props) {
             {logo}
           </Link>
           <nav className={styles.nav} aria-label={header.navigation}>
-            <Link href={header.about.href}>{header.about.label}</Link>
-            <button ref={trigger} type="button" aria-expanded={panel} aria-controls="businesses-panel" onClick={() => setPanel((o) => !o)}>
-              {header.businesses}
-              <span className={styles.chevron} aria-hidden />
-            </button>
-            <Link href={header.esg.href}>{header.esg.label}</Link>
-            <Link href={header.careers.href}>{header.careers.label}</Link>
-            {header.more.map((l) => (
-              <Link key={l.href} href={l.href}>
+            {first.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={mark(l.href)}>
                 {l.label}
               </Link>
             ))}
-            <Link href={header.contactButton.href} className="button">
-              {header.contactButton.label}
-            </Link>
+            <button
+              ref={trigger}
+              type="button"
+              aria-expanded={panel}
+              aria-controls="businesses-panel"
+              data-current={inBusinesses || undefined}
+              onClick={() => (panel ? setPanel(false) : open())}
+              onPointerEnter={(e) => e.pointerType === "mouse" && open()}
+              onPointerLeave={(e) => {
+                if (e.pointerType === "mouse") leaving.current = window.setTimeout(() => setPanel(false), 250);
+              }}
+            >
+              {header.businesses}
+              <span className={styles.chevron} aria-hidden />
+            </button>
+            {after.map((l) => (
+              <Link key={l.href} href={l.href} aria-current={mark(l.href)}>
+                {l.label}
+              </Link>
+            ))}
           </nav>
           <div className={styles.tools}>
-          <Search labels={search} index={searchIndex} />
-          <ThemeSwitch labels={theme} />
+            <Search labels={search} index={searchIndex} />
+            <LanguagePicker labels={language} />
+            <span className={styles.wide}>
+              <ThemeSwitch labels={theme} />
+            </span>
+            <Link href={header.contactButton.href} className={`button ${styles.cta}`}>
+              {header.contactButton.label}
+            </Link>
+            <button type="button" className={styles.burger} onClick={() => drawer.current?.showModal()} aria-label={header.menu} aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden>
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </svg>
+            </button>
           </div>
         </div>
-        <div id="businesses-panel" className={styles.panel} hidden={!panel}>
-          <div className={`wrap ${styles.panelGrid}`}>
-            {menu.map((g) => (
-              <div key={g.title}>
-                <Link href={g.href} className={styles.thumb} onClick={close} tabIndex={-1} aria-hidden>
-                  <Image src={g.picture.src} alt="" fill sizes="30rem" quality={85} />
-                </Link>
-                <p className="eyebrow">{g.family}</p>
-                <Link href={g.href} className={styles.groupTitle} onClick={close}>
-                  {g.title}
-                </Link>
-                <Columns group={g} onPick={close} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </header>
 
-      <nav className={styles.dock} aria-label={header.navigation}>
-        <button type="button" onClick={() => openSheet("all")} aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M4 7h16M4 12h16M4 17h10" />
-          </svg>
-          {header.menu}
-        </button>
-        <button type="button" onClick={() => openSheet("businesses")} aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
-          </svg>
-          {header.dock.businesses}
-        </button>
-        <button type="button" onClick={() => window.dispatchEvent(new Event("open-search"))} aria-haspopup="dialog">
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <circle cx="10.5" cy="10.5" r="6.5" />
-            <path d="m20 20-4.7-4.7" />
-          </svg>
-          {search.open}
-        </button>
-        <Link href={header.contact.href}>
-          <svg viewBox="0 0 24 24" aria-hidden>
-            <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
-          </svg>
-          {header.contact.label}
-        </Link>
-      </nav>
-
-      <dialog ref={sheet} className={styles.sheet} aria-label={header.menu} data-view={view}>
-        <div className={styles.sheetTop}>
-          {logo}
-          <button type="button" onClick={close} aria-label={header.close}>
-            ✕
-          </button>
-        </div>
-        <nav className={styles.sheetBody} aria-label={header.navigation}>
-          <p className="eyebrow">{header.businesses}</p>
-          {menu.map((g) => (
-            <details key={g.title} name="business">
-              <summary>
-                <span className={styles.shot}>
-                  <Image src={g.picture.src} alt="" fill sizes="180vw" quality={85} />
-                </span>
-                <span className={styles.shotName}>{g.title}</span>
-              </summary>
-              <Link href={g.href} className="more" onClick={close}>
-                {g.title}
-              </Link>
-              <Columns group={g} onPick={close} />
-            </details>
-          ))}
-          {view === "all" ? (
-            <ul className={styles.sheetLinks}>
-              {[header.about, header.esg, header.careers, ...header.more, header.contact].map((l) => (
-                <li key={l.href}>
-                  <Link href={l.href} onClick={close}>
-                    {l.label}
+        <div
+          id="businesses-panel"
+          className={styles.panel}
+          hidden={!panel}
+          onPointerEnter={() => clearTimeout(leaving.current)}
+          onPointerLeave={(e) => {
+            if (e.pointerType === "mouse") leaving.current = window.setTimeout(() => setPanel(false), 250);
+          }}
+        >
+          <div className={`wrap ${styles.mega}`}>
+            <ul className={styles.groups}>
+              {menu.map((g, i) => (
+                <li key={g.href}>
+                  <Link href={g.href} onClick={close} onPointerEnter={() => pick(i)} onFocus={() => pick(i)} data-on={i === group || undefined} aria-current={mark(g.href)}>
+                    <span className={styles.thumb}>
+                      <Image src={g.picture.src} alt="" fill sizes="10rem" quality={85} />
+                    </span>
+                    <span>
+                      <strong>{g.title}</strong>
+                      <small>{g.family}</small>
+                    </span>
                   </Link>
                 </li>
               ))}
             </ul>
-          ) : null}
-        </nav>
+            <div key={group} className={styles.links}>
+              {menu[group].sections.map((s) => (
+                <div key={s.title ?? group}>
+                  {s.title ? <p>{s.title}</p> : null}
+                  <ul>
+                    {s.links.map((l) => (
+                      <li key={l.href}>
+                        <Link href={l.href} onClick={close} onPointerEnter={() => setShown(pictures[l.href] ?? menu[group].picture)} onFocus={() => setShown(pictures[l.href] ?? menu[group].picture)}>
+                          {l.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <Link href={menu[group].href} className={styles.feature} onClick={close} tabIndex={-1} aria-hidden>
+              <Image key={shown.src} src={shown.src} alt="" fill sizes="50rem" quality={85} style={{ objectPosition: shown.focus }} />
+              <span>{menu[group].title}</span>
+            </Link>
+          </div>
+        </div>
+      </header>
+
+      <dialog ref={drawer} className={styles.drawer} aria-label={header.menu} onClick={(e) => e.target === drawer.current && close()}>
+        <div className={styles.sheet}>
+          <div className={styles.drawerTop}>
+            <Link href="/" onClick={close} aria-label={header.home} className={styles.home}>
+              {logo}
+            </Link>
+            <button type="button" onClick={close} aria-label={header.close}>
+              ✕
+            </button>
+          </div>
+          <nav className={styles.drawerBody} aria-label={header.navigation}>
+            {first.map((l) => (
+              <Link key={l.href} href={l.href} onClick={close} aria-current={mark(l.href)}>
+                {l.label}
+              </Link>
+            ))}
+            <details open={inBusinesses || undefined}>
+              <summary data-current={inBusinesses || undefined}>{header.businesses}</summary>
+              <ul>
+                {menu.map((g) => (
+                  <li key={g.href}>
+                    <Link href={g.href} onClick={close} aria-current={mark(g.href)}>
+                      <span className={styles.thumb}>
+                        <Image src={g.picture.src} alt="" fill sizes="10rem" quality={85} />
+                      </span>
+                      {g.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+            {[...after, header.contact].map((l) => (
+              <Link key={l.href} href={l.href} onClick={close} aria-current={mark(l.href)}>
+                {l.label}
+              </Link>
+            ))}
+          </nav>
+          <div className={styles.drawerFoot}>
+            <ThemeChoice labels={theme} />
+            <Link href={header.contactButton.href} className="button" onClick={close}>
+              {header.contactButton.label}
+            </Link>
+          </div>
+        </div>
       </dialog>
     </>
   );
