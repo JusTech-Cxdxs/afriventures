@@ -6,7 +6,6 @@
 .frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--radius); background: var(--pale); }
 .frame img { object-fit: cover; transition: transform 7s ease-out, opacity 0.6s; }
 .whole { background: var(--pale); }
-.full .whole { background: none; }
 .hero .frame.whole img { object-fit: contain; }
 /* The picture on show drifts very slightly closer. */
 .hero [data-current] .frame:not(.whole) img { transform: scale(1.045); }
@@ -36,31 +35,28 @@
 /* Large opening slider: the caption and controls sit on the page margin. */
 .hero .slide figcaption, .hero .controls { padding-inline: var(--gutter); }
 
-.cards .track { gap: 1.25rem; scroll-snap-type: x proximity; }
-.cards .slide { flex-basis: min(82%, 23rem); }
+.cards > .track { gap: 1.25rem; }
+.cards > .track > .slide { flex-basis: min(82%, 23rem); }
+
+/* Inside a card the picture runs from side to side; its caption and buttons share the card's left line. */
+.card > .track > .slide > .frame { border-radius: 0; }
+.card > .track > .slide > figcaption, .card > .controls { padding-inline: var(--inset); }
+.card > .controls > .dots { margin-left: -0.5rem; }
 
 .wide .frame { aspect-ratio: 3 / 2; }
 .wide .slide figcaption, .wide .controls { padding-inline: var(--gutter); }
 
-.full .frame { aspect-ratio: auto; height: min(70dvh, 66vw * 1.2); min-height: 16rem; background: transparent; }
-.full .frame img { object-fit: contain; }
-.full .slide figcaption { text-align: center; color: #e6ece8; }
-.full .counter { color: #e6ece8; }
-.full .round { color: #fff; border-color: rgb(255 255 255 / 0.35); }
-.full .dots { display: none; }
 
 @media (min-width: 48rem) {
   .dots { display: flex; flex-wrap: wrap; }
   .counter { display: none; }
-  .full .counter { display: block; }
 }
 @media (min-width: 60rem) {
   .hero .frame { aspect-ratio: 16 / 10; }
   .hero .slide figcaption, .hero .controls { padding-left: 1.25rem; }
   .wide .frame { aspect-ratio: 21 / 9; }
-  .full .frame { height: 72dvh; }
 }
 
-/* Edge-to-edge pictures and the full-screen viewer keep square corners; cards are rounded by their card. */
-.wide .frame, .full .frame { border-radius: 0; }
+/* Edge-to-edge pictures keep square corners. */
+.wide .frame { border-radius: 0; }
 @media (min-width: 60rem) { .wide .slide { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); } .wide .frame { border-radius: var(--radius); } }

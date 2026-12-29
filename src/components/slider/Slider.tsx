@@ -11,13 +11,14 @@ type Props = {
   /** Photographs, one per slide. Leave out to slide any other content (cards). */
   slides?: Picture[];
   children?: ReactNode;
-  variant?: "hero" | "block" | "cards" | "wide" | "full";
+  variant?: "hero" | "block" | "card" | "cards" | "wide";
   /** Moves by itself. Only one such slider may be on a screen. */
   auto?: boolean;
   /** The first picture is the largest thing on the page: fetch it at once */
   priority?: boolean;
+  /** A caption that only repeats this is left out */
+  title?: string;
   sizes?: string;
-  start?: number;
 };
 
 const SECONDS = 6;
@@ -26,12 +27,12 @@ const SECONDS = 6;
  * The one slider of the site: swipe, arrows, dots, keyboard and captions.
  * Only the first photograph is fetched with the page; the others arrive as they are needed.
  */
-export function Slider({ label, labels, slides, children, variant = "block", auto, priority, sizes = "100vw", start = 0 }: Props) {
+export function Slider({ label, labels, slides, children, variant = "block", auto, priority, title, sizes = "100vw" }: Props) {
   const cards = Children.toArray(children);
   const count = slides?.length ?? cards.length;
   const track = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(start);
-  const [reach, setReach] = useState(start);
+  const [index, setIndex] = useState(0);
+  const [reach, setReach] = useState(0);
   const [seen, setSeen] = useState(false);
   const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
@@ -39,12 +40,12 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
   const [pages, setPages] = useState(true);
 
   const goTo = useCallback(
-    (to: number, smooth = true) => {
+    (to: number) => {
       const el = track.current;
       const slide = el?.children[(to + count) % count] as HTMLElement | undefined;
       if (!el || !slide) return;
       if (to < 0) setReach(count - 1);
-      const gentle = smooth && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const gentle = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       el.scrollTo({ left: slide.offsetLeft - (el.children[0] as HTMLElement).offsetLeft, behavior: gentle ? "smooth" : "instant" });
     },
     [count],
@@ -54,7 +55,6 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
     const el = track.current;
     if (!el) return;
     setStill(window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (start) goTo(start, false);
     const watch = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.35 });
     // A row whose cards all fit needs no arrows or dots.
     const size = new ResizeObserver(() => setPages(el.scrollWidth - el.clientWidth > 4));
@@ -64,7 +64,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
       watch.disconnect();
       size.disconnect();
     };
-  }, [start, goTo]);
+  }, []);
 
   // The next picture is fetched shortly before it can be asked for.
   useEffect(() => {
@@ -144,7 +144,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
                     />
                   ) : null}
                 </div>
-                {s.caption ? <figcaption>{s.caption}</figcaption> : null}
+                {s.caption && s.caption.toLowerCase() !== title?.toLowerCase() ? <figcaption>{s.caption}</figcaption> : null}
               </figure>
             ))
           : cards.map((child, i) => (

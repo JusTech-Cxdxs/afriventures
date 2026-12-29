@@ -1,8 +1,10 @@
-.opening { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(640px, 100svh); margin-top: calc(-1 * var(--header)); overflow: hidden; background: #07140d; color: #fff; touch-action: pan-y; }
+.opening { position: relative; isolation: isolate; display: flex; align-items: flex-end; min-height: max(35rem, 100svh); margin-top: calc(-1 * var(--header)); overflow: hidden; background: #07140d; color: #fff; touch-action: pan-y; }
 .slide { position: absolute; inset: 0; z-index: -2; opacity: 0; transition: opacity 1s ease; }
 .slide[data-on] { opacity: 1; }
 .frame { position: absolute; inset: 0; overflow: hidden; }
 .picture, .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film { opacity: 0; transition: opacity 0.4s; pointer-events: none; }
+.film[data-running] { opacity: 1; }
 .picture { object-position: var(--focus, 50% 50%); }
 .slide[data-on] .picture:not([data-whole]) { animation: zoom 7.5s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
 @keyframes zoom { from { transform: scale(1.05); } }
@@ -10,7 +12,7 @@
 /* Wide screens: shade from the left and from the foot; the right side of the picture stays bright. */
 .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 16 10 / 0.88), rgb(4 16 10 / 0.55) 38%, transparent 68%), linear-gradient(0deg, rgb(4 16 10 / 0.82), transparent 46%), linear-gradient(180deg, rgb(4 16 10 / 0.5), transparent 20%); }
 
-.over { padding-top: calc(var(--header) + 2rem); padding-bottom: 6.5rem; }
+.over { padding-top: calc(var(--header) + 2rem); padding-bottom: max(6.5rem, var(--cookie-space, 0px) + 1.5rem); }
 .stack { display: grid; align-items: end; }
 .words { grid-area: 1 / 1; max-width: 50rem; visibility: hidden; }
 .words[data-on] { visibility: visible; }
@@ -33,6 +35,7 @@
 .lines li[data-done] i { transform: none; opacity: 0.55; }
 .lines li[data-on] i { animation: fill 6.5s linear both; }
 .opening[data-still] .lines li[data-on] i { animation-play-state: paused; }
+.lines li[data-on] i[data-full] { animation: none; transform: none; }
 .lines button { display: none; position: absolute; inset: 0; width: 100%; }
 @keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 .round { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.28); border-radius: 50%; background: rgb(255 255 255 / 0.1); backdrop-filter: blur(10px); transition: background-color 0.25s, transform 0.2s; }
@@ -45,7 +48,7 @@
 @media (min-width: 48rem) {
   .lines { flex: 0 1 28rem; margin-right: auto; }
   .lines button { display: block; }
-  .over { padding-bottom: 7.5rem; }
+  .over { padding-bottom: max(7.5rem, var(--cookie-space, 0px) + 1.5rem); }
 }
 @media (min-width: 64rem) {
   .opening { min-height: max(560px, min(92svh, 920px)); }
@@ -67,13 +70,21 @@
   .words[data-place="aside"] .title { font-size: clamp(2rem, 3.2vw, 3.25rem); }
 }
 
+/* Phones and upright screens: the lines and arrows sit on the picture under the header, so they are
+   in view without scrolling and never under the cookie panel. */
+@media (max-aspect-ratio: 1/1), (max-width: 47.99rem) {
+  .controls { position: absolute; inset: calc(var(--header) + 0.5rem) var(--gutter) auto; margin: 0; }
+  /* The row of figure cards reaches 3.5rem up over the opening. */
+  .over { padding-top: calc(var(--header) + 4.5rem); padding-bottom: max(4.75rem, var(--cookie-space, 0px) + 0.75rem); }
+}
+
 @media (max-width: 29.99rem) {
   .actions > a { flex: 1 1 100%; }
   .title { font-size: 2.25rem; }
   .eyebrow::before { display: none; }
-  .over { padding-bottom: 5.5rem; }
-  .controls { margin-top: 1.25rem; }
 }
+/* With reduced motion the pictures still change, with a plain fade and no zoom. */
 @media (prefers-reduced-motion: reduce) {
+  .slide { transition: opacity 0.6s ease !important; }
   .lines li[data-on] i { transform: none; }
 }

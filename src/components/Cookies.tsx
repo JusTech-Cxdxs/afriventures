@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import styles from "./Cookies.module.css";
 
@@ -22,9 +22,22 @@ export function CookieNotice({ cookies }: { cookies: SiteContent["cookies"] }) {
     setOpen(false);
   };
 
+  // Tells the page how much of the screen's foot the notice covers, so nothing hides behind it.
+  const box = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const size = new ResizeObserver(() => document.documentElement.style.setProperty("--cookie-space", `${window.innerHeight - el.getBoundingClientRect().top}px`));
+    size.observe(el);
+    return () => {
+      size.disconnect();
+      document.documentElement.style.removeProperty("--cookie-space");
+    };
+  }, [open]);
+
   if (!open) return null;
   return (
-    <section className={styles.notice} aria-label={cookies.title}>
+    <section ref={box} className={styles.notice} aria-label={cookies.title}>
       <h2>{cookies.title}</h2>
       <p>
         {cookies.text} <Link href={cookies.more.href}>{cookies.more.label}</Link>
