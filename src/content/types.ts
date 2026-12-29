@@ -35,6 +35,10 @@ export type Section = {
   /** The anchor the menu links to */
   id: string;
   title: string;
+  /** Years to mark on the company's story */
+  years?: string[];
+  /** A figure that proves the point, set large */
+  figure?: { value: string; text: string };
   text?: string[];
   list?: { title: string; items: string[] };
   certificates?: { name: string; note: string }[];
@@ -43,8 +47,10 @@ export type Section = {
   enquire?: Link;
 };
 
-export type BusinessPage = {
+/** A page made of a heading, a large picture and sections: each business, About, ESG and Careers. */
+export type ContentPage = {
   slug: string;
+  /** The small line above the heading */
   family: string;
   title: string;
   description: string;
@@ -53,16 +59,25 @@ export type BusinessPage = {
   /** "cards" suits many short entries, such as the commodities */
   layout: "rows" | "cards";
   sections: Section[];
-  where: { place: string; what: string }[];
+  where?: { place: string; what: string }[];
   contact: { title: string; text: string; link: Link };
 };
 
 export type SiteContent = {
   brands: Brand[];
-  businessPages: BusinessPage[];
+  businessPages: ContentPage[];
+  companyPages: ContentPage[];
+  contactPage: {
+    title: string;
+    description: string;
+    intro: string;
+    action: string;
+    teams: { id: string; who: string; text: string }[];
+  };
+  privacyPage: { title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; pause: string; play: string; brands: string };
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
-  company: { name: string; tagline: string; groupLine: string; email: string; description: string };
+  company: { name: string; tagline: string; groupLine: string; email: string; website: string; description: string };
   film: { url: string; title: string; length: string; playLabel: string; poster: Picture };
   header: {
     about: Link;
@@ -104,7 +119,7 @@ export type SiteContent = {
       choose: string;
       countries: Country[];
     };
-    heritage: { eyebrow: string; title: string; text: string; more: Link };
+    heritage: { eyebrow: string; title: string; text: string; motto: string; more: Link };
     esg: {
       eyebrow: string;
       title: string;

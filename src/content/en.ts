@@ -1,4 +1,5 @@
 import { businessPages } from "./en-businesses";
+import { companyPages, contactPage, privacyPage } from "./en-company";
 import type { SiteContent } from "./types";
 
 // Every fact here comes from the approved source content. Do not add figures, places or claims.
@@ -17,6 +18,7 @@ export const en: SiteContent = {
     tagline: "Touching Lives Across Africa",
     groupLine: "A Kewalram Chanrai Group company",
     email: "africa@afriventures.com",
+    website: "www.afriventures.com",
     description:
       "Afri Ventures, part of the Kewalram Chanrai Group, operates across agriculture, mobility solutions and other ventures in Africa and international markets.",
   },
@@ -35,6 +37,9 @@ export const en: SiteContent = {
     { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" }, film: "/brands/arcfox.mp4", text: "BAIC's electric brand, sold in Nigeria through Omni Auto.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
   ],
   businessPages,
+  companyPages,
+  contactPage,
+  privacyPage,
   businessLabels: {
     onThisPage: "On this page",
     where: "Where we do it",
@@ -274,6 +279,7 @@ export const en: SiteContent = {
       eyebrow: "About us",
       title: "Over 165 Years of Innovation. A Future of Opportunity.",
       text: "As a subsidiary of the Kewalram Chanrai Group, Afri Ventures has grown across Africa since its inception more than a century and a half ago, with a mission to improve lives across the continent and in global markets.",
+      motto: "Transforming lives across the continent.",
       more: { label: "Read our story", href: "/about" },
     },
     esg: {
@@ -312,11 +318,11 @@ export const en: SiteContent = {
     paths: {
       title: "Work with us",
       routes: [
-        { who: "Customers and distributors", text: "Buy from us or sell our products.", link: { label: "Make an enquiry", href: "/contact?about=customer" } },
-        { who: "Farmers and suppliers", text: "Supply us or farm with us.", link: { label: "Talk to our team", href: "/contact?about=supplier" } },
-        { who: "Partners", text: "Explore a partnership or joint venture.", link: { label: "Discuss a partnership", href: "/contact?about=partner" } },
-        { who: "Job seekers", text: "Build your career with us.", link: { label: "Send your CV", href: "/contact?about=careers" } },
-        { who: "Journalists", text: "Ask us for information.", link: { label: "Contact us for media", href: "/contact?about=media" } },
+        { who: "Customers and distributors", text: "Buy from us or sell our products.", link: { label: "Make an enquiry", href: "/contact#customer" } },
+        { who: "Farmers and suppliers", text: "Supply us or farm with us.", link: { label: "Talk to our team", href: "/contact#supplier" } },
+        { who: "Partners", text: "Explore a partnership or joint venture.", link: { label: "Discuss a partnership", href: "/contact#partner" } },
+        { who: "Job seekers", text: "Build your career with us.", link: { label: "Send your CV", href: "/contact#careers" } },
+        { who: "Journalists", text: "Ask us for information.", link: { label: "Contact us for media", href: "/contact#media" } },
       ],
     },
     careers: {

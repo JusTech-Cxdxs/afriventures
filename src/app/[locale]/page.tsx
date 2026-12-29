@@ -112,6 +112,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="eyebrow">{heritage.eyebrow}</p>
             <h2>{heritage.title}</h2>
             <p>{heritage.text}</p>
+            <p className={styles.motto}>{heritage.motto}</p>
             <Link href={heritage.more.href} className="more">
               {heritage.more.label}
             </Link>

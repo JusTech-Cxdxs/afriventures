@@ -1,11 +1,11 @@
-import type { BusinessPage, Link, Picture } from "./types";
+import type { ContentPage, Link } from "./types";
+import { picture } from "./picture";
 
 // The five business pages. Every fact comes from the approved content and the corporate film.
 
-const picture = (name: string, alt: string): Picture => ({ src: `/images/${name}.jpg`, alt });
-const enquire = (about: string, label: string): Link => ({ label, href: `/contact?about=${about}` });
+const enquire = (about: string, label: string): Link => ({ label, href: `/contact#${about}` });
 
-export const businessPages: BusinessPage[] = [
+export const businessPages: ContentPage[] = [
   {
     slug: "agro-inputs",
     family: "Agriculture",

@@ -33,6 +33,7 @@ export function Footer({ company, footer }: { company: SiteContent["company"]; f
             <li>
               <a href={`mailto:${company.email}`}>{company.email}</a>
             </li>
+            <li>{company.website}</li>
           </ul>
         </div>
       </div>

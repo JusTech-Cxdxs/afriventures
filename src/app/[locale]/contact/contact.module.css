@@ -1,0 +1,9 @@
+.intro { margin-block: 1.25rem 1rem; }
+.address { display: inline-flex; align-items: center; min-height: 3rem; font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(1.25rem, 1rem + 1.6vw, 2rem); color: var(--green); overflow-wrap: anywhere; }
+.teams { display: grid; gap: 1rem; margin-top: 2.5rem; }
+.teams li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 1.5rem 1.5rem 0.75rem; background: var(--pale); border-top: 3px solid var(--green); }
+.teams li:target { background: var(--paper); outline: 2px solid var(--green); }
+.teams h2 { font-size: 1.35rem; }
+.teams a { margin-top: auto; }
+@media (min-width: 40rem) { .teams { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 80rem) { .teams { grid-template-columns: repeat(5, 1fr); } }

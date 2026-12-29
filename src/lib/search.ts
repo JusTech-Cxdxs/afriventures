@@ -4,7 +4,7 @@ export type SearchEntry = { title: string; page: string; href: string; text: str
 
 /** Everything a visitor can search, taken from the same content the pages are built from. */
 export function searchEntries(content: SiteContent): SearchEntry[] {
-  const { home, businessPages, brands, company } = content;
+  const { home, businessPages, companyPages, contactPage, brands, company } = content;
   const front = (title: string, anchor: string, text: string[]): SearchEntry => ({
     title,
     page: company.name,
@@ -18,15 +18,16 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
     front(home.heritage.title, "#film", [home.heritage.text]),
     front(home.esg.title, "#esg", [home.esg.text, home.esg.figure.value, home.esg.figure.text, ...home.esg.pillars.flatMap((p) => p.points)]),
     front(home.partners.title, "#partners", home.partners.names),
-    ...businessPages.flatMap((p) => [
-      { title: p.title, page: p.family, href: `/${p.slug}`, text: [p.intro, ...p.where.map((w) => `${w.place} ${w.what}`)].join(" ") },
+    ...[...businessPages, ...companyPages].flatMap((p) => [
+      { title: p.title, page: p.family, href: `/${p.slug}`, text: [p.intro, ...(p.where ?? []).map((w) => `${w.place} ${w.what}`)].join(" ") },
       ...p.sections.map((s) => ({
         title: s.title,
         page: p.title,
         href: `/${p.slug}#${s.id}`,
-        text: [...(s.text ?? []), ...(s.list?.items ?? []), ...(s.certificates ?? []).map((c) => `${c.name} ${c.note}`)].join(" "),
+        text: [s.figure ? `${s.figure.value} ${s.figure.text}` : "", ...(s.text ?? []), ...(s.list?.items ?? []), ...(s.certificates ?? []).map((c) => `${c.name} ${c.note}`)].join(" "),
       })),
     ]),
+    ...contactPage.teams.map((t) => ({ title: t.who, page: contactPage.title, href: `/contact#${t.id}`, text: t.text })),
     ...brands.map((b) => ({ title: b.name, page: "Mobility Solutions", href: `/mobility-solutions#${b.id}`, text: b.text })),
   ];
 }

@@ -6,19 +6,22 @@ import { Fragment } from "react";
 import { BrandShowcase } from "@/components/business/BrandShowcase";
 import { getContent } from "@/content";
 import type { Section } from "@/content/types";
-import styles from "./business.module.css";
+import styles from "./slug.module.css";
 
-type Props = { params: Promise<{ locale: string; business: string }> };
+type Props = { params: Promise<{ locale: string; slug: string }> };
 
 async function find({ params }: Props) {
-  const { locale, business } = await params;
+  const { locale, slug } = await params;
   const content = getContent(locale);
-  const page = content.businessPages.find((p) => p.slug === business);
+  const page = [...content.businessPages, ...content.companyPages].find((p) => p.slug === slug);
   if (!page) notFound();
   return { content, page };
 }
 
-export const generateStaticParams = () => getContent("en").businessPages.map((p) => ({ business: p.slug }));
+export const generateStaticParams = () => {
+  const { businessPages, companyPages } = getContent("en");
+  return [...businessPages, ...companyPages].map((p) => ({ slug: p.slug }));
+};
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { page } = await find(props);
@@ -32,6 +35,19 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
 function Words({ section }: { section: Section }) {
   return (
     <>
+      {section.years ? (
+        <ol className={styles.years}>
+          {section.years.map((y) => (
+            <li key={y}>{y}</li>
+          ))}
+        </ol>
+      ) : null}
+      {section.figure ? (
+        <p className={styles.figure}>
+          <strong>{section.figure.value}</strong>
+          {section.figure.text}
+        </p>
+      ) : null}
       {section.text?.map((t) => <p key={t}>{t}</p>)}
       {section.list ? (
         <>
@@ -52,10 +68,11 @@ function Words({ section }: { section: Section }) {
   );
 }
 
-export default async function Business(props: Props) {
+export default async function Page(props: Props) {
   const { content, page } = await find(props);
   const labels = content.businessLabels;
   const cards = page.layout === "cards";
+  const business = content.businessPages.includes(page);
 
   return (
     <>
@@ -137,19 +154,21 @@ export default async function Business(props: Props) {
         ))
       )}
 
-      <section className={`section ${styles.where}`}>
-        <div className="wrap">
-          <h2>{labels.where}</h2>
-          <dl>
-            {page.where.map((w) => (
-              <div key={w.place}>
-                <dt>{w.place}</dt>
-                <dd>{w.what}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
+      {page.where ? (
+        <section className={`section ${styles.where}`}>
+          <div className="wrap">
+            <h2>{labels.where}</h2>
+            <dl>
+              {page.where.map((w) => (
+                <div key={w.place}>
+                  <dt>{w.place}</dt>
+                  <dd>{w.what}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </section>
+      ) : null}
 
       <section className={styles.contact}>
         <div className="wrap">
@@ -168,20 +187,22 @@ export default async function Business(props: Props) {
         </div>
       </section>
 
-      <nav className={`wrap ${styles.others}`} aria-label={labels.others}>
-        <p className="eyebrow">{labels.others}</p>
-        <ul>
-          {content.businessPages
-            .filter((p) => p.slug !== page.slug)
-            .map((p) => (
-              <li key={p.slug}>
-                <Link href={`/${p.slug}`} className="more">
-                  {p.title}
-                </Link>
-              </li>
-            ))}
-        </ul>
-      </nav>
+      {business ? (
+        <nav className={`wrap ${styles.others}`} aria-label={labels.others}>
+          <p className="eyebrow">{labels.others}</p>
+          <ul>
+            {content.businessPages
+              .filter((p) => p.slug !== page.slug)
+              .map((p) => (
+                <li key={p.slug}>
+                  <Link href={`/${p.slug}`} className="more">
+                    {p.title}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </nav>
+      ) : null}
     </>
   );
 }
