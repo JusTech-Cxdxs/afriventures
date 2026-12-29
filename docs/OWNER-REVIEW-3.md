@@ -10,7 +10,7 @@ These points replace anything different in the earlier lists. Tick each line aft
 - [x] Test it in both ways: normally, and with play() refused until the first touch. With reduced motion, or when the visitor asks to save data, the still pictures stay.
 
 ## 2. Slider controls at the bottom
-- [ ] On phones the lines and arrows were moved to the top of the picture. Move them back to the bottom of the opening, below the buttons, with the design they have now. They stay clear of the figure cards that rise over the opening. The cookie panel may cover them until the visitor answers it.
+- [x] On phones the lines and arrows were moved to the top of the picture. Move them back to the bottom of the opening, below the buttons, with the design they have now. They stay clear of the figure cards that rise over the opening. The cookie panel may cover them until the visitor answers it.
 
 ## 3. Corporate video
 - [ ] Put the cover back as it was before: the photograph of the Sagamu plant (pictures.sagamuPlant) with the large play button, the title and the length. No globe, lines or specks on it.

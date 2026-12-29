@@ -70,12 +70,11 @@
   .words[data-place="aside"] .title { font-size: clamp(2rem, 3.2vw, 3.25rem); }
 }
 
-/* Phones and upright screens: the lines and arrows sit on the picture under the header, so they are
-   in view without scrolling and never under the cookie panel. */
+/* Phones and upright screens: the lines and arrows close the opening, below the buttons. */
 @media (max-aspect-ratio: 1/1), (max-width: 47.99rem) {
-  .controls { position: absolute; inset: calc(var(--header) + 0.5rem) var(--gutter) auto; margin: 0; }
+  .controls { margin-top: 1rem; }
   /* The row of figure cards reaches 3.5rem up over the opening. */
-  .over { padding-top: calc(var(--header) + 4.5rem); padding-bottom: max(4.75rem, var(--cookie-space, 0px) + 0.75rem); }
+  .over { padding-top: calc(var(--header) + 2rem); padding-bottom: max(4.5rem, var(--cookie-space, 0px) + 0.75rem); }
 }
 
 @media (max-width: 29.99rem) {
