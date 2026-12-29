@@ -149,6 +149,7 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
                     <path d={r.d} pathLength={1} className={styles.light} style={vars(2.4 + i * 0.55)} />
                     <circle cx={x} cy={y} r={9} className={styles.pulse} style={vars(2.4 + i * 0.35)} />
                     <circle cx={x} cy={y} r={4} className={styles.dot} style={vars(r.delay + 0.9)} />
+                    {c.role === "insurance" ? <circle cx={x} cy={y} r={11} className={styles.halo} /> : null}
                   </g>
                 );
               })}

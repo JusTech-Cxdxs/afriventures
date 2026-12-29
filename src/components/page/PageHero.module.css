@@ -11,12 +11,12 @@
 .words { position: relative; width: 100%; padding-block: 0.25rem 1.5rem; }
 .words h1 { max-width: 20ch; margin-block: 0.6rem 0.9rem; color: #fff; animation: rise 0.8s var(--ease) both; }
 .words > p { max-width: 38rem; color: rgb(255 255 255 / 0.86); animation: rise 0.8s 0.12s var(--ease) both; }
-.words :global(.eyebrow) { color: #e4cc97; }
+.words :global(.eyebrow) { color: #a7e3bc; }
 .words nav ol { color: rgb(255 255 255 / 0.75); }
 .words nav a { color: #fff; }
 @keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
 /* Without a picture: a soft green glow. */
-.hero[data-plain] { padding-top: var(--header); background: radial-gradient(60% 120% at 10% 0%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(40% 90% at 90% 100%, rgb(214 176 90 / 0.18), transparent 70%), #0b2416; }
+.hero[data-plain] { padding-top: var(--header); background: radial-gradient(60% 120% at 10% 0%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(40% 90% at 90% 100%, rgb(167 227 188 / 0.18), transparent 70%), #0b2416; }
 .hero[data-plain] .words { padding-block: 1.5rem 2.5rem; }
 
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }

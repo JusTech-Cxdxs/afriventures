@@ -1,18 +1,18 @@
 /* The map sits in a dark section in both colour modes. */
 .layout { min-width: 0; }
 /* One colour for each group, on the map, the names, the tabs and the cards. */
-.layout [data-role="origin"] { --group: #4cc26f; }
-.layout [data-role="market"] { --group: #35b6dd; }
-.layout [data-role="insurance"] { --group: #dcb45a; }
+.layout [data-role="origin"] { --group: #2fbf5b; }
+.layout [data-role="market"] { --group: #2bb5c4; }
+.layout [data-role="insurance"] { --group: #cdf0da; }
 
 .figure { max-width: 68rem; margin-inline: auto; padding-inline: var(--gutter); }
 .stage { position: relative; isolation: isolate; }
 .map { display: block; width: 100%; height: auto; overflow: visible; }
-.globe { position: absolute; z-index: -1; left: 50%; top: 50%; height: 118%; aspect-ratio: 1; translate: -50% -50%; fill: none; stroke: #c6a15b; stroke-width: 1; opacity: 0.22; pointer-events: none; }
+.globe { position: absolute; z-index: -1; left: 50%; top: 50%; height: 118%; aspect-ratio: 1; translate: -50% -50%; fill: none; stroke: #a7e3bc; stroke-width: 1; opacity: 0.22; pointer-events: none; }
 .globe * { vector-effect: non-scaling-stroke; }
 .parallel, .meridian { stroke: #4cc26f; }
 .meridian { transform-origin: 0 0; }
-.meridian:nth-of-type(even) { stroke: #c6a15b; }
+.meridian:nth-of-type(even) { stroke: #a7e3bc; }
 
 .land { fill: #16301f; fill-opacity: 0.88; stroke: #07140d; stroke-width: 0.8; }
 .country { fill: var(--group); fill-opacity: 0.45; stroke: #07140d; stroke-width: 0.8; cursor: pointer; transition: fill-opacity 0.5s, stroke 0.3s; }
@@ -108,3 +108,7 @@
   .cards > li { flex-basis: var(--card); }
   .cards::after { content: ""; flex: 0 0 max(0px, 100vw - var(--card) - 3 * var(--edge)); }
 }
+
+/* Captive insurance is pale mint and wears a ring, so that it cannot be taken for the other two. */
+.halo { fill: none; stroke: var(--group); stroke-width: 1.6; pointer-events: none; }
+.tabs button[data-role="insurance"]::before { box-shadow: 0 0 0 2px #0b2a1c, 0 0 0 3.5px var(--group); }

@@ -104,7 +104,7 @@
 
 /* Over the opening pictures the bar is clear, with white words, until the page moves. */
 :global(body:has([data-opening])) .header:not([data-solid]) { background: linear-gradient(180deg, rgb(4 16 10 / 0.55), transparent); border-color: transparent; }
-:global(body:has([data-opening])) .header:not([data-solid]) .bar { --ink: #fff; --accent: #e4cc97; color: #fff; }
+:global(body:has([data-opening])) .header:not([data-solid]) .bar { --ink: #fff; --accent: #a7e3bc; color: #fff; }
 :global(body:has([data-opening])) .header:not([data-solid]) .bar .onLight { display: none; }
 :global(body:has([data-opening])) .header:not([data-solid]) .bar .onDark { display: block; }
 :global(body:has([data-opening])) .header:not([data-solid])::after { display: none; }
