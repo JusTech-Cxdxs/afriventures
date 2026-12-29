@@ -33,7 +33,9 @@ First compare this list with what is already on main. Skip anything already done
 
 ## 7. Pictures and cards
 - [ ] Arcfox: use the new picture in material/brands/arcfox.jpg. It shows the same car as the film.
-- [ ] Careers, "Our people, our strength", and every similar card: caption, title and text start on the same left line, with equal spacing and equal card heights.
+- [ ] Every card on the whole site (Careers "Our people, our strength", About "Our companies", business pages, news): caption, title and text start on the same left line. Now the caption sits at the card's edge while the title and text are pushed in. Fix it once in the shared card, then check every page.
+- [ ] The picture fills the card from side to side, with no white strip beside it and no separate rounded box inside the card. If the caption only repeats the title (Springfield Agro, Springfield Agro), leave the caption out.
+- [ ] Rows of cards on phones: a card always comes to rest whole at the left margin, with only a small part of the next one showing. Never cut on both sides. The row runs to the edge of the screen, and shadows are not cut off. Equal card heights, no empty space at the bottom.
 - [ ] The Afri Ventures picture with the globe (material/brand/film-poster.jpg): use it as the cover of the corporate video and at the top of the heritage part of About, brought to life with a slow turning globe, drifting particles and a soft shine across the logo.
 
 ## 8. Colour
@@ -42,6 +44,17 @@ First compare this list with what is already on main. Skip anything already done
 ## 9. Cookies
 - [ ] Cookie settings as on kewalramnigeria: a panel titled "Your cookie choices" with the shield icon, the present choice, Essential "Always on", Visit statistics with a switch, and Decline, Save my choice, Accept. On phones nothing is cut off at the top.
 
-## 10. Finish
+## 10. Map names
+- [ ] The country names on the map (China, India, Kenya, Nigeria and the rest) are buttons, just like the country shapes and points. Tapping a name does the same: a bright light runs to it, its card comes forward and the right group tab opens. Tap area at least 44 px, a hand pointer and a soft highlight on a computer, and usable with the keyboard.
+
+## 11. Loading screen
+- [ ] Public site: study BrandLoader on chanrainigeria and make a more beautiful one for Afri Ventures. The leaf draws itself from the bottom upwards in green, the name "Afri Ventures" appears, then "Touching Lives Across Africa", over a very faint turning globe like the one in material/brand/film-poster.jpg, with a soft shine across the logo. Greens only, designed for light and dark.
+- [ ] Shown on the first visit of a session. It leaves as soon as the page is ready: at most about 1.5 seconds, never holding back a page that is ready. The opening film begins loading behind it, so that the film is already playing when it lifts.
+- [ ] Moving between pages: no full screen. A thin green line at the top at once, and if a page takes longer than about half a second, the small leaf with a soft pulse. The same small leaf wherever something is loading (forms, search, news, pictures).
+- [ ] The public site shows only the Afri Ventures name and logo.
+- [ ] Admin (sign-in, loading and footer only): the same leaf, with a small line "Powered by EJO 100", as on chanrainigeria. The words come from a server setting, so that they can be changed or removed. This is the only place where that name may appear.
+- [ ] With reduced motion on: a still logo, briefly.
+
+## 12. Finish
 - [ ] Map cards: replace the general lines with the companies in material/CONTACTS.md.
 - [ ] Look at every page once more beside the two reference sites. List what is still weaker, then fix it.
