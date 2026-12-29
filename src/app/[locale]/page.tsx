@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Fragment } from "react";
+import { BrandStrip } from "@/components/home/BrandStrip";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
 import { WorldMap } from "@/components/home/WorldMap";
@@ -7,7 +9,7 @@ import { getContent } from "@/content";
 import styles from "./home.module.css";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { home, film } = getContent((await params).locale);
+  const { home, film, brands } = getContent((await params).locale);
   const { hero, businesses, partners, map, heritage, esg, paths, careers } = home;
 
   return (
@@ -58,7 +60,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="lead">{businesses.text}</p>
           </div>
           {businesses.blocks.map((b) => (
-            <article key={b.id} id={b.id} className={styles.business} data-reveal>
+            <Fragment key={b.id}>
+            <article id={b.id} className={styles.business} data-reveal>
               <div className={styles.photo}>
                 <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 60rem) 46rem, 100vw" />
               </div>
@@ -78,6 +81,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 </Link>
               </div>
             </article>
+            {b.id === "mobility" ? <BrandStrip brands={brands} labels={home.brandStrip} /> : null}
+            </Fragment>
           ))}
           <div className={styles.partners} data-reveal>
             <h2 className="eyebrow">{partners.title}</h2>

@@ -21,7 +21,14 @@ export type Country = {
   facts: string[];
 };
 
+export type Brand = {
+  id: string;
+  name: string;
+  picture: Picture;
+};
+
 export type SiteContent = {
+  brands: Brand[];
   company: { name: string; tagline: string; groupLine: string; email: string; description: string };
   film: { url: string; title: string; length: string; playLabel: string; poster: Picture };
   header: {
@@ -55,6 +62,7 @@ export type SiteContent = {
       text: string;
       blocks: { id: string; title: string; lead?: string; text: string; links: Link[]; more: Link; picture: Picture }[];
     };
+    brandStrip: { title: string; pause: string; play: string };
     partners: { title: string; names: string[] };
     map: {
       title: string;

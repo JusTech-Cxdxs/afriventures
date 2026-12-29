@@ -22,8 +22,8 @@ The draft's order and wording are kept. New sections are marked **+**.
 |---|---|---|
 | 0 | Header | Group strip, logo, About, Our Businesses, ESG, Careers, search, language switch (once a second language exists), Contact us. On phones: logo, search, menu. |
 | 1 | Hero | "165+ Years of Heritage", the draft heading and text, "Explore our businesses", "Watch our corporate video", and one large real photograph: the smiling colleague in the laboratory. It sits beside the words on a wide screen and above them on a phone, never stretched past the size at which it is sharp. Three plain links to the three businesses follow. Nothing moves by itself. |
-| 2 | Figures | 165, 21+, 2,600+, 20+, counting up once. No country names beside 20+. |
-| 3 | Our businesses | The draft text, then three large alternating picture-and-text blocks, each listing its parts as links. A quiet line, "Our partners and brands", names them in text. No logos until the client gives permission. |
+| 2 | Figures | 165+, 21+, 2,600+, 20+, counting up once. No country names beside 20+. |
+| 3 | Our businesses | The draft text, then three large alternating picture-and-text blocks, each listing its parts as links. A quiet line, "Our partners and brands", names them in text. No logos until the client gives permission. Under Mobility, a slow strip of the vehicle brands (Foton, Isuzu, Soueast, BAIC, Arcfox) with a pause button; it stands still with reduced motion. |
 | 4 | Where we work **+** | A drawn map. **The memorable moment:** when it comes into view it draws itself outward from Nigeria to the other countries, once. With reduced motion it shows complete. Choose a country, on the map or in the list, to see what the group does there. |
 | 5 | Heritage and film | "Over 165 Years of Innovation. A Future of Opportunity.", the draft text, the film (loads only on play), "Read our story". |
 | 6 | ESG and impact | Environment, Social, Governance, led by one proven figure: over 1.7 million people served by the group's primary healthcare centres, including the two hospitals. |

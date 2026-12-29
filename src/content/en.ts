@@ -26,6 +26,13 @@ export const en: SiteContent = {
     playLabel: "Play the corporate film",
     poster: { src: "/images/film-poster.jpg", alt: "" },
   },
+  brands: [
+    { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" } },
+    { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" } },
+    { id: "soueast", name: "Soueast", picture: { src: "/brands/soueast.jpg", alt: "A green Soueast S09 SUV" } },
+    { id: "baic", name: "BAIC", picture: { src: "/brands/baic.jpg", alt: "An orange BAIC B40 4x4" } },
+    { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" } },
+  ],
   header: {
     about: { label: "About", href: "/about" },
     businesses: "Our Businesses",
@@ -161,7 +168,7 @@ export const en: SiteContent = {
       ],
     },
     figures: [
-      { value: "165", label: "Years of heritage" },
+      { value: "165+", label: "Years of heritage" },
       { value: "21+", label: "Products across key industries" },
       { value: "2,600+", label: "Customers worldwide" },
       { value: "20+", label: "Countries of presence" },
@@ -210,9 +217,10 @@ export const en: SiteContent = {
         },
       ],
     },
+    brandStrip: { title: "Vehicle brands", pause: "Pause", play: "Move" },
     partners: {
       title: "Our partners and brands",
-      names: ["Mahindra & Mahindra", "CFAO", "Mitsubishi", "Sinotruk", "Isuzu", "Foton", "Soueast", "Tata", "Hero"],
+      names: ["Mahindra & Mahindra", "CFAO", "Mitsubishi", "Sinotruk", "Tata", "Hero"],
     },
     map: {
       title: "Where we work",

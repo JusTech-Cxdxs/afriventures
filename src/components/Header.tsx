@@ -60,13 +60,6 @@ export function Header({ header, menu, groupLine }: { header: SiteContent["heade
       <div className={styles.strip}>
         <div className="wrap">
           <p>{groupLine}</p>
-          <ul>
-            {[header.careers, header.contact].map((l) => (
-              <li key={l.href}>
-                <Link href={l.href}>{l.label}</Link>
-              </li>
-            ))}
-          </ul>
         </div>
       </div>
       <header className={styles.header} ref={bar}>

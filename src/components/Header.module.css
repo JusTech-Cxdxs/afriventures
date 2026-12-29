@@ -1,8 +1,5 @@
 .strip { display: none; background: var(--ink); color: #dfe6e2; font-size: 0.8rem; }
-.strip > div { display: flex; justify-content: space-between; align-items: center; }
-.strip ul { display: flex; gap: 0.5rem; }
-.strip a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; padding-inline: 0.6rem; text-decoration: none; }
-.strip a:hover { text-decoration: underline; }
+.strip p { padding-block: 0.5rem; }
 
 .header { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--rule); }
 .bar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: var(--header); }
