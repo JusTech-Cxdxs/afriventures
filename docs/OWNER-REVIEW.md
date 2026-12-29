@@ -18,15 +18,15 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 - [x] Button text: "Watch our corporate video", not "Watch our film".
 
 ## 3. Header and navigation
-- [ ] "Home" is the first item in the desktop menu, the phone menu and the footer. The logo also goes home. The page you are on is marked. Inner pages show a breadcrumb starting with Home.
-- [ ] Clear over the opening, solid on scrolling, as now. Larger, clearer logo.
-- [ ] Desktop, in order: logo, Home, About, Our Businesses, ESG, News, Careers, then search, language, light or dark, Contact us.
-- [ ] Phone, as on chanrainigeria: logo on the left; search, language and menu button on the right. The menu slides in from the right with all pages, businesses opening under their heading, and the light or dark choice. Remove the bottom bar.
-- [ ] The wide "Our Businesses" menu shows a small picture beside each business, and one large picture that changes as the visitor moves over the items.
+- [x] "Home" is the first item in the desktop menu, the phone menu and the footer. The logo also goes home. The page you are on is marked. Inner pages show a breadcrumb starting with Home.
+- [x] Clear over the opening, solid on scrolling, as now. Larger, clearer logo.
+- [x] Desktop, in order: logo, Home, About, Our Businesses, ESG, News, Careers, then search, language, light or dark, Contact us.
+- [x] Phone, as on chanrainigeria: logo on the left; search, language and menu button on the right. The menu slides in from the right with all pages, businesses opening under their heading, and the light or dark choice. Remove the bottom bar.
+- [x] The wide "Our Businesses" menu shows a small picture beside each business, and one large picture that changes as the visitor moves over the items.
 
 ## 4. Translator
-- [ ] A language button works now, on every page, the same way as LanguagePicker on the reference sites (nothing loads from Google until someone chooses a language). English, French, Portuguese, Arabic, Hausa, Yoruba, Igbo, Hindi, Chinese, Spanish, German. The choice is remembered, "English" returns to the original, and the layout holds in Arabic and in longer languages. Allow what it needs in the security rules. Brand and company names are not translated.
-- [ ] The checked French and Portuguese pages replace it for those two languages later.
+- [x] A language button works now, on every page, the same way as LanguagePicker on the reference sites (nothing loads from Google until someone chooses a language). English, French, Portuguese, Arabic, Hausa, Yoruba, Igbo, Hindi, Chinese, Spanish, German. The choice is remembered, "English" returns to the original, and the layout holds in Arabic and in longer languages. Allow what it needs in the security rules. Brand and company names are not translated.
+- [x] The checked French and Portuguese pages replace it for those two languages later.
 
 ## 5. News and blog
 - [ ] A visible section named "News & Insights": in the menu, in the footer, and as three cards on the homepage before Careers.

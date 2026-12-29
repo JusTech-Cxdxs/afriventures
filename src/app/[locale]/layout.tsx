@@ -6,6 +6,7 @@ import { Reveal } from "@/components/Reveal";
 import { getContent, locales } from "@/content";
 import { siteUrl } from "@/lib/site-url";
 import { applyTheme } from "@/lib/theme";
+import { menuPictures } from "@/lib/menu-pictures";
 import { display, text } from "../fonts";
 import "../globals.css";
 
@@ -39,7 +40,11 @@ export default async function Layout({ children, params }: Props & { children: R
         <a className="visually-hidden skip" href="#main">
           {content.header.skip}
         </a>
-        <Header header={content.header} menu={content.menu}
+        <Header
+          header={content.header}
+          menu={content.menu}
+          pictures={menuPictures(content)}
+          language={content.language}
           search={content.search}
           searchIndex={locale === "en" ? "/search-index" : `/${locale}/search-index`}
           theme={content.theme}

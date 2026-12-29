@@ -141,14 +141,16 @@ export type SiteContent = {
     /** Newest first. While empty, News is not linked anywhere and its pages do not exist. */
     articles: Article[];
   };
-  theme: { label: string; light: string; dark: string; system: string };
+  theme: { label: string; light: string; dark: string; system: string; device: string };
   cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
   company: { name: string; tagline: string; groupLine: string; email: string; website: string; description: string };
   film: { url: string; title: string; length: string; playLabel: string; closeLabel: string; poster: Picture };
+  language: { label: string; note: string };
   header: {
+    start: Link;
     about: Link;
     businesses: string;
     esg: Link;
@@ -159,10 +161,10 @@ export type SiteContent = {
     contactButton: Link;
     home: string;
     menu: string;
-    dock: { businesses: string };
     close: string;
     skip: string;
     navigation: string;
+    breadcrumb: string;
   };
   menu: MenuGroup[];
   footer: {

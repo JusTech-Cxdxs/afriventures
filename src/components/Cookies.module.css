@@ -10,7 +10,7 @@
 @keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
 @media (min-width: 40rem) { .notice { inset: auto auto 1.25rem 1.25rem; } }
 @media (max-width: 63.99rem) {
-  .notice { bottom: calc(4.6rem + env(safe-area-inset-bottom)); padding: 0.75rem 0.9rem; border-radius: 1rem; font-size: 0.85rem; }
+  .notice { padding: 0.75rem 0.9rem; border-radius: 1rem; font-size: 0.85rem; }
   .notice h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .notice div { margin-top: 0.5rem; }
 }

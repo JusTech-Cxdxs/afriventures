@@ -1,8 +1,9 @@
+import { Breadcrumb } from "@/components/Breadcrumb";
 import Link from "next/link";
 import type { LegalPage, Link as L } from "@/content/types";
 import styles from "./Article.module.css";
 
-export function LegalArticle({ page, others }: { page: LegalPage; others: L[] }) {
+export function LegalArticle({ page, others, crumbs }: { page: LegalPage; others: L[]; crumbs: { label: string; trail: L[] } }) {
   return (
     <div className={`wrap section ${styles.legal}`}>
     <nav className={styles.side} aria-label={others.map((o) => o.label).join(", ")}>
@@ -13,6 +14,7 @@ export function LegalArticle({ page, others }: { page: LegalPage; others: L[] })
       ))}
     </nav>
     <article className={styles.article}>
+      <Breadcrumb {...crumbs} current={page.title} />
       <h1>{page.title}</h1>
       <p className={styles.date}>{page.updated}</p>
       {page.sections.map((s) => (
