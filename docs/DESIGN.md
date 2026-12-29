@@ -8,13 +8,13 @@ Status: the homepage is rebuilt to this standard and waits for approval. The inn
 
 | Role | Light | Dark |
 |---|---|---|
-| Ground | warm ivory `#F7F4EC` | near-black green `#07140D` |
+| Ground | white `#FFFFFF` | near-black green `#07140D` |
 | Cards | white | `#0F2217` |
 | Headings | forest `#0B2A1C` | `#EEF5EF` |
 | Links and actions | green `#1F7A3D` | soft green `#6ED092` |
 | Gold `#C6A15B` | thin lines, numbers, small labels only | the same |
 
-Small gold lettering on ivory uses a darker gold (`#7A5C1E`) so that it can be read.
+Small gold lettering on white uses a darker gold (`#7A5C1E`) so that it can be read.
 
 ## Type and shape
 

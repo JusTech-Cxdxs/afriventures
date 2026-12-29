@@ -8,7 +8,7 @@
 .head > p:not(:global(.eyebrow)) { max-width: 34rem; margin-top: 0.75rem; }
 .head :global(.more) { margin-top: 0.5rem; }
 
-/* Sections take turns: ivory, forest, ivory, night. */
+/* Sections take turns: white, forest, white, night. */
 .forest { background: var(--forest); color: #c6d6cc; }
 .night { background: #07140d; color: #bbcbc0; }
 .forest h2, .night h2 { color: #fff; }
