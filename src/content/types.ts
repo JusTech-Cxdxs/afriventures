@@ -255,8 +255,6 @@ export type SiteContent = {
     company: Link[];
     legal: Link[];
     top: string;
-    brandsTitle: string;
-    brands: { name: string; logo: string }[];
     line: string;
     copyright: string;
   };

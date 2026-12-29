@@ -52,12 +52,6 @@
 .legal ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .legal li { display: flex; gap: 0 1.25rem; }
 
-.brands { margin-top: 2.25rem; }
-.brands ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.5rem; list-style: none; }
-.brands li a { display: flex; justify-content: center; align-items: center; width: 100%; height: 4rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: #fff; }
-.brands li a:hover { translate: 0 -3px; }
-@media (min-width: 56rem) { .brands ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-
 @media (min-width: 40rem) {
   .contact { grid-column: auto; }
   .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -1,9 +1,0 @@
-.logo { display: inline-flex; align-items: center; justify-content: center; max-width: 100%; }
-.logo img { width: auto; height: 1.35rem; max-width: 100%; object-fit: contain; }
-.logo img[data-brand="soueast"] { height: 0.72rem; }
-.logo img[data-brand="isuzu"] { height: 1.25rem; }
-.logo img[data-brand="arcfox"] { height: 1.2rem; }
-.logo img[data-brand="bosch"] { height: 1.75rem; }
-.logo img[data-brand="foton"] { height: 2.2rem; }
-.logo img[data-brand="bridgestone"], .logo img[data-brand="firestone"] { height: 2.75rem; }
-.logo img[data-brand="mitsubishi"] { height: 3rem; }
