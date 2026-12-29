@@ -1,3 +1,4 @@
+import type { Article as NewsArticle } from "@/lib/article";
 /** The shape of every editable word on the site. One object of this shape exists per language. */
 
 export type Link = { label: string; href: string };
@@ -104,7 +105,7 @@ export type ContentPage = {
 
 export type LegalPage = { slug: string; title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
 
-export type Article = { slug: string; category: string; title: string; date?: string; summary: string; text: string[]; picture: Picture; link: Link };
+export type Article = NewsArticle;
 
 type Band = { title: string; text: string };
 
@@ -147,12 +148,20 @@ export type SiteContent = {
     description: string;
     intro: string;
     action: string;
+    emailAction: string;
+    callAction: string;
     picture: Picture;
     teams: { id: string; who: string; text: string }[];
     form: {
       title: string;
-      team: string;
+      kind: string;
+      kinds: { buy: string; supply: string; partnership: string; cv: string; press: string; other: string };
+      business: string;
+      anyBusiness: string;
       choose: string;
+      companyRequired: string;
+      countryRequired: string;
+      position: string;
       name: string;
       email: string;
       phone: string;
@@ -191,10 +200,23 @@ export type SiteContent = {
     homeText: string;
     read: string;
     all: string;
+    by: string;
+    minutes: string;
+    share: string;
+    copy: string;
+    copied: string;
+    previous: string;
+    next: string;
+    related: string;
+    everything: string;
+    search: string;
+    none: string;
+    newer: string;
+    older: string;
     /** Newest first. While empty, News is not linked anywhere and its pages do not exist. */
     articles: Article[];
   };
-  theme: { label: string; light: string; dark: string; system: string; device: string };
+  theme: { label: string; appearance: string; light: string; dark: string; system: string; device: string };
   cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string; customise: string; panelTitle: string; intro: string; current: { none: string; accepted: string; rejected: string }; essential: { title: string; text: string; state: string }; stats: { title: string; text: string }; decline: string; save: string; close: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
@@ -235,7 +257,6 @@ export type SiteContent = {
     businesses: string;
     esg: Link;
     careers: Link;
-    contact: Link;
     /** News, once there is an article */
     more: Link[];
     contactButton: Link;

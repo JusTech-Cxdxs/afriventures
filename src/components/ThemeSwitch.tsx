@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { applyTheme } from "@/lib/theme";
 import { Icon, type IconName } from "./Icon";
+import { SettingRow } from "./SettingRow";
 import styles from "./ThemeSwitch.module.css";
 
 const choices = ["light", "dark", "system"] as const;
@@ -68,28 +69,28 @@ export function ThemeSwitch({ labels }: { labels: SiteContent["theme"] }) {
   );
 }
 
-/** The same choice as three buttons side by side, for the phone menu. */
+/** The same choice as a settings row, for the phone menu. */
 export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
   const [choice, setChoice] = useState<Choice>("light");
   useEffect(() => setChoice((localStorage.getItem("theme") as Choice | null) ?? "light"), []);
   return (
-    <div className={styles.choice} role="group" aria-label={labels.label}>
+    <SettingRow label={labels.appearance} value={choice === "system" ? labels.device : labels[choice]}>
       {choices.map((c) => (
-        <button
-          key={c}
-          type="button"
-          aria-pressed={choice === c}
-          aria-label={labels[c]}
-          onClick={() => {
-            localStorage.setItem("theme", c);
-            setChoice(c);
-            applyTheme();
-          }}
-        >
-          <Icon name={icons[c]} />
-          <span>{c === "system" ? labels.device : labels[c]}</span>
-        </button>
+        <li key={c}>
+          <button
+            type="button"
+            aria-pressed={choice === c}
+            onClick={() => {
+              localStorage.setItem("theme", c);
+              setChoice(c);
+              applyTheme();
+            }}
+          >
+            <Icon name={icons[c]} size={20} />
+            {labels[c]}
+          </button>
+        </li>
       ))}
-    </div>
+    </SettingRow>
   );
 }

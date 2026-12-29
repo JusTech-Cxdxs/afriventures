@@ -33,10 +33,17 @@ export const SECTIONS: Record<SectionName, [title: string, path: string]> = {
   notFound: ["Page not found", "/missing"],
 };
 
+/** What the page editor offers of a section. Articles are written in News, not here. */
+function editable(name: SectionName): unknown {
+  if (name !== "news") return builtIn("en")[name];
+  const { articles: _, ...words } = builtIn("en").news;
+  return words;
+}
+
 export const isSection = (name: string): name is SectionName => name in SECTIONS && name in builtIn("en");
 
 export async function readSection(name: SectionName) {
-  const base = builtIn("en")[name];
+  const base = editable(name);
   const [row] = await query<{ draft: unknown; live: unknown }>("select draft, live from content where section = $1", [name]);
   const [{ count }] = await query<{ count: string }>("select count(*) from content_history where section = $1", [name]);
   return { base, value: merge<unknown>(base, row?.draft ?? row?.live), draft: Boolean(row?.draft), changed: Boolean(row?.live), history: Number(count) };
@@ -49,16 +56,12 @@ export function parse(name: SectionName, json: string): { value: unknown } | { e
   } catch {
     return { error: "The changes could not be read. Reload the page and try again." };
   }
-  const found = problem(value, [samplesFor(name, builtIn("en")[name])]);
+  const found = problem(value, [samplesFor(name, editable(name))]);
   if (found) return { error: found };
   const keys = (v: unknown) =>
     JSON.stringify(name === "contactPage" ? (v as SiteContent["contactPage"]).teams.map((t) => t.id) : (v as { slug: string }[]).map((p) => p.slug));
   if ((name === "contactPage" || name.endsWith("Pages")) && keys(value) !== keys(builtIn("en")[name]))
     return { error: "Pages and teams cannot be added, removed or given a new address here." };
-  if (name === "news") {
-    const slugs = (value as SiteContent["news"]).articles.map((a) => a.slug);
-    if (new Set(slugs).size !== slugs.length) return { error: "Two articles have the same address (slug). Give each its own." };
-  }
   return { value };
 }
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { NewsCards } from "@/components/NewsCards";
+import { teaser } from "@/components/NewsCards";
+import { NewsList } from "@/components/news/NewsList";
 import { PageHero } from "@/components/page/PageHero";
 import { getContent } from "@/content";
 
@@ -18,13 +19,13 @@ export default async function News({ params }: Props) {
   if (!news.articles.length) notFound();
   return (
     <>
-      <PageHero pictures={[news.articles[0].picture]}>
+      <PageHero>
         <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={news.title} />
         <h1>{news.title}</h1>
         <p className="lead">{news.homeText}</p>
       </PageHero>
       <div className="wrap section">
-        <NewsCards news={news} level="h2" />
+        <NewsList articles={news.articles.map(teaser)} labels={{ read: news.read, everything: news.everything, search: news.search, none: news.none, newer: news.newer, older: news.older }} />
       </div>
     </>
   );

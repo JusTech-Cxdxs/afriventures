@@ -4,7 +4,7 @@ import { query } from "./db";
 import { send } from "./mail";
 import { reply, teamAddress, teams } from "./settings";
 
-export type Enquiry = { team: string; name: string; email: string; phone: string; company: string; country: string; message: string };
+export type Enquiry = { team: string; kind: string; business: string; position: string; chat?: string; name: string; email: string; phone: string; company: string; country: string; message: string };
 export type Cv = { name: string; bytes: Buffer } | null;
 
 /** A CV is taken only if its first bytes say it is a PDF or a Word file, whatever it is called. */
@@ -16,10 +16,10 @@ export function checkCv(name: string, b: Buffer): boolean {
 }
 
 /** Saved first, then sent: an enquiry is never lost because an email failed. */
-export async function receive(e: Enquiry, cv: Cv) {
+export async function receive(e: Enquiry, cv: Cv): Promise<number> {
   const [{ id }] = await query<{ id: number }>(
-    "insert into enquiries (team, name, email, phone, company, country, message, cv, cv_name) values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id",
-    [e.team, e.name, e.email, e.phone, e.company, e.country, e.message, cv?.bytes ?? null, cv?.name ?? ""],
+    "insert into enquiries (team, name, email, phone, company, country, message, cv, cv_name, kind, business, position, chat) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) returning id",
+    [e.team, e.name, e.email, e.phone, e.company, e.country, e.message, cv?.bytes ?? null, cv?.name ?? "", e.kind, e.business, e.position, e.chat ?? ""],
   );
   const who = (await teams()).find((t) => t.id === e.team)!.who;
   try {
@@ -38,4 +38,5 @@ export async function receive(e: Enquiry, cv: Cv) {
   } catch {
     // The visitor still sees that the message was received.
   }
+  return id;
 }

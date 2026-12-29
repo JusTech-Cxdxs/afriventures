@@ -236,23 +236,20 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
                   ))}
                 </ul>
               </div>
-              {[...after, header.contact].map((l) => (
+              {after.map((l) => (
               <Link key={l.href} href={l.href} onClick={close} aria-current={mark(l.href)}>
                 <Icon name={icon(l.href)} />
                 {l.label}
               </Link>
               ))}
             </nav>
-          </div>
-          {/* One tidy block: the colour choice, then language and contact side by side. */}
-          <div className={styles.drawerFoot}>
-            <ThemeChoice labels={theme} />
-            <div>
+            <div className={styles.settings}>
               <LanguagePicker labels={language} inMenu />
-              <Link href={header.contactButton.href} className="button" onClick={close}>
-                {header.contactButton.label}
-              </Link>
+              <ThemeChoice labels={theme} />
             </div>
+            <Link href={header.contactButton.href} className={`button ${styles.talk}`} onClick={close}>
+              {header.contactButton.label}
+            </Link>
           </div>
         </div>
       </dialog>

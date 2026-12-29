@@ -12,8 +12,3 @@
   .open span { display: none; }
 }
 @keyframes pop { from { opacity: 0; translate: 0 -0.5rem; } }
-
-/* In the phone menu: a full button with the language's name; its list opens upwards. */
-.inMenu .open { width: 100%; border: 1px solid var(--rule-strong); }
-.inMenu .open span { display: inline; font-size: 0.95rem; text-transform: none; }
-.inMenu .menu { inset: auto 0 calc(100% + 0.5rem) 0; width: auto; max-height: min(20rem, 55svh); }

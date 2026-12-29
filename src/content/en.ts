@@ -63,7 +63,7 @@ export const en: SiteContent = {
   offices,
   // Added by the client in the admin. While empty, nothing is shown.
   jobs: { title: "Current openings", closing: "Closes", apply: "Apply", openings: [] },
-  theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
+  theme: { label: "Colour mode", appearance: "Appearance", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
   language: { label: "Language", note: "Translated by Google. Some words may be imperfect." },
   cookies: {
     title: "Your choice on cookies",
@@ -121,7 +121,6 @@ export const en: SiteContent = {
     businesses: "Our Businesses",
     esg: { label: "ESG", href: "/esg" },
     careers: { label: "Careers", href: "/careers" },
-    contact: { label: "Contact", href: "/contact" },
     more: newsLinks,
     contactButton: { label: "Contact us", href: "/contact" },
     home: "Afri Ventures, home",

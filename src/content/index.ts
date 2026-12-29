@@ -1,6 +1,7 @@
 import "server-only";
 import { draftMode } from "next/headers";
 import { cache } from "react";
+import { published, seed } from "@/server/articles";
 import { hasDatabase, query } from "@/server/db";
 import { en } from "./en";
 import { merge } from "./merge";
@@ -20,7 +21,10 @@ async function saved(locale: string, preview: boolean): Promise<SiteContent> {
   if (!hasDatabase()) return base;
   try {
     const rows = await query<{ section: string; value: unknown }>(`select section, ${preview ? "coalesce(draft, live)" : "live"} as value from content`);
-    return rows.reduce((all, { section, value }) => (section in all ? { ...all, [section]: merge(all[section as keyof SiteContent], value) } : all), base);
+    const content = rows.reduce((all, { section, value }) => (section in all ? { ...all, [section]: merge(all[section as keyof SiteContent], value) } : all), base);
+    // Articles have their own store.
+    await seed(base.news.articles);
+    return { ...content, news: { ...content.news, articles: await published(preview) } };
   } catch (error) {
     // The website stays up with its own content if the database cannot be reached.
     console.error("Saved content could not be read:", (error as Error).message);

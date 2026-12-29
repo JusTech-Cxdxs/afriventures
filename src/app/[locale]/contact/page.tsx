@@ -1,6 +1,7 @@
 import { connection } from "next/server";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
+import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/page/ContactForm";
 import { PageHero } from "@/components/page/PageHero";
 import { getContent } from "@/content";
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function Contact({ params }: Props) {
   // Read on each visit: whether the form is shown depends on the server it runs on, not on where it was built.
   await connection();
-  const { contactPage, company, header, offices } = await getContent((await params).locale);
+  const { contactPage, company, header, offices, businessPages } = await getContent((await params).locale);
   // A phone number and address are shown for a team once they are entered in the admin.
   const details = await publicContacts();
   return (
@@ -26,17 +27,56 @@ export default async function Contact({ params }: Props) {
         <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={contactPage.title} />
         <h1>{contactPage.title}</h1>
         <p className="lead">{contactPage.intro}</p>
-        <p className={styles.reach}>
-          <a className={styles.address} href={`mailto:${company.email}`}>{company.email}</a>
-          {company.phone ? <a className={styles.address} href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>{company.phone}</a> : null}
-          {company.whatsapp ? <a className={styles.address} href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener">WhatsApp</a> : null}
-        </p>
-        {company.address ? <p>{[company.address, company.hours].filter(Boolean).join(" · ")}</p> : null}
+        <ul className={styles.reach}>
+          <li>
+            <a href={`mailto:${company.email}`}>
+              <Icon name="contact" size={20} />
+              {contactPage.emailAction}
+            </a>
+          </li>
+          {company.phone ? (
+            <li>
+              <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
+                <Icon name="phone" size={20} />
+                {contactPage.callAction}
+              </a>
+            </li>
+          ) : null}
+          {company.whatsapp ? (
+            <li>
+              <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener">
+                <Icon name="whatsapp" size={20} />
+                WhatsApp
+              </a>
+            </li>
+          ) : null}
+        </ul>
+        {company.address || company.hours ? (
+          <div className={styles.facts}>
+            {company.address ? (
+              <p>
+                <Icon name="pin" size={18} />
+                {company.address}
+              </p>
+            ) : null}
+            {company.hours ? (
+              <p>
+                <Icon name="clock" size={18} />
+                {company.hours}
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </PageHero>
       <div className={`wrap section ${styles.layout}`}>
         {/* The form needs the database; until there is one, its place says how to write. */}
         {process.env.DATABASE_URL ? (
-          <ContactForm teams={contactPage.teams} labels={contactPage.form} countries={offices.countries.map((c) => c.name)} />
+          <ContactForm
+            teams={contactPage.teams}
+            labels={contactPage.form}
+            countries={offices.countries.map((c) => c.name)}
+            businesses={businessPages.map((p) => ({ id: p.slug === "mobility-solutions" ? "mobility" : p.slug, name: p.title }))}
+          />
         ) : (
           <div className={styles.offline} id="write">
             <h2>{contactPage.form.title}</h2>

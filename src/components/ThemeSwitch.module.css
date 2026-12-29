@@ -10,7 +10,3 @@
 .menu button[aria-pressed="true"] { font-weight: 600; color: var(--accent); }
 .menu button[aria-pressed="true"]::after { content: "✓"; margin-left: auto; }
 @keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
-.choice { display: grid; grid-template-columns: repeat(3, 1fr); border-radius: 1rem; background: var(--pale); }
-.choice button { display: flex; justify-content: center; align-items: center; gap: 0.4rem; height: 2.75rem; border-radius: 0.8rem; font-size: 0.8125rem; font-weight: 600; white-space: nowrap; color: var(--ink); transition: background-color 0.25s; }
-.choice button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.choice svg { width: 1.1rem; height: 1.1rem; flex: none; }

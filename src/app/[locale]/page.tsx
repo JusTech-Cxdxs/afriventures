@@ -1,7 +1,7 @@
 import { LogoLine } from "@/components/home/LogoLine";
 import { Mark } from "@/components/Marks";
 import Image from "next/image";
-import { NewsCards } from "@/components/NewsCards";
+import { NewsCards, teaser } from "@/components/NewsCards";
 import Link from "next/link";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
@@ -161,7 +161,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {news.all}
               </Link>
             </div>
-            <NewsCards news={{ ...news, articles: news.articles.slice(0, 3) }} level="h3" />
+            <NewsCards articles={news.articles.slice(0, 3).map(teaser)} read={news.read} level="h3" row />
           </div>
         </section>
       ) : null}

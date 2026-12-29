@@ -1,56 +1,112 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { NewsCards } from "@/components/NewsCards";
-import styles from "@/components/page/Article.module.css";
+import { NewsCards, teaser } from "@/components/NewsCards";
+import { ReadingProgress, Share } from "@/components/news/ArticleTools";
+import { Blocks } from "@/components/news/Blocks";
+import styles from "@/components/news/News.module.css";
 import { PageHero } from "@/components/page/PageHero";
 import { builtIn, getContent } from "@/content";
+import { day, minutes } from "@/lib/article";
+import { siteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ locale: string; article: string }> };
 
 async function find({ params }: Props) {
   const { locale, article } = await params;
-  const { news, header } = await getContent(locale);
-  const found = news.articles.find((a) => a.slug === article);
-  if (!found) notFound();
-  return { news, header, article: found };
+  const content = await getContent(locale);
+  const at = content.news.articles.findIndex((a) => a.slug === article);
+  if (at < 0) notFound();
+  return { ...content, at, article: content.news.articles[at] };
 }
 
 // Articles added in the admin after the site was built are made on their first visit.
 export const generateStaticParams = () => builtIn("en").news.articles.map((a) => ({ article: a.slug }));
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
-  const { article } = await find(props);
-  return { title: article.title, description: article.summary, openGraph: { title: article.title, description: article.summary, images: [article.picture.src] } };
+  const { article: a } = await find(props);
+  const title = a.seoTitle || a.title;
+  const description = a.seoDescription || a.summary;
+  return {
+    title,
+    description,
+    alternates: { canonical: `/news/${a.slug}` },
+    openGraph: { type: "article", title, description, url: `/news/${a.slug}`, images: a.picture.src ? [a.picture.src] : undefined, publishedTime: a.date || undefined, section: a.category || undefined },
+    twitter: { card: "summary_large_image", title, description },
+  };
 }
 
 export default async function Article(props: Props) {
-  const { news, header, article } = await find(props);
+  const { news, header, slider, company, article: a, at } = await find(props);
+  const url = new URL(`/news/${a.slug}`, siteUrl()).href;
+  const newer = news.articles[at - 1];
+  const older = news.articles[at + 1];
+  const others = news.articles.filter((x) => x.slug !== a.slug);
+  const related = [...others.filter((x) => x.category === a.category), ...others.filter((x) => x.category !== a.category)].slice(0, 3);
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    headline: a.title,
+    description: a.summary,
+    mainEntityOfPage: url,
+    image: a.picture.src ? [new URL(a.picture.src, siteUrl()).href] : undefined,
+    datePublished: a.date || undefined,
+    articleSection: a.category || undefined,
+    author: a.author ? { "@type": "Person", name: a.author } : { "@type": "Organization", name: company.name },
+    publisher: { "@type": "Organization", name: company.name },
+  };
   return (
     <>
+      <ReadingProgress slug={a.slug} />
       <article>
-        <PageHero pictures={[article.picture]}>
-          <Breadcrumb label={header.breadcrumb} trail={[header.start, { label: news.title, href: "/news" }]} current={article.title} />
-          <p className="eyebrow">{[article.category, article.date].filter(Boolean).join(" · ")}</p>
-          <h1>{article.title}</h1>
-          <p className="lead">{article.summary}</p>
+        <PageHero>
+          <Breadcrumb label={header.breadcrumb} trail={[header.start, { label: news.title, href: "/news" }]} current={a.title} />
+          {a.category ? <p className="eyebrow">{a.category}</p> : null}
+          <h1>{a.title}</h1>
+          <p className="lead">{a.summary}</p>
         </PageHero>
-        <div className={`wrap ${styles.narrow} ${styles.body}`}>
-          {article.text.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
-          <Link href={article.link.href} className="more">
-            {article.link.label}
-          </Link>
+        <div className={`wrap ${styles.body}`}>
+          <p className={styles.byline}>
+            {a.date ? <time dateTime={a.date}>{day(a.date)}</time> : null}
+            {a.author ? <span>{`${news.by} ${a.author}`}</span> : null}
+            <span>{`${minutes(a)} ${news.minutes}`}</span>
+          </p>
+          {a.picture.src ? (
+            <div className={`waits ${styles.main}`}>
+              <Image src={a.picture.src} alt={a.picture.alt} fill preload sizes="(min-width: 60rem) 58rem, 100vw" quality={90} style={{ objectPosition: a.picture.focus }} />
+            </div>
+          ) : null}
+          <div className={styles.measure}>
+            <Blocks blocks={a.blocks} title={a.title} labels={slider} />
+            <Share title={a.title} url={url} labels={news} />
+            <nav className={styles.around}>
+              {newer ? (
+                <Link href={`/news/${newer.slug}`} rel="prev">
+                  <span>{news.previous}</span>
+                  <strong>{newer.title}</strong>
+                </Link>
+              ) : null}
+              {older ? (
+                <Link href={`/news/${older.slug}`} rel="next">
+                  <span>{news.next}</span>
+                  <strong>{older.title}</strong>
+                </Link>
+              ) : null}
+            </nav>
+          </div>
         </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
       </article>
-      <section className={`section ${styles.others}`}>
-        <div className="wrap">
-          <h2>{news.title}</h2>
-          <NewsCards news={{ ...news, articles: news.articles.filter((a) => a.slug !== article.slug) }} level="h3" />
-        </div>
-      </section>
+      {related.length ? (
+        <section className={`section ${styles.related}`}>
+          <div className="wrap">
+            <h2>{news.related}</h2>
+            <NewsCards articles={related.map(teaser)} read={news.read} level="h3" row />
+          </div>
+        </section>
+      ) : null}
     </>
   );
 }

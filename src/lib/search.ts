@@ -1,3 +1,4 @@
+import { day, words as articleWords } from "@/lib/article";
 import type { Item, Section, SiteContent } from "@/content/types";
 
 export type SearchEntry = {
@@ -56,6 +57,6 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
     ...contactPage.teams.map((t): SearchEntry => ({ group: "pages", title: t.who, page: contactPage.title, href: `/contact#${t.id}`, text: t.text })),
     ...offices.countries.flatMap((c) => c.companies.map((x): SearchEntry => ({ group: "companies", title: x.name, page: c.name, href: "/contact#offices", text: x.email }))),
     ...brands.map((b): SearchEntry => ({ group: "companies", title: b.name, page: "Mobility Solutions", href: `/mobility-solutions#${b.id}`, text: b.text })),
-    ...news.articles.map((a): SearchEntry => ({ group: "news", title: a.title, page: a.date ?? a.category, href: `/news/${a.slug}`, text: `${a.summary} ${a.text.join(" ")}`, picture: a.picture.src })),
+    ...news.articles.map((a): SearchEntry => ({ group: "news", title: a.title, page: day(a.date) || a.category, href: `/news/${a.slug}`, text: `${a.summary} ${articleWords(a)}`, picture: a.picture.src })),
   ];
 }
