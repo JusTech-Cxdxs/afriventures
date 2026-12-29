@@ -79,6 +79,7 @@ export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
           key={c}
           type="button"
           aria-pressed={choice === c}
+          aria-label={labels[c]}
           onClick={() => {
             localStorage.setItem("theme", c);
             setChoice(c);
@@ -86,7 +87,7 @@ export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
           }}
         >
           <Icon name={icons[c]} />
-          <span>{labels[c]}</span>
+          <span>{c === "system" ? labels.device : labels[c]}</span>
         </button>
       ))}
     </div>
