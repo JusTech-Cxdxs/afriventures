@@ -179,7 +179,7 @@ export type SiteContent = {
     articles: Article[];
   };
   theme: { label: string; light: string; dark: string; system: string; device: string };
-  cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string };
+  cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string; customise: string; panelTitle: string; intro: string; current: { none: string; accepted: string; rejected: string }; essential: { title: string; text: string; state: string }; stats: { title: string; text: string }; decline: string; save: string; close: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
   search: {
