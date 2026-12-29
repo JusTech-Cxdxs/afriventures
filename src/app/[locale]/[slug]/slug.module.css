@@ -1,5 +1,5 @@
 /* The places on this page, as rounded labels. */
-.jump { position: sticky; top: var(--header); z-index: 5; background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); border-bottom: 1px solid var(--rule); }
+.jump { position: sticky; top: var(--header); z-index: 5; background: var(--paper); box-shadow: 0 8px 18px -14px rgb(7 20 13 / 0.45); border-bottom: 1px solid var(--rule); }
 .jump ul { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding-block: 0.6rem; list-style: none; }
 .jump a { display: flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; padding-inline: 1.1rem; border: 1px solid var(--rule); border-radius: 3rem; background: var(--card); white-space: nowrap; font-size: 0.92rem; font-weight: 600; color: var(--ink); text-decoration: none; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
 .jump a:hover { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }

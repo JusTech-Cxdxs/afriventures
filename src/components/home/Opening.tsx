@@ -1,8 +1,8 @@
 "use client";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Loop } from "@/components/Loop";
 import { OPEN_FILM } from "./Film";
+import { SlideFilm } from "./SlideFilm";
 import type { SiteContent, Slide } from "@/content/types";
 import styles from "./Opening.module.css";
 
@@ -10,8 +10,11 @@ type Props = { opening: SiteContent["home"]["opening"] };
 
 // The same test as the stylesheet: screens taller than they are wide.
 const UPRIGHT = "(max-aspect-ratio: 1/1)";
+// How long a slide without a playing film stays, and how long the show waits for a film to start.
+const STAY = 6500;
+const WAIT = 8000;
 
-function Picture({ slide, first }: { slide: Slide; first: boolean }) {
+function Picture({ slide, first, onReady }: { slide: Slide; first: boolean; onReady?: () => void }) {
   const { picture, phone } = slide;
   if (phone) {
     const shared = { alt: picture.alt, fill: true, sizes: "100vw", quality: 90 } as const;
@@ -21,7 +24,7 @@ function Picture({ slide, first }: { slide: Slide; first: boolean }) {
       <picture>
         <source media={UPRIGHT} srcSet={upright.srcSet} sizes="100vw" />
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img {...wide} alt={picture.alt} className={styles.picture} style={{ ...wide.style, objectPosition: picture.focus }} fetchPriority={first ? "high" : "auto"} loading="eager" />
+        <img {...wide} alt={picture.alt} className={styles.picture} style={{ ...wide.style, objectPosition: picture.focus }} fetchPriority={first ? "high" : "auto"} loading="eager" onLoad={onReady} ref={(img) => void (img?.complete && onReady?.())} />
       </picture>
     );
   }
@@ -34,19 +37,30 @@ export function Opening({ opening }: Props) {
   const { slides, controls } = opening;
   const total = slides.length;
   const [at, setAt] = useState(0);
+  // Counts every change of slide, so that a slide shown again starts afresh.
+  const [turn, setTurn] = useState(0);
   // Pictures are fetched as the show reaches them, one ahead.
   const [reach, setReach] = useState(0);
   const [held, setHeld] = useState(false);
-  const [away, setAway] = useState(false);
+  const [offscreen, setOffscreen] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  // Whether films may play at all: unknown until the browser has been asked.
+  const [films, setFilms] = useState<boolean | null>(null);
+  const [ready, setReady] = useState(false);
+  const [film, setFilm] = useState<{ turn: number; state: "playing" | "refused" | "ended"; seconds: number } | null>(null);
   const root = useRef<HTMLElement>(null);
   const touch = useRef<number | null>(null);
-  // The phone version of the film on screens taller than they are wide.
+  const keyboard = useRef(false);
+  // The phone versions on screens taller than they are wide.
   const [upright, setUpright] = useState(false);
+
   useEffect(() => {
     const tall = matchMedia(UPRIGHT);
     const look = () => setUpright(tall.matches);
     look();
     tall.addEventListener("change", look);
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    setFilms(!saving && !matchMedia("(prefers-reduced-motion: reduce)").matches);
     return () => tall.removeEventListener("change", look);
   }, []);
 
@@ -55,6 +69,7 @@ export function Opening({ opening }: Props) {
     // A picture once shown stays, so that the next one can fade in over it.
     setReach((r) => Math.max(r, at, to));
     setAt(to);
+    setTurn((t) => t + 1);
   };
 
   useEffect(() => {
@@ -64,17 +79,51 @@ export function Opening({ opening }: Props) {
   }, [at, total]);
 
   useEffect(() => {
-    const watch = new IntersectionObserver(([e]) => setAway(!e.isIntersecting), { threshold: 0.25 });
+    const watch = new IntersectionObserver(([e]) => setOffscreen(!e.isIntersecting), { threshold: 0.25 });
     watch.observe(root.current!);
-    const hidden = () => setAway(document.hidden);
-    document.addEventListener("visibilitychange", hidden);
+    const look = () => setHidden(document.hidden);
+    // Focus holds the show only for someone who is using the keyboard.
+    const key = () => (keyboard.current = true);
+    const pointer = () => (keyboard.current = false);
+    const release = (e: PointerEvent) => e.pointerType !== "mouse" && setHeld(false);
+    document.addEventListener("visibilitychange", look);
+    window.addEventListener("keydown", key, true);
+    window.addEventListener("pointerdown", pointer, true);
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
     return () => {
       watch.disconnect();
-      document.removeEventListener("visibilitychange", hidden);
+      document.removeEventListener("visibilitychange", look);
+      window.removeEventListener("keydown", key, true);
+      window.removeEventListener("pointerdown", pointer, true);
+      window.removeEventListener("pointerup", release);
+      window.removeEventListener("pointercancel", release);
     };
   }, []);
 
+  const away = offscreen || hidden;
   const still = held || away;
+  const now = film?.turn === turn ? film : null;
+  const hasFilm = films === true && Boolean(slides[at].film) && now?.state !== "refused";
+  // What the show is waiting for, and for how long at most.
+  const phase = !hasFilm ? "picture" : now ? now.state : "waiting";
+  const length = phase === "picture" ? STAY : phase === "waiting" ? WAIT : phase === "playing" ? now!.seconds * 1000 + 4000 : 0;
+
+  // A timer moves the show on (never an animation: a phone may have those switched off). Time already
+  // spent is kept while the show is held.
+  const left = useRef({ key: "", time: 0 });
+  useEffect(() => {
+    const key = `${turn} ${phase}`;
+    if (left.current.key !== key) left.current = { key, time: length };
+    if (still || films === null) return;
+    const started = Date.now();
+    const next = setTimeout(() => go(at + 1), left.current.time);
+    return () => {
+      clearTimeout(next);
+      left.current.time = Math.max(0, left.current.time - (Date.now() - started));
+    };
+  }, [turn, phase, still, films]);
+
   const slide = slides[at];
 
   return (
@@ -88,16 +137,14 @@ export function Opening({ opening }: Props) {
       aria-label={opening.label}
       onPointerEnter={(e) => e.pointerType === "mouse" && setHeld(true)}
       onPointerLeave={(e) => e.pointerType === "mouse" && setHeld(false)}
-      onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
+      onFocus={() => keyboard.current && setHeld(true)}
       onBlur={() => setHeld(false)}
       onPointerDown={(e) => {
         if (e.pointerType === "mouse") return;
         touch.current = e.clientX;
         setHeld(true);
       }}
-      onPointerCancel={(e) => e.pointerType !== "mouse" && setHeld(false)}
       onPointerUp={(e) => {
-        if (e.pointerType !== "mouse") setHeld(false);
         const from = touch.current;
         touch.current = null;
         if (from !== null && Math.abs(e.clientX - from) > 45) go(at + (e.clientX < from ? 1 : -1));
@@ -110,8 +157,21 @@ export function Opening({ opening }: Props) {
       {slides.map((s, i) => (
         <div key={s.title} className={styles.slide} data-on={i === at || undefined} data-place={s.place} aria-hidden={i !== at}>
           <div className={styles.frame}>
-            {i <= reach || i === at ? <Picture slide={s} first={i === 0} /> : null}
-            {s.film ? <Loop src={upright ? s.film.phone : s.film.wide} active={i === at} key={upright ? "tall" : "wide"} className={styles.film} /> : null}
+            {i <= reach || i === at ? <Picture slide={s} first={i === 0} onReady={i === 0 ? () => setReady(true) : undefined} /> : null}
+            {s.film && films ? (
+              <SlideFilm
+                key={upright ? "tall" : "wide"}
+                film={s.film}
+                upright={upright}
+                active={i === at}
+                // The first film follows the first picture; the next is fetched while the first is on show.
+                load={ready && (i === at || i <= reach || (at === 0 && i === 1 && film?.state === "playing"))}
+                away={away}
+                onPlaying={(seconds) => setFilm({ turn, state: "playing", seconds })}
+                onEnded={() => setFilm({ turn, state: "ended", seconds: 0 })}
+                onRefused={() => setFilm({ turn, state: "refused", seconds: 0 })}
+              />
+            ) : null}
           </div>
         </div>
       ))}
@@ -153,8 +213,12 @@ export function Opening({ opening }: Props) {
             {slides.map((s, i) => (
               <li key={s.title} data-done={i < at || undefined} data-on={i === at || undefined}>
                 <span>
-                  {/* The line fills as the slide is read; when it is full, the next slide comes. */}
-                  {i === at ? <i onAnimationEnd={() => go(at + 1)} /> : <i />}
+                  {/* The line shows the time: the timer above is what moves the show on. */}
+                  {i === at && phase !== "waiting" && films !== null ? (
+                    <i key={`${turn} ${phase === "picture"}`} data-full={phase === "ended" || undefined} style={{ animationDuration: `${phase === "picture" ? STAY / 1000 : now?.seconds || 8}s` }} />
+                  ) : (
+                    <i />
+                  )}
                 </span>
                 <button type="button" aria-current={i === at || undefined} aria-label={`${controls.slide.replace("{n}", String(i + 1)).replace("{total}", String(total))}: ${s.title}`} onClick={() => go(i)} />
               </li>

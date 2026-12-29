@@ -118,7 +118,8 @@ export type Slide = {
   place?: "shift" | "aside";
   /** A separate still for upright screens */
   phone?: string;
-  film?: { wide: string; phone: string };
+  /** `light` is the same film in a smaller format (HEVC), for browsers that can play it */
+  film?: { wide: string; phone: string; light?: { wide: string; phone: string } };
 };
 
 export type SiteContent = {

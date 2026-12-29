@@ -1,0 +1,36 @@
+.viewer { width: 100%; max-width: 100%; height: 100%; height: 100dvh; max-height: 100%; margin: 0; padding: max(0.75rem, env(safe-area-inset-top)) 0.75rem max(0.75rem, env(safe-area-inset-bottom)); border: 0; overflow: hidden; background: #05100a; color: #eaf5ee; overscroll-behavior: contain; }
+/* Phones: close and count at the top, the picture, its caption, then the two buttons at the bottom. */
+.viewer[open] { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3rem minmax(0, 1fr) auto auto; grid-template-areas: "count close" "stage stage" "caption caption" "previous next"; gap: 0.75rem; animation: appear 0.3s ease-out; }
+.count { grid-area: count; align-self: center; padding-left: 0.5rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stage { position: relative; grid-area: stage; min-width: 0; min-height: 0; margin-inline: -0.75rem; touch-action: pan-y pinch-zoom; user-select: none; }
+.stage img { object-fit: contain; animation: appear 0.35s ease-out; }
+.caption { grid-area: caption; min-height: 1.5rem; padding-inline: 0.5rem; line-height: 1.45; text-align: center; }
+.round { display: grid; place-items: center; width: 3rem; height: 3rem; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 50%; background: rgb(255 255 255 / 0.12); color: #fff; transition: background-color 0.25s, transform 0.15s; }
+.round:hover { background: var(--green); }
+.round:active { transform: scale(0.93); }
+.round svg { width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.close { grid-area: close; justify-self: end; }
+.previous { grid-area: previous; justify-self: end; margin-right: 0.5rem; width: 3.5rem; height: 3.5rem; }
+.next { grid-area: next; justify-self: start; margin-left: 0.5rem; width: 3.5rem; height: 3.5rem; }
+.strip { display: none; }
+.viewer :focus-visible { outline: 2px solid #a7e3bc; outline-offset: 3px; }
+@keyframes appear { from { opacity: 0; } }
+
+/* Wider screens: the buttons at the two sides, and a row of small pictures below. */
+@media (min-width: 64rem) and (min-height: 32rem) {
+  .viewer[open] { grid-template-columns: 4rem minmax(0, 1fr) 4rem; grid-template-rows: 3rem minmax(0, 1fr) auto auto; grid-template-areas: "count count close" "previous stage next" "caption caption caption" "strip strip strip"; padding-inline: 1.5rem; }
+  .stage { margin: 0; }
+  .previous, .next { align-self: center; justify-self: center; margin: 0; }
+  .strip { display: flex; grid-area: strip; justify-content: safe center; gap: 0.5rem; overflow-x: auto; padding: 4px; scrollbar-width: thin; }
+  .strip button { position: relative; flex: none; width: 5.5rem; height: 3.75rem; overflow: hidden; border-radius: 0.5rem; opacity: 0.55; transition: opacity 0.2s; }
+  .strip button:hover, .strip [aria-current] { opacity: 1; }
+  .strip [aria-current] { box-shadow: 0 0 0 2px #2fbf5b; }
+  .strip img { object-fit: cover; }
+}
+
+/* A phone held sideways: little height, so the buttons stand at the sides. */
+@media (orientation: landscape) and (max-height: 32rem) {
+  .viewer[open] { grid-template-columns: 3.5rem minmax(0, 1fr) 3.5rem; grid-template-rows: 3rem minmax(0, 1fr) auto; grid-template-areas: "count count close" "previous stage next" "caption caption caption"; gap: 0.4rem 0.75rem; }
+  .stage { margin: 0; }
+  .previous, .next { align-self: center; justify-self: center; width: 3rem; height: 3rem; margin: 0; }
+}

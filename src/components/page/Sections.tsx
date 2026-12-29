@@ -31,7 +31,7 @@ function Certificates({ section, label }: { section: Section; label: string }) {
 function Card({ item, slider, sizes }: { item: Item; slider: Context["slider"]; sizes: string }) {
   return (
     <article id={item.id} className={item.pictures ? styles.card : `${styles.card} ${styles.plain}`}>
-      {item.pictures ? <Slider label={item.title} labels={slider} slides={item.pictures} sizes={sizes} /> : null}
+      {item.pictures ? <Slider label={item.title} labels={slider} slides={item.pictures} sizes={sizes} variant="card" title={item.title} /> : null}
       <div>
         <h3>{item.title}</h3>
         {item.text ? <p>{item.text}</p> : null}
