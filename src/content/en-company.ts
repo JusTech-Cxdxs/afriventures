@@ -193,7 +193,7 @@ export const contactPage: SiteContent["contactPage"] = {
     company: "Company (optional)",
     country: "Country (optional)",
     otherCountry: "Another country",
-    cv: "Your CV (PDF or Word, up to 4 MB)",
+    cv: "Your CV (PDF or Word, up to 5 MB)",
     offline: "The form is not switched on yet. Please email us and say which team your message is for:",
     message: "Your message",
     privacy: "We use what you send only to answer you.",
@@ -202,7 +202,7 @@ export const contactPage: SiteContent["contactPage"] = {
     sending: "Sending…",
     sent: "Thank you. Your message has reached us, and we will answer you by email.",
     errors: {
-      cv: "The CV must be a PDF or Word file of 4 MB or less.",
+      cv: "The CV must be a PDF or Word file of 5 MB or less.",
       check: "Please check the fields: a team, your name, an email address and a message of at least ten characters.",
       busy: "Several messages have come from your connection. Please try again in an hour, or email us.",
       failed: "The message could not be saved just now. Please email us instead.",

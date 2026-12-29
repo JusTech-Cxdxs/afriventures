@@ -103,3 +103,12 @@ alter table enquiries add column if not exists country text not null default '';
 alter table enquiries add column if not exists cv bytea;
 alter table enquiries add column if not exists cv_name text not null default '';
 alter table notes add column if not exists sent boolean not null default false;
+
+-- A CV too large to arrive in one request waits here, in pieces, until its message is sent.
+create table if not exists cv_parts (
+  id text not null,
+  part integer not null,
+  bytes bytea not null,
+  at timestamptz not null default now(),
+  primary key (id, part)
+);

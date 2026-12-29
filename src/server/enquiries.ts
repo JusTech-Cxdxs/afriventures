@@ -1,4 +1,5 @@
 import "server-only";
+import { CV_MOST } from "@/lib/cv";
 import { query } from "./db";
 import { send } from "./mail";
 import { reply, teamAddress, teams } from "./settings";
@@ -6,11 +7,9 @@ import { reply, teamAddress, teams } from "./settings";
 export type Enquiry = { team: string; name: string; email: string; phone: string; company: string; country: string; message: string };
 export type Cv = { name: string; bytes: Buffer } | null;
 
-const MB = 1024 * 1024;
-
 /** A CV is taken only if its first bytes say it is a PDF or a Word file, whatever it is called. */
 export function checkCv(name: string, b: Buffer): boolean {
-  if (b.length > 4 * MB) return false;
+  if (b.length > CV_MOST) return false;
   if (b.toString("ascii", 0, 5) === "%PDF-") return /\.pdf$/i.test(name);
   if (b.subarray(0, 4).equals(Buffer.from([0xd0, 0xcf, 0x11, 0xe0]))) return /\.doc$/i.test(name);
   return b.toString("ascii", 0, 2) === "PK" && b.includes("word/document.xml") && /\.docx$/i.test(name);

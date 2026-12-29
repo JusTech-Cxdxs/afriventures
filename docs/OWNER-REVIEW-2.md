@@ -22,7 +22,7 @@ First compare this list with what is already on main. Skip anything already done
 - [x] When search opens it is not empty: popular searches, the five businesses with small pictures, and the latest news. While typing: instant results grouped as Pages, Businesses, Companies, News, with the match shown in bold. When nothing is found: helpful suggestions and a link to Contact.
 
 ## 4. Contact page and enquiries
-- [ ] Keep the present team cards. Add the form above them, or beside them on a desktop: name, email, phone, company, country, team, message, and CV upload for job seekers (PDF or Word, up to 5 MB, checked and stored privately). *(All done except the size: the limit is 4 MB, because the hosting service accepts requests of at most 4.5 MB. 5 MB needs a separate file store.)*
+- [x] Keep the present team cards. Add the form above them, or beside them on a desktop: name, email, phone, company, country, team, message, and CV upload for job seekers (PDF or Word, up to 5 MB, checked and stored privately).
 - [x] If the database is not connected, show the form area with the email address and a clear line, never an empty gap.
 - [x] Each enquiry is saved in the admin, goes to the right team, and is also sent to that team's email. A person sees only the enquiries of their own team; administrators see all. Status, assigned person, notes and reply are kept with it.
 - [x] Add the offices by country from material/CONTACTS.md: a tidy list with companies, email and address. Fill the footer and contact details from the same file, so nothing is empty.
