@@ -1,4 +1,5 @@
-import { BrandLogo } from "@/components/BrandLogo";
+import { LogoLine } from "@/components/home/LogoLine";
+import { Mark } from "@/components/Marks";
 import Image from "next/image";
 import { NewsCards } from "@/components/NewsCards";
 import Link from "next/link";
@@ -15,7 +16,7 @@ import styles from "./home.module.css";
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { news, home, film, brands, slider, offices, company } = await getContent((await params).locale);
+  const { news, home, film, brands, slider, offices, company, logos } = await getContent((await params).locale);
   const { opening, businesses, companies, map, impact, join } = home;
 
   return (
@@ -94,17 +95,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <Showcase brands={brands} label={home.brands.title} />
         </div>
         <h3 className="visually-hidden">{home.brands.partnersTitle}</h3>
-        <div className={styles.marquee}>
-          <div>
-            {[0, 1].map((copy) => (
-              <ul key={copy} aria-hidden={copy === 1}>
-                {home.brands.partners.map((p) => (
-                  <li key={p.name}><BrandLogo id={p.logo} name={p.name} /></li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
+        <LogoLine label={home.brands.partnersTitle}>
+          {logos.partners.filter((p) => !p.hidden).map((p) => (
+            <li key={p.name}><Mark {...p} /></li>
+          ))}
+        </LogoLine>
       </section>
 
       {/* 6. Where we work */}

@@ -7,6 +7,3 @@
 .logo img[data-brand="foton"] { height: 2.2rem; }
 .logo img[data-brand="bridgestone"], .logo img[data-brand="firestone"] { height: 2.75rem; }
 .logo img[data-brand="mitsubishi"] { height: 3rem; }
-.logo .onDark { display: none; }
-:global(:root[data-theme="dark"]) .logo .onLight { display: none; }
-:global(:root[data-theme="dark"]) .logo .onDark { display: block; }

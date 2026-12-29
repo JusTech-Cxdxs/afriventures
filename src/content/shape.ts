@@ -20,7 +20,7 @@ export function samplesFor(section: keyof SiteContent, base: unknown): unknown {
 
 export const isMedia = (samples: unknown[]) => {
   const filled = samples.filter((s): s is string => typeof s === "string" && s !== "");
-  return filled.length > 0 && filled.every((s) => /^\/(images|brands|opening)\//.test(s));
+  return filled.length > 0 && filled.every((s) => /^\/(images|brands|opening|logos)\//.test(s));
 };
 
 /** The keys of a group of like objects: those every one has, and those only some have. */
@@ -61,7 +61,7 @@ export function problem(value: unknown, samples: unknown[], name = "content"): s
   if (CHOICES.includes(name) && !samples.includes(value)) return `${name} must be one of the offered choices.`;
   if (name === "href" && value && !/^(\/(?!\/)|https:\/\/|mailto:|tel:|#)/.test(value)) return `A link must start with /, # or https://.`;
   if (name === "src" && !value) return "A picture is missing.";
-  if (isMedia(samples) && value && !/^\/(images|brands|opening|uploads)\/[\w.-]+$/.test(value)) return `${name} must be a picture or film from the list.`;
+  if (isMedia(samples) && value && !/^\/(images|brands|opening|uploads|logos(\/(certifications|community))?)\/[\w.-]+$/.test(value)) return `${name} must be a picture or film from the list.`;
   if (name === "slug" && !/^[a-z0-9-]+$/.test(value)) return "An address (slug) uses small letters, numbers and hyphens only.";
   return null;
 }

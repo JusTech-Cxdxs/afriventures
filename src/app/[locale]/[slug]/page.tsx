@@ -59,7 +59,7 @@ export default async function Page(props: Props) {
   if (!page) return <LegalArticle page={legal!} others={content.footer.legal} crumbs={crumbs} />;
   const labels = content.businessLabels;
   const business = content.businessPages.includes(page);
-  const context = { brands: content.brands, labels, slider: content.slider };
+  const context = { logos: content.logos, brands: content.brands, labels, slider: content.slider };
   const splits = page.sections.filter((s) => s.layout === "split");
 
   return (

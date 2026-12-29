@@ -116,7 +116,7 @@ export function Footer({ company, footer, cookieLabel }: Props) {
           {footer.brands.map((b) => (
             <li key={b.name}>
               <Link href="/mobility-solutions#brands">
-                <BrandLogo id={b.logo} name={b.name} light />
+                <BrandLogo id={b.logo} name={b.name} />
               </Link>
             </li>
           ))}

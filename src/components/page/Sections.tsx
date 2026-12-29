@@ -4,10 +4,11 @@ import { Slider } from "@/components/slider/Slider";
 import type { Brand, Item, Section, SiteContent } from "@/content/types";
 import { Loop } from "@/components/Loop";
 import { Words } from "./Words";
+import { Certifications, Marks } from "@/components/Marks";
 import { BrandScene } from "@/components/BrandScene";
 import styles from "./Sections.module.css";
 
-type Context = { brands: Brand[]; labels: SiteContent["businessLabels"]; slider: SiteContent["slider"] };
+type Context = { brands: Brand[]; labels: SiteContent["businessLabels"]; slider: SiteContent["slider"]; logos: SiteContent["logos"] };
 
 /** The pictures beside a section's words: a single large one, or a slider when there are more. */
 function Pictures({ section, slider, variant = "block", sizes }: { section: Section; slider: Context["slider"]; variant?: "block" | "wide"; sizes: string }) {
@@ -15,27 +16,14 @@ function Pictures({ section, slider, variant = "block", sizes }: { section: Sect
   return <Slider label={section.title} labels={slider} slides={section.pictures} variant={variant} sizes={sizes} />;
 }
 
-function Certificates({ section, label }: { section: Section; label: string }) {
-  if (!section.certificates) return null;
-  return (
-    <ul className={styles.certificates} aria-label={label}>
-      {section.certificates.map((c) => (
-        <li key={c.name}>
-          <strong>{c.name}</strong>
-          {c.note}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Card({ item, slider, sizes }: { item: Item; slider: Context["slider"]; sizes: string }) {
+function Card({ item, slider, logos, sizes }: { item: Item; slider: Context["slider"]; logos: Context["logos"]; sizes: string }) {
   return (
     <article id={item.id} className={item.pictures ? styles.card : `${styles.card} ${styles.plain}`}>
       {item.pictures ? <Slider label={item.title} labels={slider} slides={item.pictures} sizes={sizes} variant="card" title={item.title} /> : null}
       <div>
         <h3>{item.title}</h3>
         {item.text ? <p>{item.text}</p> : null}
+        <Marks names={item.logos} logos={logos} label={item.title} />
         {item.link ? (
           <Link href={item.link.href} className="more">
             {item.link.label}
@@ -88,6 +76,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
                 {section.figure?.text}
               </p>
               {section.pictures ? <Words section={section} /> : null}
+              {section.pictures ? <Marks names={section.logos} logos={context.logos} label={title} /> : null}
             </div>
             {section.pictures ? (
               <div data-reveal>
@@ -96,9 +85,10 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             ) : (
               <div data-reveal>
                 <Words section={section} />
+                <Marks names={section.logos} logos={context.logos} label={title} />
               </div>
             )}
-            <Certificates section={section} label={labels.certificates} />
+            <Certifications names={section.certificates} logos={context.logos} label={labels.certificates} />
           </div>
         </section>
       );
@@ -110,6 +100,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             <h2>{title}</h2>
             <div>
               <Words section={section} />
+              <Marks names={section.logos} logos={context.logos} label={title} />
             </div>
           </div>
           <div data-reveal>
@@ -125,6 +116,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             <div data-reveal>
               <h2>{title}</h2>
               <Words section={section} />
+              <Marks names={section.logos} logos={context.logos} label={title} />
             </div>
             <div data-reveal>
               <Pictures section={section} slider={slider} sizes={splitSizes} />
@@ -141,7 +133,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             <div className={section.items?.length === 3 ? `${styles.duo} ${styles.trio}` : styles.duo}>
               {section.items?.map((i) => (
                 <div key={i.id} data-reveal>
-                  <Card item={i} slider={slider} sizes="(min-width: 48rem) 48rem, 160vw" />
+                  <Card item={i} slider={slider} logos={context.logos} sizes="(min-width: 48rem) 48rem, 160vw" />
                 </div>
               ))}
             </div>
@@ -155,7 +147,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
           <div className="wrap" data-reveal>
             <h2>{title}</h2>
             <Slider label={title} labels={slider} variant="cards">
-              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} sizes="40rem" />)}
+              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} logos={context.logos} sizes="40rem" />)}
             </Slider>
           </div>
         </section>
@@ -181,6 +173,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
                 </article>
               ))}
             </Slider>
+            <Marks names={section.logos} logos={context.logos} label={title} />
           </div>
         </section>
       );
@@ -191,7 +184,8 @@ export function ContentSection({ section, flip, context }: { section: Section; f
           <div className={`wrap ${styles.quiet}`} data-reveal>
             <h2>{title}</h2>
             <Words section={section} />
-            <Certificates section={section} label={labels.certificates} />
+            <Marks names={section.logos} logos={context.logos} label={title} />
+            <Certifications names={section.certificates} logos={context.logos} label={labels.certificates} />
           </div>
         </section>
       );

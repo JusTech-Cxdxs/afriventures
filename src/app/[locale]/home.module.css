@@ -35,19 +35,6 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
 .companies .cardTitle { font-size: 1.35rem; }
 
-.marquee { margin-top: clamp(2.5rem, 5vw, 4rem); overflow: hidden; border-block: 1px solid var(--rule); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-.marquee > div { display: flex; width: max-content; animation: slide 45s linear infinite; }
-.marquee:hover > div { animation-play-state: paused; }
-.marquee ul { display: flex; list-style: none; }
-.marquee ul { flex: none; min-width: 100vw; justify-content: space-around; align-items: center; }
-.marquee li { display: flex; align-items: center; justify-content: center; height: 5.25rem; padding-inline: 1.6rem; }
-@media (min-width: 40rem) { .marquee li { padding-inline: 2.25rem; } }
-@media (prefers-reduced-motion: reduce) {
-  .marquee { mask-image: none; }
-  .marquee > div { width: auto; animation: none !important; }
-  .marquee ul { min-width: 0; flex: 1; flex-wrap: wrap; justify-content: center; }
-  .marquee ul[aria-hidden="true"] { display: none; }
-}
 @keyframes slide { to { transform: translateX(-50%); } }
 
 .filmText { margin-bottom: 0.25rem; color: rgb(255 255 255 / 0.86); }
@@ -101,4 +88,3 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 /* News, before Careers. */
 .news { background: var(--pale); }
 .newsHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
-@media (min-width: 64rem) { .marquee li > span { zoom: 1.3; } .marquee li { height: 7rem; padding-inline: 2rem; } }

@@ -55,7 +55,7 @@ export const businessPages: ContentPage[] = [
         pictures: [p.chemicalPlant, p.springfield, p.chemicalLab, p.fillingLine],
       },
       {
-        id: "farm-mechanization",
+        id: "farm-mechanization", logos: ["Mahindra"],
         layout: "wide",
         title: "Farm Mechanization",
         text: ["We assemble modern tractors with Mahindra & Mahindra at a dedicated plant. Expert technicians, a training centre and spare parts nationwide keep them working."],
@@ -73,10 +73,7 @@ export const businessPages: ContentPage[] = [
         layout: "quiet",
         title: "Organic farming",
         text: ["Through Afcott Nigeria Limited we lead in organic farming, certified by Ecocert SA for authenticity from seed to harvest."],
-        certificates: [
-          { name: "Ecocert Organic Standard", note: "For export to Great Britain and the European Union. Certificate dated March 2024." },
-          { name: "USDA National Organic Program", note: "Certificate dated March 2024." },
-        ],
+        certificates: ["Ecocert Organic Standard", "USDA National Organic Program"],
       },
     ],
     where: [
@@ -110,12 +107,7 @@ export const businessPages: ContentPage[] = [
         layout: "figure",
         title: "Cashew Processing",
         figure: { value: "4,000+", text: "additional jobs supported by Afcott Cashew, a leading processor of raw cashews in Côte d'Ivoire." },
-        certificates: [
-          { name: "BRCGS Food Safety", note: "Grade AA+" },
-          { name: "Halal", note: "Certified" },
-          { name: "Sedex", note: "4-pillar audit" },
-          { name: "FDA Food Safety Modernization Act", note: "Compliance" },
-        ],
+        certificates: ["BRCGS Food Safety", "Halal", "Sedex", "FDA Food Safety Modernization Act"],
         pictures: [p.cashewDusk, p.cashewPacking, p.cashewCartons, p.cashewMachinery],
       },
       {
@@ -252,9 +244,9 @@ export const businessPages: ContentPage[] = [
         text: ["SUVs and cars for family and business, including the Soueast range."],
         pictures: [p.soueastShowroom, p.suv],
       },
-      { id: "brands", layout: "brands", title: "Vehicle brands" },
+      { id: "brands", logos: ["Isuzu", "Foton", "Soueast", "BAIC", "Arcfox", "Sinotruk", "Tata"], layout: "brands", title: "Vehicle brands" },
       {
-        id: "motorcycles",
+        id: "motorcycles", logos: ["Hero"],
         layout: "split",
         title: "Motorcycles",
         text: ["We distribute Hero motorcycles across the GCC region, with a full range of auto parts through a strong dealer network."],
@@ -272,8 +264,8 @@ export const businessPages: ContentPage[] = [
         layout: "duo",
         title: "Parts and tyres",
         items: [
-          { id: "spares-and-accessories", title: "Spares & Accessories", text: "Auto accessories and after-sales parts nationwide, including Bosch, NGK and KYB products.", pictures: [p.diagnostics, p.dieselBench] },
-          { id: "tyres", title: "Tyres", text: "Premium tyres for passenger and commercial vehicles, made to last on every terrain. Our shops carry the Bridgestone and Firestone names.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
+          { id: "spares-and-accessories", logos: ["Bosch", "NGK", "KYB"], title: "Spares & Accessories", text: "Auto accessories and after-sales parts nationwide, including Bosch, NGK and KYB products.", pictures: [p.diagnostics, p.dieselBench] },
+          { id: "tyres", logos: ["Bridgestone", "Firestone"], title: "Tyres", text: "Premium tyres for passenger and commercial vehicles, made to last on every terrain. Our shops carry the Bridgestone and Firestone names.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
         ],
       },
     ],
@@ -308,14 +300,14 @@ export const businessPages: ContentPage[] = [
         pictures: [p.pharmacyCounter],
       },
       {
-        id: "captive-insurance",
+        id: "captive-insurance", logos: ["Marsh"],
         layout: "wide",
         title: "Captive Insurance",
         text: ["Afri Ventures Insurance Limited, our own company in the Isle of Man, runs the group's insurance programme."],
         pictures: [p.insurance],
       },
       {
-        id: "joint-ventures",
+        id: "joint-ventures", logos: ["CFAO", "Mitsubishi"],
         layout: "split",
         title: "Joint Ventures",
         text: ["With CFAO, a Toyota group company, we bring the Mitsubishi range to Nigeria through Massilia Motors."],

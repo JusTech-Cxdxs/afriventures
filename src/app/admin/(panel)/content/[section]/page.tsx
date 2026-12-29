@@ -12,7 +12,7 @@ export const metadata = { title: "Edit content" };
 async function library() {
   const found = new Set<string>();
   const walk = (v: unknown) => {
-    if (typeof v === "string" && /^\/(images|brands|opening)\//.test(v)) found.add(v);
+    if (typeof v === "string" && /^\/(images|brands|opening|logos)\//.test(v)) found.add(v);
     else if (typeof v === "object" && v) Object.values(v).forEach(walk);
   };
   walk(builtIn("en"));
@@ -29,6 +29,7 @@ export default async function Section({ params }: { params: Promise<{ section: s
       <p><Link href="/admin/content">← All content</Link></p>
       <h1>{SECTIONS[section][0]}</h1>
       {section === "company" ? <p className="note">To confirm with the client before launch: the address, phone, WhatsApp number and opening hours. They came from the group’s present websites. Second office: 8A Karimu Kotun Street, Victoria Island, Lagos.</p> : null}
+      {section === "logos" ? <p className="note">Tick “Hidden” to take a logo or a certification off the website at once. A business page shows a logo by its name. Sentences in the page text that mention a certification are changed on that page.</p> : null}
       <Editor key={section} section={section} initial={value} sample={samplesFor(section, base)} library={await library()} draft={draft} changed={changed} history={history} />
     </>
   );

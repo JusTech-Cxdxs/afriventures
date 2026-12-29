@@ -1,0 +1,13 @@
+.line { margin-top: clamp(2.5rem, 5vw, 4rem); overflow-x: auto; overscroll-behavior-x: contain; border-block: 1px solid var(--rule); background: #fff; scrollbar-width: none; mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.line::-webkit-scrollbar { display: none; }
+.line > div { display: flex; width: max-content; }
+.line ul { display: flex; flex: none; min-width: 100vw; justify-content: space-around; align-items: center; list-style: none; }
+.line li { display: flex; align-items: center; justify-content: center; height: 5.5rem; padding-inline: 1.25rem; }
+@media (min-width: 64rem) { .line li { height: 7rem; padding-inline: 2rem; } }
+:global(:root[data-theme="dark"]) .line { border-color: transparent; background: #e3f4e9; }
+@media (prefers-reduced-motion: reduce) {
+  .line { mask-image: none; }
+  .line > div { width: auto; }
+  .line ul { min-width: 0; flex: 1; flex-wrap: wrap; justify-content: center; }
+  .line ul[aria-hidden="true"] { display: none; }
+}

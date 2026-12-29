@@ -56,6 +56,8 @@ export type Brand = {
 
 /** A short topic inside a section: half of a pair, or one card in a row. */
 export type Item = {
+  /** Names from the logo lists */
+  logos?: string[];
   id: string;
   title: string;
   text?: string;
@@ -76,7 +78,10 @@ export type Section = {
   text?: string[];
   list?: { title: string; items: string[] };
   figure?: { value: string; text: string };
-  certificates?: { name: string; note: string }[];
+  /** Names from the certifications list */
+  certificates?: string[];
+  /** Names from the logo lists */
+  logos?: string[];
   steps?: { title: string; text: string }[];
   pictures?: Picture[];
   items?: Item[];
@@ -122,7 +127,12 @@ export type Slide = {
   film?: { wide: string; phone: string; light?: { wide: string; phone: string } };
 };
 
+export type Logo = { name: string; src: string; href: string; hidden: boolean };
+/** mark is empty where the body does not let companies use its logo. */
+export type Certification = { name: string; note: string; mark: string; href: string; hidden: boolean };
+
 export type SiteContent = {
+  logos: { partners: Logo[]; certifications: Certification[]; community: Logo[] };
   brands: Brand[];
   businessPages: ContentPage[];
   companyPages: ContentPage[];
@@ -253,7 +263,7 @@ export type SiteContent = {
     figures: { value: string; label: string }[];
     businesses: Band & { cards: Card[] };
     companies: Band & { link: Link; cards: (Omit<Card, "href">)[] };
-    brands: { title: string; text: string; partnersTitle: string; /** logo: the name of the picture in public/logos. Only partners with a logo are shown. */ partners: { name: string; logo: string }[] };
+    brands: { title: string; text: string; partnersTitle: string };
     map: {
       title: string;
       text: string;

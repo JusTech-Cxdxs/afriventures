@@ -1,3 +1,4 @@
+import { logos } from "./en-logos";
 import { businessPages } from "./en-businesses";
 import { companyPages, contactPage } from "./en-company";
 import { legalPages } from "./en-legal";
@@ -17,6 +18,7 @@ const mobility = "/mobility-solutions";
 const ventures = "/other-ventures";
 
 export const en: SiteContent = {
+  logos,
   company: {
     name: "Afri Ventures",
     tagline: "Touching Lives Across Africa",
@@ -363,7 +365,6 @@ export const en: SiteContent = {
       title: "Vehicle brands",
       text: "Choose a brand to see its range.",
       partnersTitle: "Our partners and brands",
-      partners: [{ name: "Soueast", logo: "soueast" }, { name: "Isuzu", logo: "isuzu" }, { name: "Foton", logo: "foton" }, { name: "BAIC", logo: "baic" }, { name: "Arcfox", logo: "arcfox" }, { name: "Mitsubishi", logo: "mitsubishi" }, { name: "Bridgestone", logo: "bridgestone" }, { name: "Firestone", logo: "firestone" }, { name: "Bosch", logo: "bosch" }],
     },
     map: {
       title: "Where we work",

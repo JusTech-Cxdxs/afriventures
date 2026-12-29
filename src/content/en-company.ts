@@ -72,7 +72,7 @@ export const companyPages: ContentPage[] = [
     hero: [p.healthTalk],
     sections: [
       {
-        id: "community-health",
+        id: "community-health", logos: ["Rotary"],
         layout: "figure",
         title: "Community health",
         figure: {
@@ -134,10 +134,7 @@ export const companyPages: ContentPage[] = [
           title: "What we stand on",
           items: ["165+ years of heritage", "Sustainable value creation", "Enduring partnerships", "Joint ventures with reputable international partners"],
         },
-        certificates: [
-          { name: "Cashew food safety and ethics", note: "Afcott Cashew: BRCGS Food Safety AA+, Halal, Sedex 4-pillar and FDA Food Safety Modernization Act." },
-          { name: "Organic standards", note: "Afcott Nigeria: Ecocert Organic Standard and USDA National Organic Program certificates dated March 2024." },
-        ],
+        certificates: ["BRCGS Food Safety", "Halal", "Sedex", "FDA Food Safety Modernization Act", "Ecocert Organic Standard", "USDA National Organic Program"],
       },
     ],
     contact: { title: "Partner with us for impact", text: "Talk to us about community and farming partnerships.", link: { label: "Discuss a partnership", href: "/contact#partner" } },
