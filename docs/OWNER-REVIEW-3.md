@@ -17,10 +17,10 @@ These points replace anything different in the earlier lists. Tick each line aft
 - [x] Keep this, the owner likes it: any "Watch our corporate video" button plays the video at once, without going to a section.
 
 ## 4. "Touching Lives Across Africa" in the footer
-- [ ] Bring the globe here, on every page. In the band above the footer: the words on the left, and the upper part of a slowly turning globe on the right, rising from the lower edge, facing Africa. On phones the globe rises behind the words, faint enough for them to stay easy to read.
-- [ ] A real turning globe, drawn in light from the shapes already used by the map: soft green land on the dark green, Africa brighter, small points on the countries where the group works, thin arcs of light travelling between them, and a few drifting specks. The light keeps passing over the words.
-- [ ] Keep it short: at most about 9rem high on phones and 11rem on a desktop. The words stay "Touching Lives Across Africa", which is the company's own line.
-- [ ] It moves only while it is on screen, and it must not slow the page. With reduced motion the globe stands still.
+- [x] Bring the globe here, on every page. In the band above the footer: the words on the left, and the upper part of a slowly turning globe on the right, rising from the lower edge, facing Africa. On phones the globe rises behind the words, faint enough for them to stay easy to read.
+- [x] A real turning globe, drawn in light from the shapes already used by the map: soft green land on the dark green, Africa brighter, small points on the countries where the group works, thin arcs of light travelling between them, and a few drifting specks. The light keeps passing over the words.
+- [x] Keep it short: at most about 9rem high on phones and 11rem on a desktop. The words stay "Touching Lives Across Africa", which is the company's own line.
+- [x] It moves only while it is on screen, and it must not slow the page. With reduced motion the globe stands still.
 
 ## 5. Footer
 - [ ] Remove the "Vehicle brands" row completely. The partner logos stay on the homepage line and on the business pages only.

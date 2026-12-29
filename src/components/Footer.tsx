@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Link as L, SiteContent } from "@/content/types";
 import { BrandLogo } from "./BrandLogo";
 import { CookieSettings } from "./Cookies";
+import { FooterGlobe } from "./FooterGlobe";
 import styles from "./Footer.module.css";
 import { Year } from "./Year";
 
@@ -60,8 +61,9 @@ export function Footer({ company, footer, cookieLabel }: Props) {
   return (
     <footer className={styles.footer}>
       <div className={styles.banner}>
-        <p className="wrap" data-reveal>
-          {company.tagline}
+        <FooterGlobe className={styles.globe} />
+        <p className="wrap">
+          <span>{company.tagline}</span>
         </p>
       </div>
       <div className={`wrap ${styles.grid}`}>
