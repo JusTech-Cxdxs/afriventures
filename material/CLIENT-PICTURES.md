@@ -48,3 +48,22 @@ Use them on the inner pages too, not only the homepage. The opening picture of a
 | ESG | other-ventures 1 beside affordable medicines; agriculture 3 beside farming. The rest from the film: health talk, hospital, farmer training |
 | Careers | hero 3 (factory opening) with the film's staff pictures |
 | Contact | One quiet picture: hero 5 or the film's reception |
+
+## Combine, never replace
+Every picture already on the site stays. The client's pictures are added to them. Where a place now has one picture and a second or third fits the same subject, it becomes a slider. This rule comes first if anything above seems to say otherwise.
+
+| Place | Type | Pictures together |
+|---|---|---|
+| Homepage opening | Large slider, moves slowly by itself | Laboratory colleague, then the seven client pictures |
+| Top of each business page | Large slider, moves slowly by itself | The page's present opening picture, the client's picture for that page, one or two strong film pictures (3 to 5 in all) |
+| Homepage business blocks | Small slider, moved by the visitor | Present picture plus the client's |
+| Sections with two or more pictures (Cashew, Oil Mill, Sunola, Assembly, Workshops, Tyres, Healthcare, Joint Ventures) | Small slider | Film and client pictures of the same subject |
+| Vehicle brands | Row that slides sideways, each with its short silent film | Foton, Isuzu, Soueast, BAIC, Arcfox |
+| About: our companies; ESG: community health; Careers: our people | Sideways row of picture cards with captions | Film and client pictures |
+| Bottom of each business page | Gallery that opens to full screen | All that page's pictures |
+
+- One slider component for the whole site, so that all of them look and behave the same: swipe, arrows, dots, keyboard, captions.
+- Only one slider moves by itself on any screen, always with a pause button. It stops when touched and with reduced motion on.
+- A place with only one good picture stays a single large picture. Do not fill a slider with weak or unrelated pictures.
+- Contact, Privacy, Cookies and Terms have no sliders.
+- Only the first picture loads at the start.
