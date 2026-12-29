@@ -33,13 +33,13 @@ First compare this list with what is already on main. Skip anything already done
 
 ## 6. Partner logos
 Every brand and mark seen in the corporate video is now in material/logos, as PNG without background. This replaces the earlier note that five logos were still to come.
-- [ ] "Our partners and brands" on the homepage is a moving line of real logos, never words, all at the same visual height (wide names lower, round and tall marks higher). 17 logos: Isuzu, Foton, Soueast, BAIC, Arcfox, Sinotruk, Tata, Mitsubishi, Mahindra, Hero, CFAO, Bridgestone, Firestone, Bosch, NGK, KYB, Marsh. No logo is stretched or recoloured. It moves without a jump, pauses under the pointer, and can be swiped on a phone.
-- [ ] Several logos are dark blue, grey or black (CFAO, Marsh, Mahindra, Hero, Arcfox, Mitsubishi, Bridgestone). In dark mode the whole line stands on one soft pale mint band, so that every logo stays clear in its own colours.
-- [ ] The same logos also appear where they belong. Mobility, vehicles: Isuzu, Foton, Soueast, BAIC, Arcfox, Sinotruk, Tata. Motorcycles: Hero. Tyres: Bridgestone, Firestone. Spares & Accessories: Bosch, NGK, KYB. Farm Mechanization: Mahindra. Joint Ventures: CFAO, Mitsubishi. Captive Insurance: Marsh.
-- [ ] Certifications, in material/logos/certifications, are not partners, so they have their own quiet row. Cashew Processing and ESG: BRCGS Food Safety with the words "AA+ certified", Halal, Sedex 4-pillar. Farmer programme of Afcott Nigeria: Ecocert, USDA Organic. The FDA does not let companies use its logo: write "FDA Food Safety Modernization Act" in words only.
-- [ ] The admin has one switch for each certification, so that one can be hidden at once if it is no longer valid.
-- [ ] Rotary (material/logos/community) goes only beside the blood donation and health centre stories on ESG.
-- [ ] In the admin, a person can add, replace, reorder and hide logos, with a name and an optional link.
+- [x] "Our partners and brands" on the homepage is a moving line of real logos, never words, all at the same visual height (wide names lower, round and tall marks higher). 17 logos: Isuzu, Foton, Soueast, BAIC, Arcfox, Sinotruk, Tata, Mitsubishi, Mahindra, Hero, CFAO, Bridgestone, Firestone, Bosch, NGK, KYB, Marsh. No logo is stretched or recoloured. It moves without a jump, pauses under the pointer, and can be swiped on a phone.
+- [x] Several logos are dark blue, grey or black (CFAO, Marsh, Mahindra, Hero, Arcfox, Mitsubishi, Bridgestone). In dark mode the whole line stands on one soft pale mint band, so that every logo stays clear in its own colours.
+- [x] The same logos also appear where they belong. Mobility, vehicles: Isuzu, Foton, Soueast, BAIC, Arcfox, Sinotruk, Tata. Motorcycles: Hero. Tyres: Bridgestone, Firestone. Spares & Accessories: Bosch, NGK, KYB. Farm Mechanization: Mahindra. Joint Ventures: CFAO, Mitsubishi. Captive Insurance: Marsh.
+- [x] Certifications, in material/logos/certifications, are not partners, so they have their own quiet row. Cashew Processing and ESG: BRCGS Food Safety with the words "AA+ certified", Halal, Sedex 4-pillar. Farmer programme of Afcott Nigeria: Ecocert, USDA Organic. The FDA does not let companies use its logo: write "FDA Food Safety Modernization Act" in words only.
+- [x] The admin has one switch for each certification, so that one can be hidden at once if it is no longer valid.
+- [x] Rotary (material/logos/community) goes only beside the blood donation and health centre stories on ESG.
+- [x] In the admin, a person can add, replace, reorder and hide logos, with a name and an optional link.
 
 ## 7. Pictures and cards
 - [x] Arcfox: use the new picture in material/brands/arcfox.jpg. It shows the same car as the film.

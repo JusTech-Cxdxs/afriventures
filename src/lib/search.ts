@@ -15,7 +15,8 @@ function words(s: Section | Item): string {
     s.figure ? `${s.figure.value} ${s.figure.text}` : "",
     ...(s.text ?? []),
     ...(s.list?.items ?? []),
-    ...(s.certificates ?? []).map((c) => `${c.name} ${c.note}`),
+    ...(s.certificates ?? []),
+    ...(s.logos ?? []),
     ...(s.steps ?? []).map((step) => `${step.title} ${step.text}`),
   ].join(" ");
 }
@@ -38,7 +39,7 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
     front(home.map.title, "#where-we-work", home.map.countries.flatMap((c) => [c.name, ...c.facts])),
     front(home.film.title, "#film", [home.film.text]),
     front(home.impact.eyebrow, "#impact", [home.impact.figure.value, home.impact.figure.text, ...home.impact.pillars.map((p) => `${p.title} ${p.text}`)]),
-    front(home.brands.partnersTitle, "#brands", home.brands.partners.map((p) => p.name)),
+    front(home.brands.partnersTitle, "#brands", content.logos.partners.filter((p) => !p.hidden).map((p) => p.name)),
     ...[...businessPages, ...companyPages].flatMap((p): SearchEntry[] => [
       {
         title: p.title,
