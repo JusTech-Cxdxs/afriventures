@@ -148,7 +148,20 @@ export type SiteContent = {
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
-  company: { name: string; tagline: string; groupLine: string; email: string; website: string; description: string };
+  company: {
+    name: string;
+    tagline: string;
+    groupLine: string;
+    email: string;
+    website: string;
+    description: string;
+    /** Each of these stays hidden until it is entered */
+    phone: string;
+    whatsapp: string;
+    address: string;
+    hours: string;
+    social: { name: "LinkedIn" | "Facebook" | "Instagram" | "X" | "YouTube"; href: string }[];
+  };
   film: { url: string; title: string; length: string; playLabel: string; closeLabel: string; poster: Picture };
   language: { label: string; note: string };
   header: {
@@ -177,6 +190,7 @@ export type SiteContent = {
     company: Link[];
     legal: Link[];
     top: string;
+    line: string;
     copyright: string;
   };
   home: {

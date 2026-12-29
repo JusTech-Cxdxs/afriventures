@@ -33,11 +33,11 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 - [x] Start with three articles written only from CONTENT.md and VIDEO-CHECKLIST.md: the Isolo assembly plant from 2016 to the first Soueast S07 on 20 October 2026; Afcott Cashew in Yamoussoukro; the group's health centres and the 1.7 million people served. Date only what has a confirmed date.
 
 ## 6. Footer, as on chanrainigeria
-- [ ] The same deep green (#0B2416) with a slow, soft moving glow of greens and a little gold.
-- [ ] First column: logo, the line "Touching lives across Africa through agriculture, mobility and other ventures.", the small rounded label "A Kewalram Chanrai Group company", and social icons (each appears when its link is entered).
-- [ ] Then Businesses, Company (Home, About, ESG, News, Careers, Contact), and Contact with round icons: phone, WhatsApp, email, address, hours. Rows without details stay hidden from visitors until they are entered.
-- [ ] Bottom line: "© 2026 Afri Ventures. A Kewalram Chanrai Group company." (the year updates by itself), then Privacy notice, Cookie notice, Cookie settings, Terms of use, Back to top. All of them work.
-- [ ] The large "Touching Lives Across Africa" line: about half its present size on desktop, on one line, with a slow shine passing through the letters.
+- [x] The same deep green (#0B2416) with a slow, soft moving glow of greens and a little gold.
+- [x] First column: logo, the line "Touching lives across Africa through agriculture, mobility and other ventures.", the small rounded label "A Kewalram Chanrai Group company", and social icons (each appears when its link is entered).
+- [x] Then Businesses, Company (Home, About, ESG, News, Careers, Contact), and Contact with round icons: phone, WhatsApp, email, address, hours. Rows without details stay hidden from visitors until they are entered.
+- [x] Bottom line: "© 2026 Afri Ventures. A Kewalram Chanrai Group company." (the year updates by itself), then Privacy notice, Cookie notice, Cookie settings, Terms of use, Back to top. All of them work.
+- [x] The large "Touching Lives Across Africa" line: about half its present size on desktop, on one line, with a slow shine passing through the letters.
 
 ## 7. Where we work
 - [ ] Three groups with clear colours, used on the map, the labels and the cards: Origins (leaf green), Markets (blue-teal, clearly different from green), Captive insurance (gold). Three tabs above the cards: Origins 9, Markets 4, Captive insurance 1. Choosing a tab lights up those countries.

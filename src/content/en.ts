@@ -22,6 +22,18 @@ export const en: SiteContent = {
     groupLine: "A Kewalram Chanrai Group company",
     email: "africa@afriventures.com",
     website: "www.afriventures.com",
+    // To be entered by the client. Empty rows are not shown.
+    phone: "",
+    whatsapp: "",
+    address: "",
+    hours: "",
+    social: [
+      { name: "LinkedIn", href: "" },
+      { name: "Facebook", href: "" },
+      { name: "Instagram", href: "" },
+      { name: "X", href: "" },
+      { name: "YouTube", href: "" },
+    ],
     description:
       "Afri Ventures, part of the Kewalram Chanrai Group, operates across agriculture, mobility solutions and other ventures in Africa and international markets.",
   },
@@ -202,12 +214,13 @@ export const en: SiteContent = {
       { label: "Contact", href: "/contact" },
     ],
     legal: [
-      { label: "Privacy", href: "/privacy" },
-      { label: "Cookies", href: "/cookies" },
+      { label: "Privacy notice", href: "/privacy" },
+      { label: "Cookie notice", href: "/cookies" },
       { label: "Terms of use", href: "/terms" },
     ],
     top: "Back to top",
-    copyright: "© Afri Ventures. A Kewalram Chanrai Group company.",
+    copyright: "Afri Ventures. A Kewalram Chanrai Group company.",
+    line: "Touching lives across Africa through agriculture, mobility and other ventures.",
   },
   home: {
     opening: {
