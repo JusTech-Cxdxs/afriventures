@@ -22,11 +22,11 @@ export const en: SiteContent = {
     groupLine: "A Kewalram Chanrai Group company",
     email: "africa@afriventures.com",
     website: "www.afriventures.com",
-    // To be entered by the client. Empty rows are not shown.
-    phone: "",
-    whatsapp: "",
-    address: "",
-    hours: "",
+    // From material/CONTACTS.md: to be confirmed by the client before launch (marked so in the admin).
+    phone: "+234 701 998 0505",
+    whatsapp: "+234 701 998 0505",
+    address: "122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria",
+    hours: "Monday to Friday, 8:00 to 17:00",
     social: [
       { name: "LinkedIn", href: "" },
       { name: "Facebook", href: "" },

@@ -1,15 +1,15 @@
 .box { position: relative; }
 .open { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); }
-.open svg { transition: rotate 0.5s var(--ease); }
-.open:hover svg { rotate: 35deg; }
+.sun, .moon { display: grid; transition: rotate 0.5s var(--ease); }
+.open:hover span { rotate: 35deg; }
 .moon, :global([data-theme="dark"]) .sun { display: none; }
-:global([data-theme="dark"]) .moon { display: block; }
-.menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 40; min-width: 13rem; padding: 0.35rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); box-shadow: var(--shadow); animation: drop 0.22s var(--ease); }
-.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 4px; text-align: left; white-space: nowrap; }
+:global([data-theme="dark"]) .moon { display: grid; }
+.menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 40; min-width: 15rem; padding: 0.35rem; border: 1px solid var(--rule); border-radius: 1rem; background: var(--paper); box-shadow: var(--shadow); animation: drop 0.22s var(--ease); }
+.menu button { display: flex; align-items: center; gap: 0.7rem; width: 100%; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 0.7rem; color: var(--ink); text-align: left; white-space: nowrap; }
 .menu button:hover { background: var(--pale); }
 .menu button[aria-pressed="true"] { font-weight: 600; color: var(--accent); }
-.menu button[aria-pressed="true"]::after { content: "✓"; }
+.menu button[aria-pressed="true"]::after { content: "✓"; margin-left: auto; }
 @keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }
-.choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.25rem; border: 1px solid var(--rule); border-radius: 3rem; }
-.choice button { min-height: 2.75rem; border-radius: 3rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
+.choice { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.25rem; padding: 0.25rem; border-radius: 1rem; background: var(--pale); }
+.choice button { display: grid; justify-items: center; align-content: start; gap: 0.25rem; min-height: 3.75rem; padding: 0.55rem 0.25rem; border-radius: 0.8rem; font-size: 0.75rem; font-weight: 600; line-height: 1.2; color: var(--ink); transition: background-color 0.25s; }
 .choice button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }

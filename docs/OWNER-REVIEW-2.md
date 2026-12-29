@@ -13,10 +13,10 @@ First compare this list with what is already on main. Skip anything already done
 - [x] New slide with a film, straight after slide 1: the assembly plant. Files in material/opening: assembly-desktop and assembly-phone (.hevc.mp4 first, .mp4 second), with assembly-poster-desktop.jpg and assembly-poster-phone.jpg. The slide stays for one full play, about 8 seconds. Eyebrow "Assembly plant", title "Assembling world-class brands", text "Assembly, painting and inspection by our own team, for vehicles engineered for African roads.", buttons "Mobility Solutions" and "Contact us". Its film is fetched only while slide 1 is showing. Keep all the other slides.
 
 ## 2. Phone menu and theme switch
-- [ ] Remove the green square around the logo in the open menu. It is the focus outline. Put the first focus on the menu panel; show outlines only for keyboard users, soft and rounded.
-- [ ] Redesign the menu to feel premium: a small icon beside each item, comfortable spacing, businesses opening smoothly with small pictures, and the contact details at the bottom.
-- [ ] Theme choice with icons and words, in the phone menu and on the desktop: sun "Light", moon "Dark", screen "Same as my device". On the desktop it opens as a small neat menu with a tick beside the present choice.
-- [ ] Contact us button, language and theme arranged as one tidy block, not three separate heavy ones.
+- [x] Remove the green square around the logo in the open menu. It is the focus outline. Put the first focus on the menu panel; show outlines only for keyboard users, soft and rounded.
+- [x] Redesign the menu to feel premium: a small icon beside each item, comfortable spacing, businesses opening smoothly with small pictures, and the contact details at the bottom.
+- [x] Theme choice with icons and words, in the phone menu and on the desktop: sun "Light", moon "Dark", screen "Same as my device". On the desktop it opens as a small neat menu with a tick beside the present choice.
+- [x] Contact us button, language and theme arranged as one tidy block, not three separate heavy ones.
 
 ## 3. Search
 - [ ] When search opens it is not empty: popular searches, the five businesses with small pictures, and the latest news. While typing: instant results grouped as Pages, Businesses, Companies, News, with the match shown in bold. When nothing is found: helpful suggestions and a link to Contact.

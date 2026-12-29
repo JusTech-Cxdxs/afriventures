@@ -5,7 +5,7 @@ import { currentLanguage, languages, loadTranslator, setLanguage } from "@/lib/t
 import styles from "./LanguagePicker.module.css";
 
 /** The language button. Nothing is loaded from Google until a visitor chooses another language. */
-export function LanguagePicker({ labels }: { labels: SiteContent["language"] }) {
+export function LanguagePicker({ labels, inMenu }: { labels: SiteContent["language"]; inMenu?: boolean }) {
   const [open, setOpen] = useState(false);
   const [code, setCode] = useState("en");
   const box = useRef<HTMLDivElement>(null);
@@ -13,7 +13,8 @@ export function LanguagePicker({ labels }: { labels: SiteContent["language"] }) 
   useEffect(() => {
     const chosen = currentLanguage();
     setCode(chosen);
-    if (chosen !== "en") loadTranslator(chosen);
+    // Only one of the two buttons on the page loads the translator.
+    if (chosen !== "en" && !inMenu) loadTranslator(chosen);
   }, []);
 
   useEffect(() => {
@@ -30,13 +31,13 @@ export function LanguagePicker({ labels }: { labels: SiteContent["language"] }) 
   }, [open]);
 
   return (
-    <div ref={box} className={`${styles.box} notranslate`} translate="no">
+    <div ref={box} className={`${styles.box} ${inMenu ? styles.inMenu : ""} notranslate`} translate="no">
       <button type="button" className={styles.open} aria-label={`${labels.label}: ${languages[code]}`} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
           <circle cx="12" cy="12" r="9" />
           <path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" />
         </svg>
-        <span>{code.slice(0, 2)}</span>
+        <span>{inMenu ? languages[code] : code.slice(0, 2)}</span>
       </button>
       {open ? (
         <ul className={styles.menu} aria-label={labels.label}>
@@ -50,7 +51,7 @@ export function LanguagePicker({ labels }: { labels: SiteContent["language"] }) 
           <li className={styles.note}>{labels.note}</li>
         </ul>
       ) : null}
-      <div id="translator" hidden />
+      {inMenu ? null : <div id="translator" hidden />}
     </div>
   );
 }

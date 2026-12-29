@@ -53,6 +53,7 @@ export default async function Layout({ children, params }: Props & { children: R
           search={content.search}
           searchIndex={locale === "en" ? "/search-index" : `/${locale}/search-index`}
           theme={content.theme}
+          company={content.company}
         />
         <main id="main">{children}</main>
         <Footer company={content.company} footer={content.footer} cookieLabel={content.cookies.settings} />

@@ -2,10 +2,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { applyTheme } from "@/lib/theme";
+import { Icon, type IconName } from "./Icon";
 import styles from "./ThemeSwitch.module.css";
 
 const choices = ["light", "dark", "system"] as const;
 type Choice = (typeof choices)[number];
+const icons: Record<Choice, IconName> = { light: "sun", dark: "moon", system: "screen" };
 
 /** Light, dark or the same as the device. Light until the visitor chooses. */
 export function ThemeSwitch({ labels }: { labels: SiteContent["theme"] }) {
@@ -43,19 +45,19 @@ export function ThemeSwitch({ labels }: { labels: SiteContent["theme"] }) {
   return (
     <div className={styles.box} ref={box}>
       <button type="button" className={styles.open} aria-label={labels.label} aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <svg className={styles.sun} viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
-          <circle cx="12" cy="12" r="4" />
-          <path d="M12 2v2.5M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.8 1.8M17.300 17.300l1.8 1.8M4.900 19.100l1.8-1.8M17.300 6.700l1.8-1.8" />
-        </svg>
-        <svg className={styles.moon} viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden>
-          <path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z" />
-        </svg>
+        <span className={styles.sun}>
+          <Icon name="sun" />
+        </span>
+        <span className={styles.moon}>
+          <Icon name="moon" />
+        </span>
       </button>
       {open ? (
         <ul className={styles.menu}>
           {choices.map((c) => (
             <li key={c}>
               <button type="button" aria-pressed={choice === c} onClick={() => pick(c)}>
+                <Icon name={icons[c]} size={20} />
                 {labels[c]}
               </button>
             </li>
@@ -66,7 +68,7 @@ export function ThemeSwitch({ labels }: { labels: SiteContent["theme"] }) {
   );
 }
 
-/** The same choice laid out as three buttons, for the phone menu. */
+/** The same choice as three buttons side by side, for the phone menu. */
 export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
   const [choice, setChoice] = useState<Choice>("light");
   useEffect(() => setChoice((localStorage.getItem("theme") as Choice | null) ?? "light"), []);
@@ -83,7 +85,8 @@ export function ThemeChoice({ labels }: { labels: SiteContent["theme"] }) {
             applyTheme();
           }}
         >
-          {c === "system" ? labels.device : labels[c]}
+          <Icon name={icons[c]} />
+          <span>{labels[c]}</span>
         </button>
       ))}
     </div>
