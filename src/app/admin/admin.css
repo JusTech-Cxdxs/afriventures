@@ -47,3 +47,8 @@ body.admin { background: var(--pale); font-size: 0.98rem; }
 .editor .media { display: grid; gap: 0.5rem; }
 .editor .media img, .editor .media video { width: 12rem; max-width: 100%; max-height: 8rem; object-fit: contain; border-radius: 0.5rem; background: var(--pale); }
 .editor .bar { position: sticky; bottom: 0; display: grid; gap: 0.5rem; padding: 0.75rem 0; background: var(--pale); border-top: 1px solid var(--rule); }
+.admin table { display: table; width: 100%; border-collapse: collapse; }
+.admin caption { padding-bottom: 0.5rem; font-weight: 700; text-align: left; }
+.admin th { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
+.admin td { text-align: right; }
+.admin th, .admin td { padding: 0.35rem 0.75rem; border-bottom: 1px solid var(--rule); }

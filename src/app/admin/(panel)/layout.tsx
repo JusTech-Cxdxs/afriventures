@@ -10,7 +10,7 @@ export const dynamic = "force-dynamic";
 export default async function Layout({ children }: { children: React.ReactNode }) {
   if (!hasDatabase()) redirect("/admin/sign-in");
   const user = await requireUser();
-  const links: [string, string][] = [["/admin/enquiries", "Enquiries"], ["/admin/content", "Website content"]];
+  const links: [string, string][] = [["/admin/enquiries", "Enquiries"], ["/admin/content", "Website content"], ["/admin/visitors", "Visitors"]];
   if (user.role === "admin") links.push(["/admin/contacts", "Contacts"], ["/admin/email", "Email"], ["/admin/people", "People"], ["/admin/activity", "Activity"]);
   return (
     <div className="shell">
