@@ -38,7 +38,7 @@ export type Country = {
   name: string;
   /** The label on the corporate film's map, or what we know instead */
   role: "origin" | "market" | "insurance";
-  /** Only facts from the approved content. Empty means: show the label and nothing else. */
+  /** Only facts from the approved content, as short lines */
   facts: string[];
 };
 
@@ -208,6 +208,8 @@ export type SiteContent = {
       text: string;
       legend: Record<Country["role"], string>;
       choose: string;
+      seeAll: string;
+      close: string;
       countries: Country[];
     };
     film: {
