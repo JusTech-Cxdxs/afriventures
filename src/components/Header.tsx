@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MenuGroup, SiteContent } from "@/content/types";
 import styles from "./Header.module.css";
+import { Search } from "./Search";
+import { ThemeSwitch } from "./ThemeSwitch";
 
 function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
   return group.sections.map((s) => (
@@ -23,7 +25,16 @@ function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
   ));
 }
 
-export function Header({ header, menu, groupLine }: { header: SiteContent["header"]; menu: MenuGroup[]; groupLine: string }) {
+type Props = {
+  header: SiteContent["header"];
+  menu: MenuGroup[];
+  groupLine: string;
+  search: SiteContent["search"];
+  searchIndex: string;
+  theme: SiteContent["theme"];
+};
+
+export function Header({ header, menu, groupLine, search, searchIndex, theme }: Props) {
   const [panel, setPanel] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -53,7 +64,12 @@ export function Header({ header, menu, groupLine }: { header: SiteContent["heade
     };
   }, [panel]);
 
-  const logo = <Image src="/brand/logo.png" alt="" width={186} height={44} className={styles.logo} loading="eager" />;
+  const logo = (
+    <>
+      <Image src="/brand/logo.png" alt="" width={186} height={44} className={`${styles.logo} ${styles.onLight}`} loading="eager" />
+      <Image src="/brand/logo-on-dark.png" alt="" width={186} height={44} className={`${styles.logo} ${styles.onDark}`} loading="eager" />
+    </>
+  );
 
   return (
     <>
@@ -75,19 +91,31 @@ export function Header({ header, menu, groupLine }: { header: SiteContent["heade
             </button>
             <Link href={header.esg.href}>{header.esg.label}</Link>
             <Link href={header.careers.href}>{header.careers.label}</Link>
+            {header.more.map((l) => (
+              <Link key={l.href} href={l.href}>
+                {l.label}
+              </Link>
+            ))}
             <Link href={header.contactButton.href} className="button">
               {header.contactButton.label}
             </Link>
           </nav>
+          <div className={styles.tools}>
+          <Search labels={search} index={searchIndex} />
+          <ThemeSwitch labels={theme} />
           <button type="button" className={styles.menuButton} onClick={() => sheet.current?.showModal()} aria-haspopup="dialog">
             <span className={styles.burger} aria-hidden />
-            {header.menu}
+            <span>{header.menu}</span>
           </button>
+          </div>
         </div>
         <div id="businesses-panel" className={styles.panel} hidden={!panel}>
           <div className={`wrap ${styles.panelGrid}`}>
             {menu.map((g) => (
               <div key={g.title}>
+                <Link href={g.href} className={styles.thumb} onClick={close} tabIndex={-1} aria-hidden>
+                  <Image src={g.picture.src} alt="" fill sizes="16rem" />
+                </Link>
                 <p className="eyebrow">{g.family}</p>
                 <Link href={g.href} className={styles.groupTitle} onClick={close}>
                   {g.title}
@@ -113,7 +141,7 @@ export function Header({ header, menu, groupLine }: { header: SiteContent["heade
             </details>
           ))}
           <ul className={styles.sheetLinks}>
-            {[header.about, header.esg, header.careers, header.contact].map((l) => (
+            {[header.about, header.esg, header.careers, ...header.more, header.contact].map((l) => (
               <li key={l.href}>
                 <Link href={l.href} onClick={close}>
                   {l.label}

@@ -1,0 +1,11 @@
+.notice { position: fixed; z-index: 25; inset: auto 0.75rem 0.75rem 0.75rem; max-width: 27rem; padding: 1rem 1.25rem 1.15rem; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: 6px; background: var(--paper); box-shadow: var(--shadow); font-size: 0.925rem; line-height: 1.5; animation: arrive 0.5s 0.4s var(--ease) both; }
+.notice h2 { margin-bottom: 0.25rem; font-size: 1.15rem; }
+.notice p a { display: inline-flex; align-items: center; min-height: 2.75rem; margin-block: -0.6rem; font-weight: 600; color: var(--accent); }
+.notice div { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 0.85rem; }
+.notice button { min-height: 2.75rem; border: 1px solid var(--accent); border-radius: 3px; font-weight: 600; color: var(--ink); transition: background-color 0.2s, color 0.2s, transform 0.15s; }
+.notice button:hover { background: var(--accent); color: var(--on-accent); }
+.notice button:active { transform: scale(0.97); }
+.settings { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.settings:hover { color: #fff; text-decoration: underline; }
+@keyframes arrive { from { opacity: 0; translate: 0 1.5rem; } }
+@media (min-width: 40rem) { .notice { inset: auto auto 1.25rem 1.25rem; } }

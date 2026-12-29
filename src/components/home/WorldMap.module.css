@@ -4,16 +4,16 @@
 @media (max-width: 47.99rem) {
   .figure svg { width: calc(100% + 2 * var(--gutter)); max-width: none; margin-inline: calc(-1 * var(--gutter)); }
 }
-.land { fill: #dbe4de; stroke: var(--pale); stroke-width: 0.8; }
-.country { fill: var(--green); stroke: #fff; stroke-width: 0.8; cursor: pointer; }
+.land { fill: var(--land); stroke: var(--pale); stroke-width: 0.8; }
+.country { fill: var(--accent); stroke: var(--paper); stroke-width: 0.8; cursor: pointer; }
 .country[data-role="market"] { fill: #7fb892; }
 .country[data-role="insurance"] { fill: var(--ink); }
 .country[data-chosen] { stroke: var(--ink); stroke-width: 2.5; }
-.route { fill: none; stroke: var(--green-deep); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; pointer-events: none; opacity: 0.65; }
+.route { fill: none; stroke: var(--route); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; pointer-events: none; opacity: 0.65; }
 .dot { fill: #fff; stroke: var(--green-deep); stroke-width: 2; pointer-events: none; }
 .origin { fill: var(--ink); stroke: #fff; stroke-width: 3; pointer-events: none; }
 
-.figure[data-draw="waiting"] .country:not([style*="0.00s"]) { fill: #dbe4de; }
+.figure[data-draw="waiting"] .country:not([style*="0.00s"]) { fill: var(--land); }
 .figure[data-draw="waiting"] .route { stroke-dashoffset: 1; opacity: 0; }
 .figure[data-draw="waiting"] .dot { opacity: 0; }
 .figure[data-draw="drawing"] .route { transition: stroke-dashoffset 0.9s cubic-bezier(0.45, 0, 0.2, 1) var(--delay), opacity 0.05s linear var(--delay); }
@@ -22,7 +22,7 @@
 
 .legend { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; font-size: 0.875rem; }
 .legend li { display: flex; align-items: center; gap: 0.5rem; }
-.legend li::before, .list button::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--green); }
+.legend li::before, .list button::before { content: ""; flex: none; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--accent); }
 .legend li[data-role="market"]::before, .list button[data-role="market"]::before { background: #7fb892; }
 .legend li[data-role="insurance"]::before, .list button[data-role="insurance"]::before { background: var(--ink); }
 
@@ -34,9 +34,9 @@
 .detail li::before { content: ""; position: absolute; left: 0; top: 0.65em; width: 0.4rem; height: 1px; background: var(--green); }
 .choose { margin-block: 1.25rem 0.5rem; font-size: 0.875rem; font-weight: 600; color: var(--ink); }
 .list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-.list button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.85rem; border: 1px solid var(--rule); border-radius: 2px; background: #fff; font-size: 0.925rem; }
-.list button:hover { border-color: var(--green); }
-.list button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+.list button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.85rem; border: 1px solid var(--rule); border-radius: 2px; background: var(--paper); color: var(--ink); font-size: 0.925rem; }
+.list button:hover { border-color: var(--accent); }
+.list button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--paper); }
 
 @media (min-width: 64rem) {
   .layout { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 3.5rem; align-items: start; }

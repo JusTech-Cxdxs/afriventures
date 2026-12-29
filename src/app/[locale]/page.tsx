@@ -5,18 +5,19 @@ import { BrandStrip } from "@/components/home/BrandStrip";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
 import { WorldMap } from "@/components/home/WorldMap";
+import { Slider } from "@/components/slider/Slider";
 import { getContent } from "@/content";
 import styles from "./home.module.css";
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { home, film, brands } = getContent((await params).locale);
+  const { home, film, brands, slider } = getContent((await params).locale);
   const { hero, businesses, partners, map, heritage, esg, paths, careers } = home;
 
   return (
     <>
       <section className={styles.hero}>
-        <div className={styles.heroPhoto}>
-          <Image src={hero.picture.src} alt={hero.picture.alt} fill preload fetchPriority="high" sizes="(min-width: 60rem) 80vw, 100vw" />
+        <div className={styles.heroPictures}>
+          <Slider label={hero.title} labels={slider} slides={hero.pictures} variant="hero" auto priority sizes="(min-width: 60rem) 62vw, 100vw" />
         </div>
         <div className={styles.heroText}>
           <p className="eyebrow">{hero.eyebrow}</p>
@@ -62,8 +63,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           {businesses.blocks.map((b) => (
             <Fragment key={b.id}>
             <article id={b.id} className={styles.business} data-reveal>
-              <div className={styles.photo}>
-                <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 60rem) 46rem, 100vw" />
+              <div className={styles.blockPictures}>
+                <Slider label={b.title} labels={slider} slides={b.pictures} sizes="(min-width: 60rem) 46rem, 100vw" />
               </div>
               <div>
                 <h3>{b.title}</h3>
@@ -84,7 +85,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {b.id === "mobility" ? <BrandStrip brands={brands} labels={home.brandStrip} /> : null}
             </Fragment>
           ))}
-          <div className={styles.partners} data-reveal>
+          <div id="partners" className={styles.partners} data-reveal>
             <h2 className="eyebrow">{partners.title}</h2>
             <ul>
               {partners.names.map((n) => (
@@ -95,7 +96,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className={`section ${styles.pale}`}>
+      <section id="where-we-work" className={`section ${styles.pale}`}>
         <div className="wrap">
           <div className={styles.head}>
             <h2>{map.title}</h2>
@@ -112,6 +113,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <p className="eyebrow">{heritage.eyebrow}</p>
             <h2>{heritage.title}</h2>
             <p>{heritage.text}</p>
+            <p className={styles.motto}>{heritage.motto}</p>
             <Link href={heritage.more.href} className="more">
               {heritage.more.label}
             </Link>
@@ -119,7 +121,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className="section">
+      <section id="esg" className="section">
         <div className="wrap">
           <div className={styles.head} data-reveal>
             <p className="eyebrow">{esg.eyebrow}</p>

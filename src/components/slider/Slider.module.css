@@ -1,0 +1,62 @@
+.slider { position: relative; min-width: 0; }
+.track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.track::-webkit-scrollbar { display: none; }
+.track:focus-visible { outline-offset: -3px; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
+.frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--pale); }
+.frame img { object-fit: cover; transition: transform 7s ease-out, opacity 0.6s; }
+.whole { background: var(--pale); }
+.full .whole { background: none; }
+.frame.whole img { object-fit: contain; }
+/* The picture on show drifts very slightly closer. */
+.hero [data-current] .frame:not(.whole) img { transform: scale(1.045); }
+.slide figcaption { padding-top: 0.6rem; font-size: 0.875rem; line-height: 1.4; color: var(--muted); }
+
+.controls { display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.counter { margin-right: auto; font-size: 0.875rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.dots { display: none; margin-right: auto; }
+.dots button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.dots span { position: relative; width: 1.75rem; height: 3px; overflow: hidden; border-radius: 3px; background: var(--rule-strong); transition: background-color 0.3s; }
+.dots button:hover span { background: var(--muted); }
+.dots [aria-current] span { background: var(--accent); }
+/* While it moves by itself, the current bar fills with time. */
+.dots[data-moving] [aria-current] span { background: var(--rule-strong); }
+.dots[data-moving] [aria-current] span::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: fill 6s linear both; }
+@keyframes fill { from { transform: scaleX(0); } }
+
+.round { display: grid; flex: none; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--ink); transition: background-color 0.25s, border-color 0.25s, color 0.25s, transform 0.15s; }
+.round:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.round:active { transform: scale(0.92); }
+.back, .forward { width: 0.55rem; height: 0.55rem; border: solid currentColor; border-width: 2px 2px 0 0; }
+.back { margin-left: 0.2rem; transform: rotate(-135deg); }
+.forward { margin-right: 0.2rem; transform: rotate(45deg); }
+.pauseIcon { width: 0.65rem; height: 0.8rem; border-inline: 0.2rem solid currentColor; }
+.playIcon { margin-left: 0.2rem; border-block: 0.42rem solid transparent; border-left: 0.65rem solid currentColor; }
+
+/* Large opening slider: the caption and controls sit on the page margin. */
+.hero .slide figcaption, .hero .controls { padding-inline: var(--gutter); }
+
+.cards .track { gap: 1.25rem; scroll-snap-type: x proximity; }
+.cards .slide { flex-basis: min(82%, 23rem); }
+
+.wide .frame { aspect-ratio: 3 / 2; }
+.wide .slide figcaption, .wide .controls { padding-inline: var(--gutter); }
+
+.full .frame { aspect-ratio: auto; height: min(70dvh, 66vw * 1.2); min-height: 16rem; background: transparent; }
+.full .frame img { object-fit: contain; }
+.full .slide figcaption { text-align: center; color: #e6ece8; }
+.full .counter { color: #e6ece8; }
+.full .round { color: #fff; border-color: rgb(255 255 255 / 0.35); }
+.full .dots { display: none; }
+
+@media (min-width: 48rem) {
+  .dots { display: flex; flex-wrap: wrap; }
+  .counter { display: none; }
+  .full .counter { display: block; }
+}
+@media (min-width: 60rem) {
+  .hero .frame { aspect-ratio: 16 / 10; }
+  .hero .slide figcaption, .hero .controls { padding-left: 1.25rem; }
+  .wide .frame { aspect-ratio: 21 / 9; }
+  .full .frame { height: 72dvh; }
+}

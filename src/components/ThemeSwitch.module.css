@@ -1,0 +1,12 @@
+.box { position: relative; }
+.open { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; color: var(--ink); }
+.open svg { transition: rotate 0.5s var(--ease); }
+.open:hover svg { rotate: 35deg; }
+.moon, :global([data-theme="dark"]) .sun { display: none; }
+:global([data-theme="dark"]) .moon { display: block; }
+.menu { position: absolute; right: 0; top: calc(100% + 0.5rem); z-index: 40; min-width: 13rem; padding: 0.35rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); box-shadow: var(--shadow); animation: drop 0.22s var(--ease); }
+.menu button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 2.75rem; padding-inline: 0.75rem; border-radius: 4px; text-align: left; white-space: nowrap; }
+.menu button:hover { background: var(--pale); }
+.menu button[aria-pressed="true"] { font-weight: 600; color: var(--accent); }
+.menu button[aria-pressed="true"]::after { content: "✓"; }
+@keyframes drop { from { opacity: 0; translate: 0 -0.5rem; } }

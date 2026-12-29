@@ -1,0 +1,193 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Slider } from "@/components/slider/Slider";
+import type { Brand, Item, Section, SiteContent } from "@/content/types";
+import { BrandFilm } from "./BrandFilm";
+import { Words } from "./Words";
+import styles from "./Sections.module.css";
+
+type Context = { brands: Brand[]; labels: SiteContent["businessLabels"]; slider: SiteContent["slider"] };
+
+/** The pictures beside a section's words: a single large one, or a slider when there are more. */
+function Pictures({ section, slider, variant = "block", sizes }: { section: Section; slider: Context["slider"]; variant?: "block" | "wide"; sizes: string }) {
+  if (!section.pictures) return null;
+  return <Slider label={section.title} labels={slider} slides={section.pictures} variant={variant} sizes={sizes} />;
+}
+
+function Certificates({ section, label }: { section: Section; label: string }) {
+  if (!section.certificates) return null;
+  return (
+    <ul className={styles.certificates} aria-label={label}>
+      {section.certificates.map((c) => (
+        <li key={c.name}>
+          <strong>{c.name}</strong>
+          {c.note}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function Card({ item, slider, sizes }: { item: Item; slider: Context["slider"]; sizes: string }) {
+  return (
+    <article id={item.id} className={item.pictures ? styles.card : `${styles.card} ${styles.plain}`}>
+      {item.pictures ? <Slider label={item.title} labels={slider} slides={item.pictures} sizes={sizes} /> : null}
+      <div>
+        <h3>{item.title}</h3>
+        {item.text ? <p>{item.text}</p> : null}
+        {item.link ? (
+          <Link href={item.link.href} className="more">
+            {item.link.label}
+          </Link>
+        ) : null}
+      </div>
+    </article>
+  );
+}
+
+const splitSizes = "(min-width: 60rem) 46rem, 100vw";
+
+/** One section of a content page, in the layout its content asks for. `flip` mirrors every other split. */
+export function ContentSection({ section, flip, context }: { section: Section; flip: boolean; context: Context }) {
+  const { brands, labels, slider } = context;
+  const { id, title, layout } = section;
+
+  switch (layout) {
+    case "journey":
+      return (
+        <section id={id} className={`${styles.section} ${styles.journey}`}>
+          <div className="wrap">
+            <h2 data-reveal>{title}</h2>
+            <ol style={{ ["--steps" as string]: section.steps?.length }}>
+              {section.steps?.map((s, i) => (
+                <li key={s.title} data-reveal style={{ transitionDelay: `${i * 110}ms` }}>
+                  <span aria-hidden>{i + 1}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+      );
+
+    case "figure":
+      return (
+        <section id={id} className={`${styles.section} ${styles.pale}`}>
+          <div className={`wrap ${section.pictures ? styles.figureRow : styles.figureRowPlain}`}>
+            <div data-reveal>
+              <h2>{title}</h2>
+              <p className={styles.figure}>
+                <strong>{section.figure?.value}</strong>
+                {section.figure?.text}
+              </p>
+              {section.pictures ? <Words section={section} /> : null}
+            </div>
+            {section.pictures ? (
+              <div data-reveal>
+                <Pictures section={section} slider={slider} sizes={splitSizes} />
+              </div>
+            ) : (
+              <div data-reveal>
+                <Words section={section} />
+              </div>
+            )}
+            <Certificates section={section} label={labels.certificates} />
+          </div>
+        </section>
+      );
+
+    case "wide":
+      return (
+        <section id={id} className={`${styles.section} ${styles.wide}`}>
+          <div className={`wrap ${styles.wideWords}`} data-reveal>
+            <h2>{title}</h2>
+            <div>
+              <Words section={section} />
+            </div>
+          </div>
+          <div data-reveal>
+            <Pictures section={section} slider={slider} variant="wide" sizes="100vw" />
+          </div>
+        </section>
+      );
+
+    case "split":
+      return (
+        <section id={id} className={styles.section}>
+          <div className={`wrap ${styles.split}`} data-flip={flip || undefined}>
+            <div data-reveal>
+              <h2>{title}</h2>
+              <Words section={section} />
+            </div>
+            <div data-reveal>
+              <Pictures section={section} slider={slider} sizes={splitSizes} />
+            </div>
+          </div>
+        </section>
+      );
+
+    case "duo":
+      return (
+        <section id={id} className={styles.section}>
+          <div className="wrap">
+            <h2 data-reveal>{title}</h2>
+            <div className={section.items?.length === 3 ? `${styles.duo} ${styles.trio}` : styles.duo}>
+              {section.items?.map((i) => (
+                <div key={i.id} data-reveal>
+                  <Card item={i} slider={slider} sizes="(min-width: 48rem) 38rem, 100vw" />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      );
+
+    case "cards":
+      return (
+        <section id={id} className={`${styles.section} ${styles.pale}`}>
+          <div className="wrap" data-reveal>
+            <h2>{title}</h2>
+            <Slider label={title} labels={slider} variant="cards">
+              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} sizes="23rem" />)}
+            </Slider>
+          </div>
+        </section>
+      );
+
+    case "brands":
+      return (
+        <section id={id} className={`${styles.section} ${styles.deep}`}>
+          <div className="wrap" data-reveal>
+            <h2>{title}</h2>
+            <Slider label={title} labels={slider} variant="cards">
+              {brands.map((b) => (
+                <article key={b.id} id={b.id} className={styles.brand}>
+                  <div className={styles.media}>
+                    <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 48rem) 34rem, 90vw" />
+                    {b.film ? <BrandFilm src={b.film} name={b.name} labels={slider} /> : null}
+                  </div>
+                  <h3>{b.name}</h3>
+                  <p>{b.text}</p>
+                  <a href={b.link.href} className="more" target="_blank" rel="noopener">
+                    {b.link.label}
+                  </a>
+                </article>
+              ))}
+            </Slider>
+          </div>
+        </section>
+      );
+
+    case "quiet":
+      return (
+        <section id={id} className={styles.section}>
+          <div className={`wrap ${styles.quiet}`} data-reveal>
+            <h2>{title}</h2>
+            <Words section={section} />
+            <Certificates section={section} label={labels.certificates} />
+          </div>
+        </section>
+      );
+  }
+}
