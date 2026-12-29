@@ -6,13 +6,17 @@ For the person who runs the server. It needs Node.js 20.9 or later and PostgreSQ
 
 1. Create an empty PostgreSQL database and a user for it.
 2. Copy `.env.example` to `.env` and fill in `DATABASE_URL`, `AUTH_SECRET`, `SETUP_TOKEN`, `SITE_URL` and `CRON_SECRET`. Keep a private copy of `.env`: without the same `AUTH_SECRET` the saved mail password cannot be read.
-3. Run `npm ci`, `npm run db:migrate`, `npm run build`, then `npm run start` (port 3000). Put a web server with HTTPS in front of it, allowing uploads of 45 MB.
+3. Run `npm ci`, `npm run build` (it creates the database tables first), then `npm run start` (port 3000). Put a web server with HTTPS in front of it, allowing uploads of 45 MB.
 4. Open `/admin/setup`, enter the setup code and create the first administrator.
 5. In the admin, under **Email**, enter the mail server and press **Send test email**. Under **Contacts**, enter each team's address.
 
+## On Vercel
+
+Add the settings of step 2 to the project (never to Git) and deploy. When `DATABASE_URL` is there, each deployment creates or updates the tables. Then open `/admin/setup`.
+
 ## Updates
 
-Run `npm ci`, `npm run db:migrate`, `npm run build`, then restart.
+Run `npm ci`, `npm run build`, then restart. The build updates the database tables by itself.
 
 ## Daily reminder about unanswered enquiries
 
