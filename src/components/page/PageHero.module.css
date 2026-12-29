@@ -1,0 +1,42 @@
+.hero { position: relative; isolation: isolate; display: flex; flex-direction: column; margin-top: calc(-1 * var(--header)); overflow: hidden; background: #07140d; color: #fff; }
+.pictures { position: relative; overflow: hidden; height: calc(var(--header) + min(78vw, 46svh)); }
+.picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
+.picture[data-on] { opacity: 1; }
+.picture img { object-fit: cover; transition: scale 8s ease-out; }
+.picture[data-on] img { scale: 1.04; }
+.picture[data-whole] { top: var(--header); }
+.picture[data-whole] img { object-fit: contain; scale: 1; }
+.pictures::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 16 10 / 0.55), transparent 28%, transparent 62%, #07140d); }
+
+.words { position: relative; width: 100%; padding-block: 0.25rem 1.5rem; }
+.words h1 { max-width: 20ch; margin-block: 0.6rem 0.9rem; color: #fff; animation: rise 0.8s var(--ease) both; }
+.words > p { max-width: 38rem; color: rgb(255 255 255 / 0.86); animation: rise 0.8s 0.12s var(--ease) both; }
+.words :global(.eyebrow) { color: #e4cc97; }
+.words nav ol { color: rgb(255 255 255 / 0.75); }
+.words nav a { color: #fff; }
+@keyframes rise { from { opacity: 0; translate: 0 1.25rem; } }
+/* Without a picture: a soft green glow. */
+.hero[data-plain] { padding-top: var(--header); background: radial-gradient(60% 120% at 10% 0%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(40% 90% at 90% 100%, rgb(214 176 90 / 0.18), transparent 70%), #0b2416; }
+.hero[data-plain] .words { padding-block: 1.5rem 2.5rem; }
+
+.controls { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 1.25rem; }
+.line { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; }
+.line span { width: 2rem; height: 3px; border-radius: 3px; background: rgb(255 255 255 / 0.3); transition: background-color 0.3s; }
+.line[aria-current] span { background: #fff; }
+.words > .caption { max-width: none; margin-left: auto; text-align: right; font-size: 0.82rem; color: rgb(255 255 255 / 0.7); }
+.round { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid rgb(255 255 255 / 0.35); border-radius: 50%; font-size: 1.5rem; line-height: 1; color: #fff; transition: background-color 0.25s, color 0.25s; }
+.round:hover { background: #fff; color: #07140d; }
+.hero :focus-visible { outline-color: #fff; }
+@media (max-width: 47.99rem) {
+  .words .controls .caption { display: none; }
+  .round:first-of-type { margin-left: auto; }
+}
+
+/* Wide screens: the picture fills the whole opening and the words lie on it. */
+@media (min-width: 60rem) {
+  .hero:not([data-plain]) { min-height: min(46rem, 86svh); justify-content: flex-end; }
+  .pictures { position: absolute; inset: 0; z-index: -1; height: auto; }
+  .pictures::after { background: linear-gradient(180deg, rgb(4 16 10 / 0.6), transparent 25%), linear-gradient(90deg, rgb(4 16 10 / 0.88), rgb(4 16 10 / 0.45) 42%, transparent 68%), linear-gradient(0deg, rgb(4 16 10 / 0.75), transparent 40%); }
+  .picture[data-whole] { left: 40%; }
+  .words { padding-block: calc(var(--header) + 2rem) 1.75rem; }
+}

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { NewsCards } from "@/components/NewsCards";
 import Link from "next/link";
 import { CountUp } from "@/components/home/CountUp";
@@ -96,8 +97,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <div>
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1}>
-                {home.brands.partners.map((name) => (
-                  <li key={name}>{name}</li>
+                {home.brands.partners.map((p) => (
+                  <li key={p.name}>{p.logo ? <Image src={p.logo} alt={p.name} width={140} height={48} /> : p.name}</li>
                 ))}
               </ul>
             ))}
