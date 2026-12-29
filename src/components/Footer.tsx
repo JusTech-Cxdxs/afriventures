@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Link as L, SiteContent } from "@/content/types";
-import { BrandLogo } from "./BrandLogo";
 import { CookieSettings } from "./Cookies";
 import { FooterGlobe } from "./FooterGlobe";
 import styles from "./Footer.module.css";
@@ -111,18 +110,6 @@ export function Footer({ company, footer, cookieLabel }: Props) {
             ))}
           </ul>
         </div>
-      </div>
-      <div className={`wrap ${styles.brands}`}>
-        <p className={styles.heading}>{footer.brandsTitle}</p>
-        <ul>
-          {footer.brands.map((b) => (
-            <li key={b.name}>
-              <Link href="/mobility-solutions#brands">
-                <BrandLogo id={b.logo} name={b.name} />
-              </Link>
-            </li>
-          ))}
-        </ul>
       </div>
       <div className={`wrap ${styles.legal}`}>
         <p>

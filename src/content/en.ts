@@ -249,8 +249,6 @@ export const en: SiteContent = {
       { label: "Terms of use", href: "/terms" },
     ],
     top: "Back to top",
-    brandsTitle: "Vehicle brands",
-    brands: [{ name: "Soueast", logo: "soueast" }, { name: "Isuzu", logo: "isuzu" }, { name: "Foton", logo: "foton" }, { name: "BAIC", logo: "baic" }, { name: "Arcfox", logo: "arcfox" }, { name: "Mitsubishi", logo: "mitsubishi" }],
     copyright: "Afri Ventures. A Kewalram Chanrai Group company.",
     line: "Touching lives across Africa through agriculture, mobility and other ventures.",
   },
