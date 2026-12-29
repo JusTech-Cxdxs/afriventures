@@ -82,7 +82,7 @@ export function Viewer({ title, pictures, labels, open, change }: Props) {
           </button>
 
           <div
-            className={styles.stage}
+            className={`waits ${styles.stage}`}
             onPointerDown={(e) => {
               from.current = [e.clientX, e.clientY];
               swiped.current = false;

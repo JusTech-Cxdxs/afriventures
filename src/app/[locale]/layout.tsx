@@ -5,10 +5,13 @@ import { CookieNotice } from "@/components/Cookies";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
+import { NavProgress } from "@/components/loading/NavProgress";
+import { Welcome } from "@/components/loading/Welcome";
 import { VisitCount } from "@/components/VisitCount";
 import { getContent, locales } from "@/content";
 import { siteUrl } from "@/lib/site-url";
 import { applyTheme } from "@/lib/theme";
+import { markVisit } from "@/lib/welcome";
 import { menuPictures } from "@/lib/menu-pictures";
 import { display, text } from "../fonts";
 import "../globals.css";
@@ -39,9 +42,11 @@ export default async function Layout({ children, params }: Props & { children: R
   return (
     <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(${applyTheme.toString()})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(${applyTheme.toString()})();(${markVisit.toString()})()` }} />
       </head>
       <body id="top">
+        <Welcome name={content.company.name} tagline={content.company.tagline} />
+        <NavProgress />
         <a className="visually-hidden skip" href="#main">
           {content.header.skip}
         </a>

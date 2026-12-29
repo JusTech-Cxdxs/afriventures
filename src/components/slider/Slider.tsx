@@ -129,7 +129,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
         {slides
           ? slides.map((s, i) => (
               <figure key={s.src} className={styles.slide} data-current={i === index || undefined}>
-                <div className={s.whole ? `${styles.frame} ${styles.whole}` : styles.frame}>
+                <div className={`waits ${styles.frame} ${s.whole ? styles.whole : ""}`}>
                   {i <= reach ? (
                     <Image
                       src={s.src}
