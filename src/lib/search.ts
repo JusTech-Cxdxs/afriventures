@@ -24,11 +24,13 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
   });
 
   return [
-    front(home.hero.title, "", [home.hero.text, ...home.figures.map((f) => `${f.value} ${f.label}`)]),
+    front(home.opening.slides[0].title, "", [...home.opening.slides.map((x) => `${x.title} ${x.text}`), ...home.figures.map((f) => `${f.value} ${f.label}`)]),
+    front(home.businesses.title, "#businesses", home.businesses.cards.map((c) => `${c.title} ${c.text}`)),
+    front(home.companies.title, "#companies", home.companies.cards.map((c) => `${c.title} ${c.text}`)),
     front(home.map.title, "#where-we-work", home.map.countries.flatMap((c) => [c.name, ...c.facts])),
-    front(home.heritage.title, "#film", [home.heritage.text]),
-    front(home.esg.title, "#esg", [home.esg.text, home.esg.figure.value, home.esg.figure.text, ...home.esg.pillars.flatMap((p) => p.points)]),
-    front(home.partners.title, "#partners", home.partners.names),
+    front(home.film.title, "#film", [home.film.text]),
+    front(home.impact.eyebrow, "#impact", [home.impact.figure.value, home.impact.figure.text, ...home.impact.pillars.map((p) => `${p.title} ${p.text}`)]),
+    front(home.brands.partnersTitle, "#brands", home.brands.partners),
     ...[...businessPages, ...companyPages].flatMap((p) => [
       { title: p.title, page: p.family, href: `/${p.slug}`, text: [p.intro, ...(p.where ?? []).map((w) => `${w.place} ${w.what}`)].join(" ") },
       ...p.sections

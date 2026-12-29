@@ -99,6 +99,26 @@ export type LegalPage = { slug: string; title: string; description: string; upda
 
 export type Article = { slug: string; title: string; date: string; summary: string; text: string[]; picture?: Picture };
 
+type Band = { title: string; text: string };
+
+/** A large picture card: the picture fills it, with a title and one line at the foot. */
+export type Card = { title: string; text: string; href: string; picture: Picture };
+
+/** One slide of the opening. The first also carries a silent film, with its own phone version. */
+export type Slide = {
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: Link;
+  second: Link;
+  picture: Picture;
+  /** On wide screens, keeps the words clear of a face ("shift") or of a sign or logo ("aside") */
+  place?: "shift" | "aside";
+  /** A separate still for upright screens */
+  phone?: string;
+  film?: { wide: string; phone: string };
+};
+
 export type SiteContent = {
   brands: Brand[];
   businessPages: ContentPage[];
@@ -137,6 +157,7 @@ export type SiteContent = {
     contactButton: Link;
     home: string;
     menu: string;
+    dock: { businesses: string };
     close: string;
     skip: string;
     navigation: string;
@@ -153,15 +174,15 @@ export type SiteContent = {
     copyright: string;
   };
   home: {
-    hero: { eyebrow: string; title: string; text: string; primary: Link; secondary: Link; pictures: Picture[]; businesses: Link[] };
-    figures: { value: string; label: string }[];
-    businesses: {
-      title: string;
-      text: string;
-      blocks: { id: string; title: string; lead?: string; text: string; links: Link[]; more: Link; pictures: Picture[] }[];
+    opening: {
+      label: string;
+      slides: Slide[];
+      controls: { slide: string; previous: string; next: string; pause: string; play: string };
     };
-    brandStrip: { title: string; pause: string; play: string };
-    partners: { title: string; names: string[] };
+    figures: { value: string; label: string }[];
+    businesses: Band & { cards: Card[] };
+    companies: Band & { link: Link; cards: (Omit<Card, "href">)[] };
+    brands: { title: string; text: string; partnersTitle: string; partners: string[] };
     map: {
       title: string;
       text: string;
@@ -169,18 +190,16 @@ export type SiteContent = {
       choose: string;
       countries: Country[];
     };
-    heritage: { eyebrow: string; title: string; text: string; motto: string; more: Link };
-    esg: {
+    film: {
+      picture: Picture; eyebrow: string; title: string; text: string; more: Link };
+    impact: {
       eyebrow: string;
-      title: string;
-      text: string;
       figure: { value: string; text: string };
-      pillars: { title: string; points: string[] }[];
+      pillars: { title: string; text: string }[];
       picture: Picture;
       more: Link;
     };
-    paths: { title: string; routes: { who: string; text: string; link: Link }[] };
-    careers: { title: string; text: string; link: Link; picture: Picture };
+    join: { title: string; text: string; link: Link; picture: Picture; routesTitle: string; routes: { who: string; text: string; href: string }[] };
   };
   notFound: { title: string; text: string; link: Link };
 };

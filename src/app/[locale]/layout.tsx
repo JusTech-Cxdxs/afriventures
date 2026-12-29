@@ -39,7 +39,7 @@ export default async function Layout({ children, params }: Props & { children: R
         <a className="visually-hidden skip" href="#main">
           {content.header.skip}
         </a>
-        <Header header={content.header} menu={content.menu} groupLine={content.company.groupLine}
+        <Header header={content.header} menu={content.menu}
           search={content.search}
           searchIndex={locale === "en" ? "/search-index" : `/${locale}/search-index`}
           theme={content.theme}

@@ -5,33 +5,25 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 
 ## Home (`/`)
 
-- laboratory-colleague
-- afcott-cashew-dusk
-- afcott-grains-sign
-- afcott-factory-opening
+- opening/poster-wide
 - sunseed-aerial
 - springfield-agro
+- afcott-cashew-dusk
 - soueast-showroom
 - hero-showroom
-- farmer-training
-- mahindra-tractors
-- sagamu-aerial-day
-- tractor-ploughing
-- cashew-packing
-- sunola-oil
-- vehicle-assembly
-- truck-on-lift
-- truck-assembly-line
-- assembly-hall
-- brands/foton
-- brands/isuzu
-- brands/soueast
-- brands/baic
-- brands/arcfox
-- mitsubishi-showroom
-- pharmacy-counter
 - mitsubishi-cfao
-- film-poster
+- farmer-training
+- vehicle-assembly
+- mitsubishi-showroom
+- afcott-grains-sign
+- cashew-packing
+- afcott-farmer-programme
+- sunola-bottling-line
+- insurance-isle-of-man
+- pharmacy-counter
+- afcott-factory-opening
+- brands/foton
+- sagamu-aerial-day
 - health-talk
 - staff-together
 

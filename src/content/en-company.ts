@@ -34,6 +34,15 @@ export const companyPages: ContentPage[] = [
         pictures: [p.boardroom, p.reception],
       },
       {
+        id: "what-we-do",
+        layout: "quiet",
+        title: "What we do",
+        text: [
+          "A diversified multinational group with a presence across Africa and international markets, bringing together complementary businesses in agriculture, mobility solutions and strategic ventures. Built on enduring partnerships, operational excellence and a commitment to creating sustainable value and quality products across the markets we serve.",
+          "Agriculture offers end-to-end farm solutions spanning the entire value chain, from sourcing quality farm inputs and cultivating high-quality produce to sourcing, processing and exporting agricultural commodities to global markets.",
+        ],
+      },
+      {
         id: "companies",
         layout: "cards",
         title: "Our companies",

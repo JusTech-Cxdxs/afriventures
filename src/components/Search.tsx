@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import type { SearchEntry } from "@/lib/search";
 import styles from "./Search.module.css";
@@ -34,6 +34,14 @@ export function Search({ labels, index }: { labels: SiteContent["search"]; index
     if (!entries) fetch(index).then((r) => r.json()).then(setEntries, () => setEntries(null));
   };
   const close = () => dialog.current?.close();
+
+  const latest = useRef(open);
+  latest.current = open;
+  useEffect(() => {
+    const ask = () => latest.current();
+    window.addEventListener("open-search", ask);
+    return () => window.removeEventListener("open-search", ask);
+  }, []);
 
   return (
     <>
