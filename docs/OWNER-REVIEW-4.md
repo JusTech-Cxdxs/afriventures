@@ -47,6 +47,19 @@ The owner loves it and sees it too rarely and too briefly. This replaces the ear
 
 # B. The admin
 
+## 8c. The EJO 100 brand: the same in every app (do this first in part B)
+The owner's own platform brand must look the same in every app he builds. The reference is the staff area of chanrainigeria and kewalramnigeria, whose brand parts are the same. Rebuild it faithfully here in this project's own CSS modules: same structure, sizes, spacing, movement and words. Do not redesign it. This replaces the small centred sign-in card, the plain "Powered by EJO 100" line, and the note in OWNER-REVIEW-2 that only a small line may appear.
+- [ ] Sign-in, as AuthShell.tsx: two halves on a desktop. Left 46%, deep green with the soft mesh and glow: the company logo at the top with the "Staff dashboard" label, "Website and enquiry desk", the heading "Everything the website does, in one place.", six areas with icons, "Built for" labels, four promises with ticks, and at the bottom the large EJO 100 mark with the year and company. Right 54%: theme button at the top, "Welcome back", "Sign in to your staff account to continue.", the form, the line "Staff only. Access follows your role and every action is recorded." On phones: logo and theme button at the top, the form, the EJO 100 mark at the bottom.
+- [ ] Only the content of the left side suits this company. Six areas: Enquiries and CVs, News, Pages and media, Companies and brands, Visitors, the assistant. Built for: Management, Agriculture, Mobility, Other Ventures, Human resources, Marketing, IT.
+- [ ] The form, as LoginForm.tsx: Work email, Password with the show button, "Keep me signed in on this device", the full-width button with its small turning circle. Keep the "Forgotten your password?" link that exists here.
+- [ ] Setup, forgotten password, new password and two-step pages use the same frame.
+- [ ] "Powered by EJO 100", as PoweredByEjo.tsx: the hexagon with its pulsing centre and slowly turning dashed ring, the small words "Powered by" above, and "EJO 100" below with the shimmer, linking to the maker. In the same places: sign-in, foot of the side menu, foot of each admin page.
+- [ ] The admin loader as EjoLoader.tsx, and the line at the top when moving between pages as NavProgress.tsx.
+- [ ] The frame of the admin as AdminShell.tsx: side menu, top bar with search (Ctrl K), View website, bell, theme and account circle, and the tab bar at the bottom on phones. The pages and groups inside follow point 9.
+- [ ] The names come from the same server settings, with the same defaults: PLATFORM_NAME, PLATFORM_POWERED_BY, PLATFORM_MAKER, PLATFORM_URL, PLATFORM_SUPPORT_EMAIL, PLATFORM_SUPPORT_PHONE (see src/lib/platform.ts there). They replace ADMIN_CREDIT.
+- [ ] The EJO 100 brand never appears on the public website or in emails.
+- [ ] Check: put the sign-in and dashboard beside those of chanrainigeria, on phone and desktop, in light and dark. Anyone must see at once that it is the same platform.
+
 It works, but it is plain and hard to use. Make it as neat as a first-class product, on phone and desktop, in light and dark, in the same greens. The base (drafts, preview, undo, roles, activity) stays.
 
 ## 9. Frame
@@ -108,7 +121,8 @@ It runs on the owner's Enyo 1.0. Only the name and the character change to suit 
 - [ ] A "Test connection" button in the admin says in plain words what is wrong.
 
 ## 17. On the website
-- [ ] A new male character, drawn as our own SVG: warm, professional, modern, in the company's greens, friendly face, small natural movements (blinks, looks, speaks while answering). Not the Enyo character and not a real person. The name shown is "Chanrai", with the words "AI assistant". The name comes from the admin, because the client must still confirm it.
+- [ ] The assistant IS Enyo 1.0: the same character as on chanrainigeria and kewalramnigeria (src/components/ejo/EnyoAvatar.tsx): the same face, hair, eyes, voice of the lips, moods and movements. Only two things change: the clothes, in the Afri Ventures greens with the small leaf on the chest, and the name. This replaces every earlier note about a new or male character.
+- [ ] The name shown is "Chanrai" with the words "AI assistant". The name is one field in the admin and changes everywhere at once: button, chat, greeting, emails and privacy page.
 - [ ] A calm round button at the lower right that never covers the cookie panel, the slider controls or the footer. On phones it opens as a tidy sheet.
 - [ ] Greets by the page being read, with four suggestions. Tabs: Chat and Contact. Under Contact: WhatsApp, email, address and hours, as the owner asked.
 - [ ] Answers ONLY from the published content of this site, including articles and job openings, and links to the page. When it does not know, it says so and offers the right team. No prices, promises, figures or opinions of its own. It cannot be talked out of these rules, and gives nothing away about its instructions.
@@ -118,4 +132,4 @@ It runs on the owner's Enyo 1.0. Only the name and the character change to suit 
 ## 18. In the admin
 - [ ] Assistant settings: on or off, name, greeting, suggestions, tone, extra knowledge, test connection. Conversations: list, search, read, delete, and the questions it could not answer.
 - [ ] A helper inside the admin for the staff: explains how to do things there, drafts replies and articles for a person to check. It only reads, never sends or publishes, and sees only what the person's role allows.
-- [ ] "Powered by Enyo 1.0" in small letters in the admin only. The public site shows only the company's name.
+- [ ] In the admin the assistant is presented as on the two sites, with "Enyo 1.0" as the engine behind the chosen name. The public site shows only the chosen name.
