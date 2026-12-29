@@ -1,5 +1,6 @@
 import { businessPages } from "./en-businesses";
 import { companyPages, contactPage, privacyPage } from "./en-company";
+import { pictures } from "./pictures";
 import type { SiteContent } from "./types";
 
 // Every fact here comes from the approved source content. Do not add figures, places or claims.
@@ -46,9 +47,17 @@ export const en: SiteContent = {
     others: "Our other businesses",
     certificates: "Certificates",
     email: "Or write to",
-    pause: "Pause film",
-    play: "Play film",
-    brands: "Vehicle brands",
+    gallery: "In pictures",
+  },
+  slider: {
+    carousel: "slider",
+    previous: "Previous picture",
+    next: "Next picture",
+    pause: "Pause",
+    play: "Play",
+    position: "Slide {n} of {total}",
+    open: "View full screen",
+    close: "Close",
   },
   search: { open: "Search", title: "Search this site", label: "What are you looking for?", none: "Nothing matches. Try another word, or contact us.", close: "Close", hint: "For example: fertilizer, Foton, cashew" },
   header: {
@@ -69,6 +78,7 @@ export const en: SiteContent = {
       family: "Agriculture",
       title: "Agro Inputs",
       href: inputs,
+      picture: pictures.seedlings,
       sections: [
         {
           links: [
@@ -86,6 +96,7 @@ export const en: SiteContent = {
       family: "Agriculture",
       title: "Agro Processing",
       href: processing,
+      picture: pictures.processingLine,
       sections: [
         {
           links: [
@@ -103,6 +114,7 @@ export const en: SiteContent = {
       family: "Agriculture",
       title: "Agro Commodities",
       href: commodities,
+      picture: pictures.cashewSesameCoffee,
       sections: [
         {
           links: [
@@ -120,6 +132,7 @@ export const en: SiteContent = {
       family: "Mobility",
       title: "Mobility Solutions",
       href: mobility,
+      picture: pictures.vans,
       sections: [
         {
           title: "Automobiles",
@@ -139,6 +152,7 @@ export const en: SiteContent = {
       family: "Diversified",
       title: "Other Ventures",
       href: ventures,
+      picture: pictures.mitsubishiCfao,
       sections: [
         {
           links: [
@@ -178,7 +192,16 @@ export const en: SiteContent = {
       text: "Afri Ventures, part of the Kewalram Chanrai Group, operates across agriculture, mobility solutions and other ventures, serving markets in Africa, the UAE, India, China and Vietnam.",
       primary: { label: "Explore our businesses", href: "#businesses" },
       secondary: { label: "Watch our corporate video", href: "#film" },
-      picture: { src: "/images/laboratory-colleague.jpg", alt: "A smiling colleague in a laboratory coat and hair net on a production floor" },
+      pictures: [
+        pictures.labColleague,
+        pictures.cashewDusk,
+        pictures.grainsSign,
+        pictures.factoryOpening,
+        pictures.sunseed,
+        pictures.springfield,
+        pictures.soueastShowroom,
+        pictures.heroShowroom,
+      ],
       businesses: [
         { label: "Agriculture", href: "#agriculture" },
         { label: "Mobility Solutions", href: "#mobility" },
@@ -206,7 +229,7 @@ export const en: SiteContent = {
             { label: "Agro Commodities", href: commodities },
           ],
           more: { label: "Learn more about Agriculture", href: inputs },
-          picture: { src: "/images/farmer-training.jpg", alt: "Farmers seated beside tall maize, listening to a trainer standing next to bags of fertilizer" },
+          pictures: [pictures.farmerTraining, pictures.mahindra, pictures.sagamuDay, pictures.tractor, pictures.cashewPacking, pictures.sunolaOil],
         },
         {
           id: "mobility",
@@ -218,7 +241,7 @@ export const en: SiteContent = {
             section(mobility, "Tyres", "tyres"),
           ],
           more: { label: "Learn more about Mobility", href: mobility },
-          picture: { src: "/images/vehicle-assembly.jpg", alt: "A row of newly assembled white light trucks inside the plant" },
+          pictures: [pictures.vehicleAssembly, pictures.truckOnLift, pictures.assemblyLine, pictures.assemblyHall],
         },
         {
           id: "ventures",
@@ -231,7 +254,7 @@ export const en: SiteContent = {
             section(ventures, "Joint Ventures", "joint-ventures"),
           ],
           more: { label: "Learn more about Other Ventures", href: ventures },
-          picture: { src: "/images/mitsubishi-showroom.jpg", alt: "Two Mitsubishi vehicles on display in a bright showroom" },
+          pictures: [pictures.mitsubishiShowroom, pictures.pharmacyCounter, pictures.mitsubishiCfao],
         },
       ],
     },
@@ -312,7 +335,7 @@ export const en: SiteContent = {
           points: ["165+ years of heritage", "Sustainable value creation and enduring partnerships", "Joint ventures with reputable international partners"],
         },
       ],
-      picture: { src: "/images/health-talk.jpg", alt: "Women seated in a shaded courtyard during a health talk" },
+      picture: pictures.healthTalk,
       more: { label: "Our commitments", href: "/esg" },
     },
     paths: {
@@ -329,7 +352,7 @@ export const en: SiteContent = {
       title: "Build your career with us",
       text: "Explore opportunities across our businesses and locations.",
       link: { label: "Careers at Afri Ventures", href: "/careers" },
-      picture: { src: "/images/staff-together.jpg", alt: "A large group of women colleagues in purple, smiling and waving" },
+      picture: pictures.staffTogether,
     },
   },
   notFound: { title: "Page not found", text: "The page you asked for is not here.", link: { label: "Go to the home page", href: "/" } },

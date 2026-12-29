@@ -1,10 +1,10 @@
 /* Hero: the photograph first on a phone; beside the words, to the edge of the screen, on wider ones. */
 .hero { display: grid; }
-.heroPhoto { position: relative; aspect-ratio: 16 / 10; background: var(--pale); }
-.heroPhoto img { object-fit: cover; object-position: 38% 30%; }
-.heroText { padding: 1.5rem var(--gutter) 2.5rem; }
-.heroText h1 { margin-block: 0.75rem 1.1rem; font-size: clamp(2rem, 0.6rem + 6.2vw, 2.75rem); }
-.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+.heroPictures { min-width: 0; padding-bottom: 0.25rem; }
+.heroText { padding: 1.25rem var(--gutter) 2.5rem; }
+.heroText h1 { margin-block: 0.75rem 1.1rem; font-size: clamp(2rem, 0.6rem + 6.2vw, 2.75rem); animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.heroText > p:not(:first-child) { animation: rise 0.8s 0.12s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.actions { animation: rise 0.8s 0.22s cubic-bezier(0.2, 0.7, 0.2, 1) both; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .actions > a { flex: 1 1 14rem; }
 .heroLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 0.75rem; font-size: 0.95rem; margin-top: 1.75rem; padding-top: 0.5rem; border-top: 1px solid var(--rule); }
 .heroLinks a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; color: var(--ink); text-decoration: none; }
@@ -19,6 +19,7 @@
 .head h2 { margin-bottom: 1rem; }
 .head :global(.eyebrow) { margin-bottom: 0.75rem; }
 
+.blockPictures { min-width: 0; }
 .business { display: grid; gap: 1.5rem; margin-top: clamp(3rem, 7vw, 6rem); }
 .photo { position: relative; aspect-ratio: 16 / 10; background: var(--pale); overflow: hidden; }
 .photo img { object-fit: cover; }
@@ -36,7 +37,7 @@
 
 .pale { background: var(--pale); }
 
-.dark { background: var(--ink); color: #c9d3ce; }
+.dark { background: var(--deep); color: var(--on-deep); }
 .dark h2 { color: #fff; margin-block: 0.75rem 1.25rem; }
 .dark :global(.eyebrow), .dark :global(.more) { color: var(--green-on-dark); }
 .dark :global(.more) { margin-top: 1rem; }
@@ -56,13 +57,13 @@
 .routes p { line-height: 1.5; }
 .routes a { margin-top: auto; }
 
-.careers { display: grid; background: var(--green); color: #fff; }
+.careers { display: grid; background: var(--band); color: #fff; }
 .careersPhoto { position: relative; aspect-ratio: 16 / 10; }
 .careersPhoto img { object-fit: cover; }
 .careersText { align-self: center; padding: 3rem var(--gutter); }
 .careersText h2 { color: #fff; margin-bottom: 1rem; }
 .careersText a { margin-top: 2rem; }
-.careersText a.onGreen { background: #fff; border-color: #fff; color: var(--green-deep); }
+.careersText a.onGreen { background: #fff; border-color: #fff; color: #14542a; }
 .careersText a:focus-visible { outline-color: #fff; }
 
 @media (min-width: 40rem) {
@@ -74,15 +75,14 @@
   .pillars { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 60rem) {
-  .heroText h1 { font-size: clamp(2.75rem, 1.1rem + 2.9vw, 3.75rem); }
+  .heroText h1 { font-size: clamp(2.4rem, 0.7rem + 2.7vw, 3.5rem); }
   .heroLinks { justify-content: flex-start; gap: 0 2rem; font-size: 1.0625rem; }
-  .hero { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); height: clamp(36rem, calc(100svh - 7rem), 42rem); }
-  .heroPhoto { order: 2; aspect-ratio: auto; }
-  .heroText { align-self: center; padding: 2rem clamp(2rem, 4vw, 4rem) 2rem max(var(--gutter), calc((100vw - var(--measure)) / 2)); }
+  .hero { grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); align-items: center; }
+  .heroPictures { order: 2; }
+  .heroText { padding: 2rem clamp(1.5rem, 3vw, 3rem) 2rem max(var(--gutter), calc((100vw - var(--measure)) / 2)); }
   .business { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
   .business:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
-  .business:nth-of-type(even) .photo { order: 2; }
-  .photo { aspect-ratio: 4 / 3; }
+  .business:nth-of-type(even) .blockPictures { order: 2; }
   .heritage { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 4rem; }
   .impact { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; }
   .impact .photo { aspect-ratio: 16 / 9; }

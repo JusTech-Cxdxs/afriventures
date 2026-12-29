@@ -1,6 +1,17 @@
-import type { SiteContent } from "@/content/types";
+import type { Item, Section, SiteContent } from "@/content/types";
 
 export type SearchEntry = { title: string; page: string; href: string; text: string };
+
+function words(s: Section | Item): string {
+  if (!("layout" in s)) return s.text ?? "";
+  return [
+    s.figure ? `${s.figure.value} ${s.figure.text}` : "",
+    ...(s.text ?? []),
+    ...(s.list?.items ?? []),
+    ...(s.certificates ?? []).map((c) => `${c.name} ${c.note}`),
+    ...(s.steps ?? []).map((step) => `${step.title} ${step.text}`),
+  ].join(" ");
+}
 
 /** Everything a visitor can search, taken from the same content the pages are built from. */
 export function searchEntries(content: SiteContent): SearchEntry[] {
@@ -20,12 +31,9 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
     front(home.partners.title, "#partners", home.partners.names),
     ...[...businessPages, ...companyPages].flatMap((p) => [
       { title: p.title, page: p.family, href: `/${p.slug}`, text: [p.intro, ...(p.where ?? []).map((w) => `${w.place} ${w.what}`)].join(" ") },
-      ...p.sections.map((s) => ({
-        title: s.title,
-        page: p.title,
-        href: `/${p.slug}#${s.id}`,
-        text: [s.figure ? `${s.figure.value} ${s.figure.text}` : "", ...(s.text ?? []), ...(s.list?.items ?? []), ...(s.certificates ?? []).map((c) => `${c.name} ${c.note}`)].join(" "),
-      })),
+      ...p.sections
+        .flatMap((s) => [s, ...(s.items ?? [])])
+        .map((s) => ({ title: s.title, page: p.title, href: `/${p.slug}#${s.id}`, text: words(s) })),
     ]),
     ...contactPage.teams.map((t) => ({ title: t.who, page: contactPage.title, href: `/contact#${t.id}`, text: t.text })),
     ...brands.map((b) => ({ title: b.name, page: "Mobility Solutions", href: `/mobility-solutions#${b.id}`, text: b.text })),

@@ -1,13 +1,34 @@
 /** The shape of every editable word on the site. One object of this shape exists per language. */
 
 export type Link = { label: string; href: string };
-export type Picture = { src: string; alt: string };
+export type Picture = {
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Which part to keep when a frame crops it, as CSS object-position */
+  focus?: string;
+  /** Never crop: signs or logos reach its edges */
+  whole?: boolean;
+};
+
+export type SliderLabels = {
+  carousel: string;
+  previous: string;
+  next: string;
+  pause: string;
+  play: string;
+  /** e.g. "Slide {n} of {total}" */
+  position: string;
+  open: string;
+  close: string;
+};
 
 export type MenuGroup = {
   /** The heading above the group, e.g. "Agriculture" */
   family: string;
   title: string;
   href: string;
+  picture: Picture;
   sections: { title?: string; links: Link[] }[];
 };
 
@@ -31,23 +52,36 @@ export type Brand = {
   link: Link;
 };
 
+/** A short topic inside a section: half of a pair, or one card in a row. */
+export type Item = {
+  id: string;
+  title: string;
+  text?: string;
+  pictures?: Picture[];
+  link?: Link;
+};
+
 export type Section = {
   /** The anchor the menu links to */
   id: string;
   title: string;
-  /** Years to mark on the company's story */
-  years?: string[];
-  /** A figure that proves the point, set large */
-  figure?: { value: string; text: string };
+  /**
+   * split: words beside pictures. wide: pictures across the page. figure: a large number and its proof.
+   * journey: numbered steps. cards: a sideways row. duo: two short topics together.
+   * quiet: words alone. brands: the vehicle brands.
+   */
+  layout: "split" | "wide" | "figure" | "journey" | "cards" | "duo" | "quiet" | "brands";
   text?: string[];
   list?: { title: string; items: string[] };
+  figure?: { value: string; text: string };
   certificates?: { name: string; note: string }[];
+  steps?: { title: string; text: string }[];
   pictures?: Picture[];
-  /** A link offered where there is little else to say yet */
-  enquire?: Link;
+  items?: Item[];
+  link?: Link;
 };
 
-/** A page made of a heading, a large picture and sections: each business, About, ESG and Careers. */
+/** A page made of a heading, large pictures and sections: each business, About, ESG and Careers. */
 export type ContentPage = {
   slug: string;
   /** The small line above the heading */
@@ -55,9 +89,7 @@ export type ContentPage = {
   title: string;
   description: string;
   intro: string;
-  picture: Picture;
-  /** "cards" suits many short entries, such as the commodities */
-  layout: "rows" | "cards";
+  hero: Picture[];
   sections: Section[];
   where?: { place: string; what: string }[];
   contact: { title: string; text: string; link: Link };
@@ -72,10 +104,12 @@ export type SiteContent = {
     description: string;
     intro: string;
     action: string;
+    picture: Picture;
     teams: { id: string; who: string; text: string }[];
   };
   privacyPage: { title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
-  businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; pause: string; play: string; brands: string };
+  businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
+  slider: SliderLabels;
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
   company: { name: string; tagline: string; groupLine: string; email: string; website: string; description: string };
   film: { url: string; title: string; length: string; playLabel: string; poster: Picture };
@@ -103,12 +137,12 @@ export type SiteContent = {
     copyright: string;
   };
   home: {
-    hero: { eyebrow: string; title: string; text: string; primary: Link; secondary: Link; picture: Picture; businesses: Link[] };
+    hero: { eyebrow: string; title: string; text: string; primary: Link; secondary: Link; pictures: Picture[]; businesses: Link[] };
     figures: { value: string; label: string }[];
     businesses: {
       title: string;
       text: string;
-      blocks: { id: string; title: string; lead?: string; text: string; links: Link[]; more: Link; picture: Picture }[];
+      blocks: { id: string; title: string; lead?: string; text: string; links: Link[]; more: Link; pictures: Picture[] }[];
     };
     brandStrip: { title: string; pause: string; play: string };
     partners: { title: string; names: string[] };

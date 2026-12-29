@@ -49,3 +49,6 @@
 @media (max-width: 63.99rem) {
   .panel { display: none; }
 }
+.thumb { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 0.85rem; overflow: hidden; border-radius: 4px; background: var(--pale); }
+.thumb img { object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.panel a:hover + .thumb img, .thumb:hover img { transform: scale(1.08); }

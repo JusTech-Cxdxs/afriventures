@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Fragment } from "react";
-import { BrandShowcase } from "@/components/business/BrandShowcase";
+import { ContentSection } from "@/components/page/Sections";
+import { Gallery } from "@/components/slider/Gallery";
+import { Slider } from "@/components/slider/Slider";
 import { getContent } from "@/content";
-import type { Section } from "@/content/types";
+import type { ContentPage } from "@/content/types";
 import styles from "./slug.module.css";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -28,68 +28,47 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   return {
     title: page.title,
     description: page.description,
-    openGraph: { title: page.title, description: page.description, images: [page.picture.src] },
+    openGraph: { title: page.title, description: page.description, images: [page.hero[0].src] },
   };
 }
 
-function Words({ section }: { section: Section }) {
-  return (
-    <>
-      {section.years ? (
-        <ol className={styles.years}>
-          {section.years.map((y) => (
-            <li key={y}>{y}</li>
-          ))}
-        </ol>
-      ) : null}
-      {section.figure ? (
-        <p className={styles.figure}>
-          <strong>{section.figure.value}</strong>
-          {section.figure.text}
-        </p>
-      ) : null}
-      {section.text?.map((t) => <p key={t}>{t}</p>)}
-      {section.list ? (
-        <>
-          <h3>{section.list.title}</h3>
-          <ul className={styles.list}>
-            {section.list.items.map((i) => (
-              <li key={i}>{i}</li>
-            ))}
-          </ul>
-        </>
-      ) : null}
-      {section.enquire ? (
-        <Link href={section.enquire.href} className="more">
-          {section.enquire.label}
-        </Link>
-      ) : null}
-    </>
-  );
-}
+/** The entries of the bar under the heading: the places a menu link can lead to. */
+const places = (page: ContentPage) =>
+  page.sections.flatMap<{ id: string; title: string }>((s) => {
+    if (s.layout === "journey") return [];
+    if (s.layout === "duo" || s.items?.every((i) => i.link)) return s.items ?? [];
+    return [s];
+  });
+
+/** Every photograph on a page, once, for the gallery at its foot. */
+const photographs = (page: ContentPage) => {
+  const all = [...page.hero, ...page.sections.flatMap((s) => [...(s.pictures ?? []), ...(s.items?.flatMap((i) => i.pictures ?? []) ?? [])])];
+  return [...new Map(all.map((p) => [p.src, p])).values()];
+};
 
 export default async function Page(props: Props) {
   const { content, page } = await find(props);
   const labels = content.businessLabels;
-  const cards = page.layout === "cards";
   const business = content.businessPages.includes(page);
+  const context = { brands: content.brands, labels, slider: content.slider };
+  const splits = page.sections.filter((s) => s.layout === "split");
 
   return (
     <>
       <header className={styles.hero}>
-        <div className={`wrap ${styles.heroText}`}>
+        <div className={styles.heroText}>
           <p className="eyebrow">{page.family}</p>
           <h1>{page.title}</h1>
           <p className="lead">{page.intro}</p>
         </div>
-        <div className={styles.heroPhoto}>
-          <Image src={page.picture.src} alt={page.picture.alt} fill preload fetchPriority="high" sizes="100vw" />
+        <div className={styles.heroPictures}>
+          <Slider label={page.title} labels={content.slider} slides={page.hero} variant="hero" auto priority sizes="(min-width: 60rem) 62vw, 100vw" />
         </div>
       </header>
 
       <nav className={styles.jump} aria-label={labels.onThisPage}>
         <ul className="wrap">
-          {page.sections.map((s) => (
+          {places(page).map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`}>{s.title}</a>
             </li>
@@ -97,66 +76,15 @@ export default async function Page(props: Props) {
         </ul>
       </nav>
 
-      {cards ? (
-        <div className="section">
-          <ul className={`wrap ${styles.cards}`}>
-            {page.sections.map((s) => (
-              <li key={s.id} id={s.id} className={s.pictures ? styles.card : `${styles.card} ${styles.plain}`}>
-                {s.pictures ? (
-                  <div className={styles.photo}>
-                    <Image src={s.pictures[0].src} alt={s.pictures[0].alt} fill sizes="(min-width: 60rem) 26rem, (min-width: 40rem) 50vw, 100vw" />
-                  </div>
-                ) : null}
-                <div>
-                  <h2>{s.title}</h2>
-                  <Words section={s} />
-                </div>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ) : (
-        page.sections.map((s) => (
-          <Fragment key={s.id}>
-            <section id={s.id} className={styles.row}>
-              <div className={`wrap ${s.pictures ? styles.split : styles.textOnly}`} data-reveal>
-                <div className={styles.words}>
-                  <h2>{s.title}</h2>
-                  <div>
-                    <Words section={s} />
-                  </div>
-                </div>
-                {s.pictures ? (
-                  <div className={styles.gallery}>
-                    {s.pictures.map((p, i) => (
-                      <div key={p.src} className={styles.photo}>
-                        <Image src={p.src} alt={p.alt} fill sizes={i === 0 ? "(min-width: 60rem) 46rem, 100vw" : "(min-width: 60rem) 23rem, 50vw"} />
-                      </div>
-                    ))}
-                  </div>
-                ) : null}
-                {s.certificates ? (
-                  <ul className={styles.certificates} aria-label={labels.certificates}>
-                    {s.certificates.map((c) => (
-                      <li key={c.name}>
-                        <strong>{c.name}</strong>
-                        {c.note}
-                      </li>
-                    ))}
-                  </ul>
-                ) : null}
-              </div>
-            </section>
-            {s.id === "passenger-vehicles" ? (
-              <BrandShowcase title={labels.brands} brands={content.brands} labels={{ pause: labels.pause, play: labels.play }} />
-            ) : null}
-          </Fragment>
-        ))
-      )}
+      {page.sections.map((s) => (
+        <ContentSection key={s.id} section={s} flip={splits.indexOf(s) % 2 === 1} context={context} />
+      ))}
+
+      {business ? <Gallery title={labels.gallery} pictures={photographs(page)} labels={content.slider} /> : null}
 
       {page.where ? (
         <section className={`section ${styles.where}`}>
-          <div className="wrap">
+          <div className="wrap" data-reveal>
             <h2>{labels.where}</h2>
             <dl>
               {page.where.map((w) => (
@@ -171,7 +99,7 @@ export default async function Page(props: Props) {
       ) : null}
 
       <section className={styles.contact}>
-        <div className="wrap">
+        <div className="wrap" data-reveal>
           <div>
             <h2>{page.contact.title}</h2>
             <p>{page.contact.text}</p>

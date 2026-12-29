@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { getContent } from "@/content";
 import styles from "./contact.module.css";
 
@@ -13,6 +14,8 @@ export default async function Contact({ params }: Props) {
   const { contactPage, company } = getContent((await params).locale);
   return (
     <div className="wrap section">
+      <div className={styles.top}>
+        <div>
       <h1>{contactPage.title}</h1>
       <p className={`lead ${styles.intro}`}>{contactPage.intro}</p>
       <p>
@@ -20,7 +23,12 @@ export default async function Contact({ params }: Props) {
           {company.email}
         </a>
       </p>
-      <p>{company.website}</p>
+          <p>{company.website}</p>
+        </div>
+        <div className={styles.picture}>
+          <Image src={contactPage.picture.src} alt={contactPage.picture.alt} fill preload sizes="(min-width: 60rem) 36rem, 100vw" />
+        </div>
+      </div>
       <ul className={styles.teams}>
         {contactPage.teams.map((t) => (
           <li key={t.id} id={t.id}>

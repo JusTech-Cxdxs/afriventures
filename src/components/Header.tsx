@@ -100,6 +100,9 @@ export function Header({ header, menu, groupLine, search, searchIndex }: Props) 
           <div className={`wrap ${styles.panelGrid}`}>
             {menu.map((g) => (
               <div key={g.title}>
+                <Link href={g.href} className={styles.thumb} onClick={close} tabIndex={-1} aria-hidden>
+                  <Image src={g.picture.src} alt="" fill sizes="16rem" />
+                </Link>
                 <p className="eyebrow">{g.family}</p>
                 <Link href={g.href} className={styles.groupTitle} onClick={close}>
                   {g.title}

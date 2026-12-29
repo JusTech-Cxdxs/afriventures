@@ -7,3 +7,7 @@
 .teams a { margin-top: auto; }
 @media (min-width: 40rem) { .teams { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 80rem) { .teams { grid-template-columns: repeat(5, 1fr); } }
+.top { display: grid; gap: 1.5rem; align-items: center; }
+.picture { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 4px; }
+.picture img { object-fit: cover; }
+@media (min-width: 60rem) { .top { grid-template-columns: 1fr 1fr; gap: 4rem; } }
