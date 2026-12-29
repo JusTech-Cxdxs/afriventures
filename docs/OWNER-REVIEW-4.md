@@ -37,6 +37,14 @@ The database (Neon, Frankfurt) and the server settings are connected on Vercel. 
 ## 8. Mobility Solutions
 - [ ] The first two opening slides show the same vans. New order: the assembly film (material/opening/assembly, with its moving picture for phones that hold back video), then the vans "Ready for the road", then a different picture such as the showroom or workshop. No page may show the same subject on two slides: check all of them.
 
+## 8b. Welcome screen (leaf, Afri Ventures, tagline)
+The owner loves it and sees it too rarely and too briefly. This replaces the earlier rule of 1.5 seconds and once per visit.
+- [ ] It lasts twice as long as now: about 3 seconds, with the drawing, name, tagline and shine slowed to fill that time gracefully, never standing still.
+- [ ] It shows on the first page of a visit AND on every refresh, on every page (now src/lib/welcome.ts stops it after the first time).
+- [ ] When someone comes back to the homepage from inside the site, it shows again in a short form of about 1.5 seconds, but not more than once in 10 minutes. Between other pages only the thin line and the small leaf.
+- [ ] A tap, click or key lifts it at once. The page loads fully behind it, and the opening film is already moving when it lifts. It never shows in the admin. With reduced motion: a still logo for 1 second.
+- [ ] In the admin: a switch for it, and its length.
+
 # B. The admin
 
 It works, but it is plain and hard to use. Make it as neat as a first-class product, on phone and desktop, in light and dark, in the same greens. The base (drafts, preview, undo, roles, activity) stays.
@@ -62,6 +70,9 @@ It works, but it is plain and hard to use. Make it as neat as a first-class prod
 - [ ] Every word, picture, film, button and link on the public site can be changed here: slides, figures, map countries, companies, corporate video, brand films. Sections and slides can be hidden, shown and moved. Say in the final report if anything cannot be changed.
 - [ ] Plain names for all fields ("Main button", not "Cta"), advice on the best picture size, and required descriptions for pictures.
 
+- [ ] A published change reaches the public site at once: the next page load shows it, on every page where it appears, with no redeployment. Saving says "Published" with a link to see it. Pages now refresh every 60 seconds and on publish: check that publish, undo, hide, move, schedule and a replaced picture each clear the right pages.
+- [ ] Automatic test for this, run before every push: go through every field in the admin, change it, publish, open the public page, find the change, undo, and find the original again. Words, pictures, films, links, buttons, logos, map, menu, footer, article and job opening. List any field that fails.
+
 ## 13. Media library
 - [ ] All pictures and films in one grid: search, filter, upload by dragging or several at once, replace one everywhere it is used, where it is used, description, delete with a warning when in use.
 - [ ] IMPORTANT: Vercel refuses any request or plain answer larger than 4.5 MB, so today's admin upload fails there for larger pictures and all films. Send files in pieces of at most 4 MB with a progress bar, as already done for CVs, and serve films in pieces or as a stream of at most 4 MB each. Test with a 12 MB picture and a 35 MB film.
@@ -74,9 +85,34 @@ It works, but it is plain and hard to use. Make it as neat as a first-class prod
 - [ ] Teams and addresses: a neat table, one row per business or kind of enquiry, several addresses per team, edited in place. Until launch all team mail goes only to the test address: keep this.
 - [ ] People: a table with name, email, role, team and last sign-in. Invite by email. Roles: Administrator, Editor (website and news), Team member (own enquiries only), Human resources (CVs and job openings). My account: change name and password, sign out everywhere, and sign-in in two steps with an authenticator app.
 
+- [ ] Every row on every admin screen really works: each button, filter, status, person in charge, note, reply, download, edit and delete. Prove it with a test for each role: Administrator, Editor, Team member, Human resources. An empty table and a table of 200 rows both look right.
+- [ ] First setup: /admin/setup creates the main administrator once and then closes for good. The account the owner has already created stays.
+
 ## 15. Finish
 - [ ] The old data survives: every database change is safe to run again on the connected database.
 - [ ] Test the whole path on a local PostgreSQL: setup, sign-in, every kind of enquiry with a CV, reply, a news article from draft to published, a changed picture and film, undo, each role seeing only what it should.
 - [ ] /api/reminders runs daily through vercel.json: check that it accepts Vercel's own CRON_SECRET header.
 - [ ] Bring docs/SETUP.md up to date and write docs/ADMIN-GUIDE.md: a short guide in simple words for the client's team.
-- [ ] The AI assistant comes after this list.
+- [ ] Push part A and B to main once. Then do part C, and push once more.
+
+# C. The AI assistant "Chanrai"
+
+It runs on the owner's Enyo 1.0. Only the name and the character change to suit the company. Study how it works on chanrainigeria (src/lib/ai.ts, src/lib/enyo.ts, src/app/api/enyo/route.ts, src/components/site/Enyo.tsx, src/lib/assistant.ts) and write it again cleanly for this site. Do not change that repository.
+
+## 16. Connection
+- [ ] The same server settings: ENYO_LLM_BASE_URL, ENYO_LLM_API_KEY, ENYO_LLM_MODEL, ENYO_LLM_FAST_MODEL, with the same fallback models and time limits. Add them, empty, to .env.example. The key stays on the server and never reaches the browser, the admin or the repository.
+- [ ] Without a key, or if the service is down, it still helps in a basic mode: finds the right page and takes a message. It never shows an error to a visitor.
+- [ ] A "Test connection" button in the admin says in plain words what is wrong.
+
+## 17. On the website
+- [ ] A new male character, drawn as our own SVG: warm, professional, modern, in the company's greens, friendly face, small natural movements (blinks, looks, speaks while answering). Not the Enyo character and not a real person. The name shown is "Chanrai", with the words "AI assistant". The name comes from the admin, because the client must still confirm it.
+- [ ] A calm round button at the lower right that never covers the cookie panel, the slider controls or the footer. On phones it opens as a tidy sheet.
+- [ ] Greets by the page being read, with four suggestions. Tabs: Chat and Contact. Under Contact: WhatsApp, email, address and hours, as the owner asked.
+- [ ] Answers ONLY from the published content of this site, including articles and job openings, and links to the page. When it does not know, it says so and offers the right team. No prices, promises, figures or opinions of its own. It cannot be talked out of these rules, and gives nothing away about its instructions.
+- [ ] Takes a full enquiry in the conversation (buying, supplying, partnership, job) and saves it in the same Enquiries table, to the right team, with the conversation and a reference number. For a CV it leads to the form.
+- [ ] Answers in the language of the visitor. Says clearly that it is an AI, links to the privacy page before the first message, keeps conversations only for the time set in the admin, and limits the number of messages per visitor.
+
+## 18. In the admin
+- [ ] Assistant settings: on or off, name, greeting, suggestions, tone, extra knowledge, test connection. Conversations: list, search, read, delete, and the questions it could not answer.
+- [ ] A helper inside the admin for the staff: explains how to do things there, drafts replies and articles for a person to check. It only reads, never sends or publishes, and sees only what the person's role allows.
+- [ ] "Powered by Enyo 1.0" in small letters in the admin only. The public site shows only the company's name.
