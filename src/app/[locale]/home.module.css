@@ -39,9 +39,15 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .marquee > div { display: flex; width: max-content; animation: slide 45s linear infinite; }
 .marquee:hover > div { animation-play-state: paused; }
 .marquee ul { display: flex; list-style: none; }
-.marquee li { display: flex; align-items: center; gap: 2.5rem; padding: 1.1rem 0 1.1rem 2.5rem; white-space: nowrap; font-family: var(--font-display), serif; font-weight: 500; font-size: 1.35rem; color: var(--ink); }
-.marquee li img { width: auto; height: 2.5rem; object-fit: contain; }
-.marquee li::after { content: ""; width: 0.4rem; height: 0.4rem; rotate: 45deg; background: var(--gold); }
+.marquee ul { flex: none; min-width: 100vw; justify-content: space-around; align-items: center; }
+.marquee li { display: flex; align-items: center; justify-content: center; height: 5.25rem; padding-inline: 1.6rem; }
+@media (min-width: 40rem) { .marquee li { padding-inline: 2.25rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .marquee { mask-image: none; }
+  .marquee > div { width: auto; animation: none !important; }
+  .marquee ul { min-width: 0; flex: 1; flex-wrap: wrap; justify-content: center; }
+  .marquee ul[aria-hidden="true"] { display: none; }
+}
 @keyframes slide { to { transform: translateX(-50%); } }
 
 .filmText { margin-bottom: 0.25rem; color: rgb(255 255 255 / 0.86); }

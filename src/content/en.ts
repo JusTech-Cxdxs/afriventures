@@ -222,6 +222,7 @@ export const en: SiteContent = {
       { label: "Agro Commodities", href: commodities },
       { label: "Mobility Solutions", href: mobility },
       { label: "Other Ventures", href: ventures },
+      { label: "Vehicle Brands", href: `${mobility}#brands` },
     ],
     company: [
       { label: "Home", href: "/" },
@@ -237,6 +238,8 @@ export const en: SiteContent = {
       { label: "Terms of use", href: "/terms" },
     ],
     top: "Back to top",
+    brandsTitle: "Vehicle brands",
+    brands: [{ name: "Soueast", logo: "soueast" }, { name: "Isuzu", logo: "isuzu" }, { name: "Foton", logo: "foton" }, { name: "BAIC", logo: "baic" }, { name: "Arcfox", logo: "arcfox" }, { name: "Mitsubishi", logo: "mitsubishi" }],
     copyright: "Afri Ventures. A Kewalram Chanrai Group company.",
     line: "Touching lives across Africa through agriculture, mobility and other ventures.",
   },
@@ -351,7 +354,7 @@ export const en: SiteContent = {
       title: "Vehicle brands",
       text: "Choose a brand to see its range.",
       partnersTitle: "Our partners and brands",
-      partners: [{ name: "Mahindra & Mahindra" }, { name: "CFAO" }, { name: "Mitsubishi" }, { name: "Sinotruk" }, { name: "Tata" }, { name: "Hero" }, { name: "Foton" }, { name: "Isuzu" }, { name: "Soueast" }, { name: "BAIC" }, { name: "Arcfox" }],
+      partners: [{ name: "Soueast", logo: "soueast" }, { name: "Isuzu", logo: "isuzu" }, { name: "Foton", logo: "foton" }, { name: "BAIC", logo: "baic" }, { name: "Arcfox", logo: "arcfox" }, { name: "Mitsubishi", logo: "mitsubishi" }, { name: "Bridgestone", logo: "bridgestone" }, { name: "Firestone", logo: "firestone" }, { name: "Bosch", logo: "bosch" }],
     },
     map: {
       title: "Where we work",

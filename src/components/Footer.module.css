@@ -1,14 +1,14 @@
 .footer { position: relative; isolation: isolate; overflow: hidden; background: #0b2416; color: #c3d5c8; padding-bottom: 1.5rem; font-size: 0.975rem; }
-/* A soft glow of greens, with a little gold, that moves slowly behind the words. */
-.footer::before { content: ""; position: absolute; z-index: -1; inset: -20%; pointer-events: none; background: radial-gradient(38% 45% at 18% 28%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(34% 40% at 82% 66%, rgb(126 226 160 / 0.2), transparent 70%), radial-gradient(22% 26% at 60% 18%, rgb(214 176 90 / 0.16), transparent 70%); animation: drift 22s ease-in-out infinite alternate; }
+/* A soft glow of greens that moves slowly behind the words. */
+.footer::before { content: ""; position: absolute; z-index: -1; inset: -20%; pointer-events: none; background: radial-gradient(38% 45% at 18% 28%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(34% 40% at 82% 66%, rgb(126 226 160 / 0.2), transparent 70%), radial-gradient(22% 26% at 60% 18%, rgb(167 227 188 / 0.14), transparent 70%); animation: drift 22s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(6%, -4%, 0) scale(1.08); } }
 /* A green line drifts along the top edge. */
-.footer::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 0.3rem; background: linear-gradient(90deg, #175e2f, #3fae66, #d6b05a, #3fae66, #175e2f); background-size: 200% 100%; animation: flow 10s linear infinite alternate; }
+.footer::after { content: ""; position: absolute; inset: 0 0 auto 0; height: 0.3rem; background: linear-gradient(90deg, #1f7a3d, #2fbf5b, #a7e3bc, #2fbf5b, #1f7a3d); background-size: 200% 100%; animation: flow 10s linear infinite alternate; }
 @keyframes flow { to { background-position: 100% 0; } }
 
 /* The closing line: one line, with a slow shine passing through the letters. */
 .banner { padding-block: clamp(2rem, 4vw, 3rem) clamp(1.25rem, 2.5vw, 2rem); margin-bottom: clamp(1.75rem, 3vw, 2.75rem); border-bottom: 1px solid rgb(255 255 255 / 0.12); }
-.banner p { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(1.25rem, 6.2vw, 2.75rem); line-height: 1.3; text-wrap: balance; color: transparent; background: linear-gradient(105deg, #7fd8a0 40%, #fff 48%, #f0dfae 52%, #7fd8a0 60%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; animation: shine 7s linear infinite; }
+.banner p { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(1.25rem, 6.2vw, 2.75rem); line-height: 1.3; text-wrap: balance; color: transparent; background: linear-gradient(105deg, #7fd8a0 40%, #fff 48%, #a7e3bc 52%, #7fd8a0 60%) 100% 0 / 300% 100%; background-clip: text; -webkit-background-clip: text; animation: shine 7s linear infinite; }
 @keyframes shine { to { background-position: 0 0; } }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
@@ -39,11 +39,17 @@
 .legal ul { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
 .legal li { display: flex; gap: 0 1.25rem; }
 
+.brands { margin-top: 2.25rem; }
+.brands ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; margin-top: 0.5rem; list-style: none; }
+.brands li a { display: flex; justify-content: center; align-items: center; width: 100%; height: 4rem; padding: 0.6rem 0.75rem; border-radius: 0.75rem; background: #fff; }
+.brands li a:hover { translate: 0 -3px; }
+@media (min-width: 56rem) { .brands ul { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+
 @media (min-width: 40rem) {
   .contact { grid-column: auto; }
-  .grid { grid-template-columns: 1fr 1fr 1.3fr; }
+  .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 64rem) {
   .brand { grid-column: auto; }
-  .grid { grid-template-columns: 1.5fr 1fr 1fr 1.3fr; gap: 2rem 2.5rem; }
+  .grid { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 }
