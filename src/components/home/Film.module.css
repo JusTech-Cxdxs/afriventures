@@ -1,10 +1,13 @@
 .frame { position: relative; height: clamp(34rem, 86svh, 50rem); width: 100%; overflow: hidden; background: #000; }
-.frame button { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover { position: absolute; inset: 0; width: 100%; height: 100%; }
 .frame img { object-fit: cover; transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.frame button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 20 13 / 0.94), rgb(7 20 13 / 0.6) 40%, rgb(7 20 13 / 0.1) 70%); transition: opacity 0.4s; }
-.frame button:hover img { scale: 1.03; }
-.frame button:hover::after { opacity: 0.85; }
-.frame video { width: 100%; height: 100%; }
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 20 13 / 0.94), rgb(7 20 13 / 0.6) 40%, rgb(7 20 13 / 0.1) 70%); transition: opacity 0.4s; }
+.cover:hover img { scale: 1.03; }
+.cover:hover::after { opacity: 0.85; }
+.theatre { width: min(96vw, 160svh); max-width: 96vw; margin: auto; padding: 0; border: 0; border-radius: 0.75rem; background: #000; overflow: visible; }
+.theatre::backdrop { background: rgb(2 8 5 / 0.92); }
+.theatre video { width: 100%; aspect-ratio: 16 / 9; border-radius: 0.75rem; }
+.close { position: absolute; right: 0; top: -3.5rem; width: 2.9rem; height: 2.9rem; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff; font-size: 1.1rem; }
 .control { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(0.75rem, 2vw, 1.25rem); padding-top: 22%; }
 .intro { position: absolute; z-index: 1; inset: auto 0 0; padding-bottom: clamp(2rem, 6vw, 4.5rem); color: #fff; pointer-events: none; }
 .intro a { pointer-events: auto; }
@@ -15,5 +18,5 @@
 @keyframes ring { 70% { box-shadow: 0 0 0 1.5rem rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
 @media (min-width: 64rem) {
   .control { justify-content: center; align-items: flex-end; padding: 0 12% 0 0; }
-  .frame button::after { background: linear-gradient(0deg, rgb(7 20 13 / 0.88), rgb(7 20 13 / 0.3) 55%, transparent); }
+  .cover::after { background: linear-gradient(0deg, rgb(7 20 13 / 0.88), rgb(7 20 13 / 0.3) 55%, transparent); }
 }

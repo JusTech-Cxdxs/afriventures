@@ -46,8 +46,10 @@ export type Brand = {
   id: string;
   name: string;
   picture: Picture;
-  /** A short silent film, shown only while it is on screen */
+  /** A short silent film, running only while it is on screen */
   film?: string;
+  /** A very wide film, shown in its own shape */
+  wide?: boolean;
   text: string;
   link: Link;
 };
@@ -145,7 +147,7 @@ export type SiteContent = {
   slider: SliderLabels;
   search: { open: string; title: string; label: string; none: string; close: string; hint: string };
   company: { name: string; tagline: string; groupLine: string; email: string; website: string; description: string };
-  film: { url: string; title: string; length: string; playLabel: string; poster: Picture };
+  film: { url: string; title: string; length: string; playLabel: string; closeLabel: string; poster: Picture };
   header: {
     about: Link;
     businesses: string;
@@ -177,7 +179,7 @@ export type SiteContent = {
     opening: {
       label: string;
       slides: Slide[];
-      controls: { slide: string; previous: string; next: string; pause: string; play: string };
+      controls: { slide: string; previous: string; next: string };
     };
     figures: { value: string; label: string }[];
     businesses: Band & { cards: Card[] };

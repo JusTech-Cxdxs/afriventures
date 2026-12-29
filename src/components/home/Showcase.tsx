@@ -1,12 +1,12 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { BrandFilm } from "@/components/page/BrandFilm";
+import { Loop } from "@/components/Loop";
 import type { Brand } from "@/content/types";
 import styles from "./Showcase.module.css";
 
-/** The vehicle brands: round tabs, one large picture or silent film, and a soft change between them. */
-export function Showcase({ brands, labels, label }: { brands: Brand[]; labels: { pause: string; play: string }; label: string }) {
+/** The vehicle brands: round tabs and one large silent film. When a film ends, the next brand comes. */
+export function Showcase({ brands, label }: { brands: Brand[]; label: string }) {
   const [at, setAt] = useState(0);
   const [seen, setSeen] = useState<number[]>([0]);
   const tabs = useRef<HTMLDivElement>(null);
@@ -60,9 +60,9 @@ export function Showcase({ brands, labels, label }: { brands: Brand[]; labels: {
         >
           {brands.map((b, i) =>
             seen.includes(i) ? (
-              <div key={b.id} className={styles.view} data-on={i === at || undefined}>
+              <div key={b.id} className={styles.view} data-on={i === at || undefined} data-wide={b.wide || undefined}>
                 <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 64rem) 60rem, 130vw" quality={90} />
-                {i === at && b.film ? <BrandFilm src={b.film} name={b.name} labels={labels} /> : null}
+                {i === at && b.film ? <Loop src={b.film} fit={b.wide ? "whole" : "cover"} onEnded={() => go(at + 1)} /> : null}
               </div>
             ) : null,
           )}

@@ -27,15 +27,16 @@ export const en: SiteContent = {
   },
   film: {
     url: "https://cozy-truffle-db6e9a.netlify.app/videos/corporate-film.mp4",
-    title: "Our corporate film",
+    title: "Our corporate video",
     length: "7 minutes",
-    playLabel: "Play the corporate film",
+    playLabel: "Play the corporate video",
+    closeLabel: "Close",
     poster: { src: "/images/film-poster.jpg", alt: "" },
   },
   brands: [
-    { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" }, film: "/brands/foton.mp4", text: "Pickups, minibuses and trucks. In 2016 a Foton Auman was the first vehicle off our assembly line in Isolo, Lagos.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
-    { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" }, text: "Light, medium and heavy trucks through Koncept Autocentre, assembled at the Isolo hub.", link: { label: "isuzu-nigeria.com", href: "https://isuzu-nigeria.com" } },
     { id: "soueast", name: "Soueast", picture: { src: "/brands/soueast.jpg", alt: "A green Soueast S09 SUV" }, film: "/brands/soueast.mp4", text: "The S05, S06, S07 and S09 SUVs, in Nigeria since April 2026. The S07 has been assembled in Isolo since 20 October 2026.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
+    { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" }, film: "/brands/foton.mp4", wide: true, text: "Pickups, minibuses and trucks. In 2016 a Foton Auman was the first vehicle off our assembly line in Isolo, Lagos.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
+    { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" }, film: "/brands/isuzu.mp4", text: "Light, medium and heavy trucks through Koncept Autocentre, assembled at the Isolo hub.", link: { label: "isuzu-nigeria.com", href: "https://isuzu-nigeria.com" } },
     { id: "baic", name: "BAIC", picture: { src: "/brands/baic.jpg", alt: "An orange BAIC B40 4x4" }, film: "/brands/baic.mp4", text: "SUVs and 4x4s, sold in Nigeria by Omni Auto, a sister company in the Kewalram Chanrai Group.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
     { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" }, film: "/brands/arcfox.mp4", text: "BAIC's electric brand, sold in Nigeria through Omni Auto.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
   ],
@@ -208,14 +209,14 @@ export const en: SiteContent = {
   home: {
     opening: {
       label: "Highlights",
-      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide", pause: "Pause", play: "Play" },
+      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },
       slides: [
         {
           eyebrow: "165+ years of heritage",
           title: "Building enterprises that touch lives across Africa",
           text: "Agriculture, mobility and other ventures, part of the Kewalram Chanrai Group.",
           cta: { label: "Explore our businesses", href: "#businesses" },
-          second: { label: "Watch our film", href: "#film" },
+          second: { label: "Watch our corporate video", href: "#film" },
           picture: { src: "/opening/poster-wide.jpg", alt: "A smiling colleague on a production floor", focus: "40% 30%" },
           phone: "/opening/poster-phone.jpg",
           place: "shift",

@@ -88,7 +88,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             <h2>{home.brands.title}</h2>
             <p>{home.brands.text}</p>
           </div>
-          <Showcase brands={brands} labels={slider} label={home.brands.title} />
+          <Showcase brands={brands} label={home.brands.title} />
         </div>
         <h3 className="visually-hidden">{home.brands.partnersTitle}</h3>
         <div className={styles.marquee}>

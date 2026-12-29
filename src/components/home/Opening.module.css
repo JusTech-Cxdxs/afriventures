@@ -5,8 +5,6 @@
 .picture, .film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .picture { object-position: var(--focus, 50% 50%); }
 .slide[data-on] .picture:not([data-whole]) { animation: zoom 7.5s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
-.film { opacity: 0; transition: opacity 1.2s ease; }
-.film[data-shown] { opacity: 1; }
 @keyframes zoom { from { transform: scale(1.05); } }
 
 /* Wide screens: shade from the left and from the foot; the right side of the picture stays bright. */
@@ -41,8 +39,6 @@
 .round:hover { background: rgb(255 255 255 / 0.24); }
 .round:active { transform: scale(0.93); }
 .opening :focus-visible { outline-color: #fff; }
-.bars { width: 0.65rem; height: 0.8rem; border-inline: 0.2rem solid #fff; }
-.play { margin-left: 0.2rem; border-block: 0.45rem solid transparent; border-left: 0.7rem solid #fff; }
 .prev, .next { width: 0.55rem; height: 0.55rem; border: solid #fff; border-width: 2px 0 0 2px; transform: translateX(2px) rotate(-45deg); }
 .next { transform: translateX(-2px) rotate(135deg); }
 
@@ -79,6 +75,5 @@
   .controls { margin-top: 1.25rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .pause { display: none; }
   .lines li[data-on] i { transform: none; }
 }

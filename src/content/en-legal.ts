@@ -19,7 +19,7 @@ export const legalPages: LegalPage[] = [
         ],
       },
       { title: "When you write to us", text: ["If you email us, we receive your email address and whatever you choose to tell us. We use it to answer you and to pass your message to the right team."] },
-      { title: "Films and other websites", text: ["Our corporate film is fetched from a separate server only when you press play. Links to our brand websites take you to sites with their own privacy terms."] },
+      { title: "Videos and other websites", text: ["Our corporate video is fetched from a separate server only when you press play. Links to our brand websites take you to sites with their own privacy terms."] },
       { title: "Your choices", text: ["You may ask what we hold about you, ask us to correct it or ask us to delete it. Write to africa@afriventures.com."] },
     ],
   },
