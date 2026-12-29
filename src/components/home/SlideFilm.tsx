@@ -12,6 +12,8 @@ type Props = {
   load: boolean;
   /** The opening is out of sight */
   away: boolean;
+  /** The moving picture is standing in for it on this showing */
+  stoodIn: boolean;
   onPlaying: (seconds: number) => void;
   onEnded: () => void;
   /** The phone would not start it (low power mode): the picture stays */
@@ -19,7 +21,7 @@ type Props = {
 };
 
 /** A slide's silent film, over its still picture: the lighter file first, played once each time. */
-export function SlideFilm({ film, upright, active, load, away, onPlaying, onEnded, onRefused }: Props) {
+export function SlideFilm({ film, upright, active, load, away, stoodIn, onPlaying, onEnded, onRefused }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [running, setRunning] = useState(false);
   const light = upright ? film.light?.phone : film.light?.wide;
@@ -46,24 +48,37 @@ export function SlideFilm({ film, upright, active, load, away, onPlaying, onEnde
 
   useEffect(() => {
     const el = video.current!;
-    if (!active || !load) return;
-    if (away) return el.pause();
-    if (!el.ended) play();
-    // A phone that refused is asked again at the visitor's first touch.
-    const again = () => el.paused && !el.ended && play();
-    window.addEventListener("touchend", again, { once: true });
-    window.addEventListener("click", again, { once: true });
-    return () => {
-      window.removeEventListener("touchend", again);
-      window.removeEventListener("click", again);
+    // React sets these as properties only: they belong in the page as well.
+    el.setAttribute("muted", "");
+    if (!load) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const touch = () => {
+      // What is already showing is not started again. The touch only frees the film for later.
+      if (!active || stoodIn) {
+        el.muted = true;
+        el.play().catch(() => {});
+        el.pause();
+      } else if (el.paused && !el.ended && !away) timer = setTimeout(play);
     };
-  }, [active, load, away, usual]);
+    window.addEventListener("touchend", touch, { once: true });
+    window.addEventListener("click", touch, { once: true });
+    if (active && !stoodIn) {
+      if (away) el.pause();
+      else if (!el.ended) play();
+    }
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("touchend", touch);
+      window.removeEventListener("click", touch);
+    };
+  }, [active, load, away, usual, stoodIn]);
 
   return (
     <video
       ref={video}
       className={styles.film}
       data-running={running || undefined}
+      autoPlay={active && !away && !stoodIn}
       muted
       playsInline
       preload={load ? "auto" : "none"}

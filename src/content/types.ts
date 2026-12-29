@@ -124,7 +124,13 @@ export type Slide = {
   /** A separate still for upright screens */
   phone?: string;
   /** `light` is the same film in a smaller format (HEVC), for browsers that can play it */
-  film?: { wide: string; phone: string; light?: { wide: string; phone: string } };
+  film?: {
+    wide: string;
+    phone: string;
+    light?: { wide: string; phone: string };
+    /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
+    moving?: { avif: string; webp: string; seconds: string };
+  };
 };
 
 export type Logo = { name: string; src: string; href: string; hidden: boolean };

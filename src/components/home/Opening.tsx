@@ -2,6 +2,7 @@
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { OPEN_FILM } from "./Film";
+import { Moving } from "./Moving";
 import { SlideFilm } from "./SlideFilm";
 import type { SiteContent, Slide } from "@/content/types";
 import styles from "./Opening.module.css";
@@ -47,7 +48,9 @@ export function Opening({ opening }: Props) {
   // Whether films may play at all: unknown until the browser has been asked.
   const [films, setFilms] = useState<boolean | null>(null);
   const [ready, setReady] = useState(false);
-  const [film, setFilm] = useState<{ turn: number; state: "playing" | "refused" | "ended"; seconds: number } | null>(null);
+  const [film, setFilm] = useState<{ turn: number; state: "playing" | "refused" | "moving" | "ended"; seconds: number } | null>(null);
+  // Slides whose film is shown as a moving picture, and the showing each one belongs to.
+  const [stood, setStood] = useState<Record<number, number>>({});
   const root = useRef<HTMLElement>(null);
   const touch = useRef<number | null>(null);
   const keyboard = useRef(false);
@@ -69,6 +72,8 @@ export function Opening({ opening }: Props) {
     // A picture once shown stays, so that the next one can fade in over it.
     setReach((r) => Math.max(r, at, to));
     setAt(to);
+    // The slide that is leaving keeps its moving picture while it fades; the one coming starts afresh.
+    setStood((s) => (to !== at && s[at] !== undefined ? { [at]: s[at] } : {}));
     setTurn((t) => t + 1);
   };
 
@@ -104,10 +109,12 @@ export function Opening({ opening }: Props) {
   const away = offscreen || hidden;
   const still = held || away;
   const now = film?.turn === turn ? film : null;
-  const hasFilm = films === true && Boolean(slides[at].film) && now?.state !== "refused";
+  // A refused film gives way to the moving picture on phones and other upright screens.
+  const standIn = upright && Boolean(slides[at].film?.moving);
+  const hasFilm = films === true && Boolean(slides[at].film) && (now?.state !== "refused" || standIn);
   // What the show is waiting for, and for how long at most.
-  const phase = !hasFilm ? "picture" : now ? now.state : "waiting";
-  const length = phase === "picture" ? STAY : phase === "waiting" ? WAIT : phase === "playing" ? now!.seconds * 1000 + 4000 : 0;
+  const phase = !hasFilm ? "picture" : !now || now.state === "refused" ? "waiting" : now.state;
+  const length = phase === "picture" ? STAY : phase === "waiting" ? WAIT : phase === "playing" ? now!.seconds * 1000 + 4000 : phase === "moving" ? now!.seconds * 1000 : 0;
 
   // A timer moves the show on (never an animation: a phone may have those switched off). Time already
   // spent is kept while the show is held.
@@ -167,9 +174,22 @@ export function Opening({ opening }: Props) {
                 // The first film follows the first picture; the next is fetched while the first is on show.
                 load={ready && (i === at || i <= reach || (at === 0 && i === 1 && film?.state === "playing"))}
                 away={away}
+                stoodIn={i === at && stood[i] === turn}
                 onPlaying={(seconds) => setFilm({ turn, state: "playing", seconds })}
                 onEnded={() => setFilm({ turn, state: "ended", seconds: 0 })}
-                onRefused={() => setFilm({ turn, state: "refused", seconds: 0 })}
+                onRefused={() => {
+                  if (now?.state === "moving") return;
+                  setFilm({ turn, state: "refused", seconds: 0 });
+                  if (standIn) setStood((all) => ({ ...all, [i]: turn }));
+                }}
+              />
+            ) : null}
+            {films && upright && s.film?.moving && stood[i] !== undefined ? (
+              <Moving
+                key={stood[i]}
+                avif={s.film.moving.avif}
+                webp={s.film.moving.webp}
+                onShown={() => stood[i] === turn && setFilm({ turn, state: "moving", seconds: Number(s.film!.moving!.seconds) || STAY / 1000 })}
               />
             ) : null}
           </div>
