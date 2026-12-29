@@ -4,7 +4,9 @@ import type { SiteContent } from "@/content/types";
 import { sendEnquiry } from "./send-enquiry";
 import styles from "./ContactForm.module.css";
 
-export function ContactForm({ teams, labels }: { teams: SiteContent["contactPage"]["teams"]; labels: SiteContent["contactPage"]["form"] }) {
+type Props = { teams: SiteContent["contactPage"]["teams"]; labels: SiteContent["contactPage"]["form"]; countries: string[] };
+
+export function ContactForm({ teams, labels, countries }: Props) {
   const [result, send, busy] = useActionState(sendEnquiry, null);
   const [team, setTeam] = useState("");
   // When the form appeared: a form filled in faster than a person can is a machine's.
@@ -52,6 +54,20 @@ export function ContactForm({ teams, labels }: { teams: SiteContent["contactPage
         <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
         <label>{labels.company}<input name="company" autoComplete="organization" maxLength={160} /></label>
       </div>
+      <label>
+        {labels.country}
+        <select name="country" defaultValue="">
+          <option value="">–</option>
+          {countries.map((c) => <option key={c}>{c}</option>)}
+          <option>{labels.otherCountry}</option>
+        </select>
+      </label>
+      {team === "careers" ? (
+        <label>
+          {labels.cv}
+          <input name="cv" type="file" accept=".pdf,.doc,.docx" />
+        </label>
+      ) : null}
       <label>{labels.message}<textarea name="message" required minLength={10} maxLength={4000} rows={6} /></label>
       <input type="hidden" name="shown" value={shown} />
       {/* Left empty by people; filled by machines. */}

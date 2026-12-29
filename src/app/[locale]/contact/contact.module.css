@@ -7,3 +7,33 @@
 .teams a { margin-top: auto; }
 @media (min-width: 40rem) { .teams { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 1rem; } }
 @media (min-width: 80rem) { .teams { grid-template-columns: repeat(5, 1fr); } }
+
+.reach { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+/* The form first; on a desktop it stands beside the team cards. */
+.layout { display: grid; gap: 2.5rem; align-items: start; }
+.layout > * { min-width: 0; }
+.offline { display: grid; gap: 1rem; justify-items: start; padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); }
+.offline h2 { font-size: 1.6rem; }
+.offline :global(.button) { max-width: 100%; overflow-wrap: anywhere; }
+@media (min-width: 64rem) {
+  .layout { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2rem; }
+  .layout .teams { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.offices { background: var(--pale); scroll-margin-top: 4rem; }
+.offices > div > ul { display: grid; gap: 1rem; margin-top: 1.75rem; list-style: none; }
+.offices > div > ul > li { min-width: 0; padding: 1.25rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+.offices h3 { margin-bottom: 0.5rem; }
+.offices ul ul { list-style: none; }
+.offices ul ul li { padding-top: 0.5rem; border-top: 1px solid var(--rule); line-height: 1.4; }
+.offices ul ul li + li { margin-top: 0.5rem; }
+.offices strong { display: block; font-weight: 600; color: var(--ink); }
+.offices a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); overflow-wrap: anywhere; }
+.offices p { margin-top: 0.5rem; font-size: 0.9rem; color: var(--muted); }
+@media (min-width: 40rem) { .offices > div > ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Nigeria has ten companies: it takes the first column to itself. */
+@media (min-width: 64rem) { .offices > div > ul { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; } .offices > div > ul > li:first-child { grid-row: span 4; } }
+@media (max-width: 29.99rem) {
+  .teams li { padding-inline: 0.85rem; }
+  .teams a { font-size: 0.85rem; white-space: nowrap; }
+}

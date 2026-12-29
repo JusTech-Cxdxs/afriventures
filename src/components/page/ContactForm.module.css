@@ -12,3 +12,6 @@
 :global([data-theme="dark"]) .error { color: #ffb4ab; }
 .done { max-width: 46rem; margin: 0 auto 2.5rem; padding: 2rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--card); font-size: 1.15rem; text-align: center; }
 @media (min-width: 40rem) { .two { grid-template-columns: 1fr 1fr; } }
+.form input[type="file"] { padding: 0.6rem; border-style: dashed; }
+.form { margin: 0; align-content: start; }
+.done { margin: 0; }
