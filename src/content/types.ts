@@ -239,6 +239,8 @@ export type SiteContent = {
     company: Link[];
     legal: Link[];
     top: string;
+    brandsTitle: string;
+    brands: { name: string; logo: string }[];
     line: string;
     copyright: string;
   };
@@ -251,7 +253,7 @@ export type SiteContent = {
     figures: { value: string; label: string }[];
     businesses: Band & { cards: Card[] };
     companies: Band & { link: Link; cards: (Omit<Card, "href">)[] };
-    brands: { title: string; text: string; partnersTitle: string; /** A logo, once added, replaces the name */ partners: { name: string; logo?: string }[] };
+    brands: { title: string; text: string; partnersTitle: string; /** logo: the name of the picture in public/logos. Only partners with a logo are shown. */ partners: { name: string; logo: string }[] };
     map: {
       title: string;
       text: string;

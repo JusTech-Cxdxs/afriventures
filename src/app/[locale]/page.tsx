@@ -1,3 +1,4 @@
+import { BrandLogo } from "@/components/BrandLogo";
 import Image from "next/image";
 import { NewsCards } from "@/components/NewsCards";
 import Link from "next/link";
@@ -98,7 +99,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {[0, 1].map((copy) => (
               <ul key={copy} aria-hidden={copy === 1}>
                 {home.brands.partners.map((p) => (
-                  <li key={p.name}>{p.logo ? <Image src={p.logo} alt={p.name} width={140} height={48} /> : p.name}</li>
+                  <li key={p.name}><BrandLogo id={p.logo} name={p.name} /></li>
                 ))}
               </ul>
             ))}

@@ -28,12 +28,12 @@ First compare this list with what is already on main. Skip anything already done
 - [x] Add the offices by country from material/CONTACTS.md: a tidy list with companies, email and address. Fill the footer and contact details from the same file, so nothing is empty.
 
 ## 5. Footer
-- [ ] Equal columns: six links each. Businesses: the five businesses and "Vehicle Brands". Company: Home, About, ESG, News & Insights, Careers, Contact.
-- [ ] Add the row of brand logos, as on kewalramnigeria.
+- [x] Equal columns: six links each. Businesses: the five businesses and "Vehicle Brands". Company: Home, About, ESG, News & Insights, Careers, Contact.
+- [x] Add the row of brand logos, as on kewalramnigeria.
 
 ## 6. Partner logos
-- [ ] The moving line uses real logos with no background, all at the same visual height. Ready in material/logos: Soueast, Isuzu, Foton, BAIC, Arcfox, Mitsubishi, Bridgestone, Firestone, Bosch. In dark mode, dark logos must stay visible.
-- [ ] Mahindra, CFAO, Sinotruk, Tata and Hero: the owner will supply them. Until then leave these five out of the logo line. Do not mix logos and words.
+- [x] The moving line uses real logos with no background, all at the same visual height. Ready in material/logos: Soueast, Isuzu, Foton, BAIC, Arcfox, Mitsubishi, Bridgestone, Firestone, Bosch. In dark mode, dark logos must stay visible.
+- [x] Mahindra, CFAO, Sinotruk, Tata and Hero: the owner will supply them. Until then leave these five out of the logo line. Do not mix logos and words.
 
 ## 7. Pictures and cards
 - [ ] Arcfox: use the new picture in material/brands/arcfox.jpg. It shows the same car as the film.
