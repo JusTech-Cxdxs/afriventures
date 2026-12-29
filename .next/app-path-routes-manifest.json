@@ -1,0 +1,7 @@
+{
+  "/[locale]/[...rest]/page": "/[locale]/[...rest]",
+  "/[locale]/page": "/[locale]",
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/icon.png/route": "/icon.png"
+}
