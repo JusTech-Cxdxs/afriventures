@@ -1,6 +1,6 @@
 # Afri Ventures website: design
 
-Status: waiting for approval. No code is written until this is approved.
+Status: approved. The home page, header, menu and footer are built first. The admin, forms and email follow after the home page is approved.
 
 The site presents one pan-African group: agriculture, mobility and other ventures, its people and its impact. It is not a product catalogue. Within five seconds a visitor should know who the group is, what it does and where.
 
@@ -21,12 +21,12 @@ The draft's order and wording are kept. New sections are marked **+**.
 | | Section | What the visitor sees |
 |---|---|---|
 | 0 | Header | Group strip, logo, About, Our Businesses, ESG, Careers, search, language switch (once a second language exists), Contact us. On phones: logo, search, menu. |
-| 1 | Hero | "165+ Years of Heritage", the draft heading and text, "Explore our businesses", "Watch our corporate video", one large real photograph with a short caption. Three plain links to the three businesses sit at the foot of the first screen. The other hero photos can be tapped through; nothing moves by itself. |
+| 1 | Hero | "165+ Years of Heritage", the draft heading and text, "Explore our businesses", "Watch our corporate video", and one large real photograph: the smiling colleague in the laboratory. It sits beside the words on a wide screen and above them on a phone, never stretched past the size at which it is sharp. Three plain links to the three businesses follow. Nothing moves by itself. |
 | 2 | Figures | 165, 21+, 2,600+, 20+, counting up once. No country names beside 20+. |
-| 3 | Our businesses | The draft text, then three large alternating picture-and-text blocks, each listing its parts as links. |
-| 4 | Where we work **+** | A drawn map. Tap a country to see what the group does there. A plain list does the same on phones and for screen readers. |
+| 3 | Our businesses | The draft text, then three large alternating picture-and-text blocks, each listing its parts as links. A quiet line, "Our partners and brands", names them in text. No logos until the client gives permission. |
+| 4 | Where we work **+** | A drawn map. **The memorable moment:** when it comes into view it draws itself outward from Nigeria to the other countries, once. With reduced motion it shows complete. Choose a country, on the map or in the list, to see what the group does there. |
 | 5 | Heritage and film | "Over 165 Years of Innovation. A Future of Opportunity.", the draft text, the film (loads only on play), "Read our story". |
-| 6 | ESG and impact | Environment, Social, Governance, led by one proven figure: 1.7 million people served by the two hospitals. |
+| 6 | ESG and impact | Environment, Social, Governance, led by one proven figure: over 1.7 million people served by the group's primary healthcare centres, including the two hospitals. |
 | 7 | News **+** | The latest three articles. Absent until the first one is published. |
 | 8 | Work with us **+** | Five routes: customer or distributor, farmer or supplier, partner, job seeker, journalist. Each opens the contact form already set to the right team. |
 | 9 | Careers | "Build your career with us", a staff photograph, send your CV. |
@@ -58,18 +58,21 @@ The draft's order and wording are kept. New sections are marked **+**.
 
 **Map.** Our own drawing made from public-domain country outlines, built into the page as a small vector file. No map service, no tracking. Each country's text and whether it shows are edited in the admin.
 
-| Country | What the approved content says |
-|---|---|
-| Nigeria | Fertilizer blending and agrochemical plant (Sagamu), oil mills (Zaria, Yola), sesame processing, showrooms, medicines, hospitals, Mitsubishi joint venture |
-| Cameroon | Fertilizer blending (Douala), showrooms |
-| Côte d'Ivoire | Cashew processing (Yamoussoukro) |
-| Mozambique | Sesame processing |
-| India, Vietnam | New cashew facilities |
-| UAE (GCC) | Market; Hero motorcycles across the GCC |
-| Isle of Man | Captive insurance company |
-| Ghana, Kenya, Tanzania, Malawi, South Africa, China | On the film's map only. **No activity is stated; to be confirmed.** |
+The film's map labels countries as origins or markets. Where nothing more is known, the site shows that label and nothing else.
 
-**Search.** A search button on every page. It looks through published pages and news, in the visitor's language, and works from a small index that loads only when search is opened.
+| Country | Label | What else the approved content says |
+|---|---|---|
+| Nigeria | Origin | Fertilizer blending and agrochemical plant (Sagamu), oil mills (Zaria, Yola), sesame processing, showrooms, medicines, primary healthcare, Mitsubishi joint venture |
+| Cameroon | Origin | Fertilizer blending (Douala), showrooms |
+| Côte d'Ivoire | Origin | Cashew processing (Yamoussoukro) |
+| Mozambique | Origin | Sesame processing |
+| Ghana, Kenya, Tanzania, Malawi, South Africa | Origin | Nothing until the client confirms |
+| India, Vietnam | Market | New cashew facilities |
+| United Arab Emirates | Market | Hero motorcycles across the GCC region |
+| China | Market | Nothing until the client confirms |
+| Isle of Man | Captive insurance | A group-owned insurance company |
+
+**Search** (built with the other pages). A search button on every page. It looks through published pages and news, in the visitor's language, and works from a small index that loads only when search is opened.
 
 **Languages.** English is written first. After approval, French and Portuguese text is drafted, then a person ticks "checked" for each page in the admin. The layout is built so Arabic (right to left) can be added later. The assistant answers in the visitor's language.
 
@@ -81,7 +84,7 @@ The draft's order and wording are kept. New sections are marked **+**.
 
 ## 6. Needed from the client
 
-1. Confirm the figures 20+, 21+ and 2,600+, and what the group does in the six countries above.
+1. Confirm the figures 20+, 21+ and 2,600+, and what the group does in Ghana, Kenya, Tanzania, Malawi, South Africa and China.
 2. Phone number, head office address, the exact name of the Abuja eye hospital.
 3. Text for items with no facts yet, such as Cocoa, Pulses, Coffee Beans, Farm Implements and Multigrain Processing.
 4. Original high-resolution photographs. The film frames are real but soft at full width.
