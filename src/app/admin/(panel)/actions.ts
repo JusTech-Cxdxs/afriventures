@@ -36,7 +36,7 @@ export async function saveContacts(_: Result, data: FormData): Promise<Result> {
   const fallback = field(data, "fallback");
   if (!isEmail(fallback)) return { error: "The fallback address is needed: it receives anything without its own address." };
   const list: Record<string, { email: string; phone: string; address: string }> = {};
-  for (const { id, who } of teams()) {
+  for (const { id, who } of await teams()) {
     const email = field(data, `${id}.email`);
     if (email && !isEmail(email)) return { error: `The email for ${who} is not an address.` };
     list[id] = { email, phone: field(data, `${id}.phone`), address: field(data, `${id}.address`) };

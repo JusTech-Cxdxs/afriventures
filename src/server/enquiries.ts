@@ -8,7 +8,7 @@ export type Enquiry = { team: string; name: string; email: string; phone: string
 /** Saved first, then sent: an enquiry is never lost because an email failed. */
 export async function receive(e: Enquiry) {
   const [{ id }] = await query<{ id: number }>("insert into enquiries (team, name, email, phone, company, message) values ($1, $2, $3, $4, $5, $6) returning id", [e.team, e.name, e.email, e.phone, e.company, e.message]);
-  const who = teams().find((t) => t.id === e.team)!.who;
+  const who = (await teams()).find((t) => t.id === e.team)!.who;
   try {
     const list = await contacts();
     await send({

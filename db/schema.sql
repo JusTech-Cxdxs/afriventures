@@ -62,3 +62,37 @@ create table if not exists activity (
   user_id integer references users on delete set null,
   action text not null
 );
+
+-- Words and pictures changed in the admin. A section not listed here shows what came with the site.
+create table if not exists content (
+  section text primary key,
+  draft jsonb,
+  live jsonb
+);
+-- What each publish replaced, so that it can be undone. An empty value means "as it came with the site".
+create table if not exists content_history (
+  id serial primary key,
+  section text not null,
+  value jsonb,
+  user_id integer references users on delete set null,
+  at timestamptz not null default now()
+);
+
+create table if not exists files (
+  id text primary key,
+  name text not null,
+  type text not null,
+  bytes bytea not null,
+  created_at timestamptz not null default now()
+);
+
+-- Visits of people who accepted: counted, never tied to a person.
+create table if not exists visits (
+  day date not null default current_date,
+  page text not null,
+  country text not null,
+  device text not null,
+  source text not null,
+  total integer not null default 1,
+  primary key (day, page, country, device, source)
+);

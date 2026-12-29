@@ -14,7 +14,7 @@ import styles from "./home.module.css";
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { news, home, film, brands, slider } = getContent((await params).locale);
+  const { news, home, film, brands, slider } = await getContent((await params).locale);
   const { opening, businesses, companies, map, impact, join } = home;
 
   return (

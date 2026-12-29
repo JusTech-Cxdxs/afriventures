@@ -16,7 +16,7 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
     <>
       <h1>{e.name}</h1>
       <div className="card">
-        <p className="muted">{teams().find((t) => t.id === e.team)?.who} · {e.created_at.toLocaleString("en-GB")}</p>
+        <p className="muted">{(await teams()).find((t) => t.id === e.team)?.who} · {e.created_at.toLocaleString("en-GB")}</p>
         <p><a href={`mailto:${e.email}`}>{e.email}</a>{e.phone ? ` · ${e.phone}` : ""}{e.company ? ` · ${e.company}` : ""}</p>
         <p style={{ whiteSpace: "pre-wrap" }}>{e.message}</p>
       </div>

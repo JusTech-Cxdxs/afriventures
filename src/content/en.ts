@@ -57,6 +57,8 @@ export const en: SiteContent = {
   contactPage,
   legalPages,
   news,
+  // Added by the client in the admin. While empty, nothing is shown.
+  jobs: { title: "Current openings", closing: "Closes", apply: "Apply", openings: [] },
   theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
   language: { label: "Language", note: "Translated by Google. Some words may be imperfect." },
   cookies: {

@@ -1,4 +1,6 @@
+import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
+import { draftMode } from "next/headers";
 import { CookieNotice } from "@/components/Cookies";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -12,13 +14,14 @@ import "../globals.css";
 
 type Props = { params: Promise<{ locale: string }> };
 
-export const dynamicParams = false;
+// Published changes appear within a minute, also after a restart.
+export const revalidate = 60;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { company } = getContent((await params).locale);
+  const { company } = await getContent((await params).locale);
   return {
     metadataBase: new URL(siteUrl()),
     title: { default: `${company.name}: ${company.tagline}`, template: `%s | ${company.name}` },
@@ -30,7 +33,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function Layout({ children, params }: Props & { children: React.ReactNode }) {
   const { locale } = await params;
-  const content = getContent(locale);
+  if (!locales.some((l) => l === locale)) notFound();
+  const content = await getContent(locale);
   return (
     <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
@@ -53,6 +57,11 @@ export default async function Layout({ children, params }: Props & { children: R
         <Footer company={content.company} footer={content.footer} cookieLabel={content.cookies.settings} />
         <CookieNotice cookies={content.cookies} />
         <Reveal />
+        {(await draftMode()).isEnabled ? (
+          <p className="preview">
+            Preview of unpublished changes <a href="/admin/preview">Leave preview</a>
+          </p>
+        ) : null}
       </body>
     </html>
   );

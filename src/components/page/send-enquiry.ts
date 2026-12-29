@@ -11,7 +11,7 @@ export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
   // A machine is told all is well, and nothing is kept.
   if (field("website", 100) || !shown || Date.now() - shown < 3000) return { ok: true };
   const e = { team: field("team", 40), name: field("name", 120).replace(/[\r\n]+/g, " "), email: field("email", 200), phone: field("phone", 40), company: field("company", 160), message: field("message", 4000) };
-  if (!teams().some((t) => t.id === e.team) || !e.name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(e.email) || e.message.length < 10) return { error: "check" };
+  if (!(await teams()).some((t) => t.id === e.team) || !e.name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(e.email) || e.message.length < 10) return { error: "check" };
   try {
     if (!(await allow("enquiry", await visitor(), 5, 60))) return { error: "busy" };
     await receive(e);
