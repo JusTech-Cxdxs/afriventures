@@ -7,7 +7,7 @@ const updated = "Last updated December 2026";
 export const legalPages: LegalPage[] = [
   {
     slug: "privacy",
-    title: "Privacy",
+    title: "Privacy notice",
     description: "How this website treats information about its visitors.",
     updated,
     sections: [
@@ -25,7 +25,7 @@ export const legalPages: LegalPage[] = [
   },
   {
     slug: "cookies",
-    title: "Cookies",
+    title: "Cookie notice",
     description: "What this website keeps on your device, and how to change your choice.",
     updated,
     sections: [
