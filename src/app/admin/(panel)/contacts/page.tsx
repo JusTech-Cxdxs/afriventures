@@ -14,7 +14,7 @@ export default async function Contacts() {
       <p>Where each kind of enquiry is sent, and the details of each team. Anything left empty uses the fallback address.</p>
       <ActionForm action={saveContacts} submit="Save">
         <label>Fallback address<input name="fallback" type="email" defaultValue={list.fallback} required /></label>
-        {teams().map((t) => (
+        {(await teams()).map((t) => (
           <fieldset key={t.id} className="card">
             <legend><strong>{t.who}</strong></legend>
             <div className="row">

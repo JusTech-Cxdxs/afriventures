@@ -8,12 +8,12 @@ import { getContent } from "@/content";
 type Props = { params: Promise<{ locale: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { news } = getContent((await params).locale);
+  const { news } = await getContent((await params).locale);
   return { title: news.title, description: news.description };
 }
 
 export default async function News({ params }: Props) {
-  const { news, header } = getContent((await params).locale);
+  const { news, header } = await getContent((await params).locale);
   // There is no News page until there is something to report.
   if (!news.articles.length) notFound();
   return (

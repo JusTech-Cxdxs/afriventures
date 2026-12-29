@@ -10,7 +10,7 @@ export default async function Enquiries({ searchParams }: { searchParams: Promis
     "select id, created_at, team, name, status, delivered from enquiries where ($1 = '' and status <> 'spam') or status = $1 order by id desc limit 200",
     [status],
   );
-  const who = new Map(teams().map((t) => [t.id, t.who]));
+  const who = new Map((await teams()).map((t) => [t.id, t.who]));
   return (
     <>
       <h1>Enquiries</h1>

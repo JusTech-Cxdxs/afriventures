@@ -12,7 +12,7 @@ export async function GET(request: Request) {
   const rows = await query<{ id: number; team: string; name: string }>("select id, team, name from enquiries where status = 'new' and reminded_at is null and created_at < now() - interval '2 days'");
   const list = await contacts();
   let sent = 0;
-  for (const team of teams()) {
+  for (const team of await teams()) {
     const waiting = rows.filter((r) => r.team === team.id);
     if (!waiting.length) continue;
     try {

@@ -150,6 +150,14 @@ export type SiteContent = {
     };
   };
   legalPages: LegalPage[];
+  /** Openings shown on the Careers page until their closing date. */
+  jobs: {
+    title: string;
+    /** Shown before the closing date */
+    closing: string;
+    apply: string;
+    openings: { title: string; location: string; text: string; closes: string }[];
+  };
   news: {
     title: string;
     description: string;

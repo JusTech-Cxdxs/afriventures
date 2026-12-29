@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { getContent } from "@/content";
 
-export default function NotFound() {
-  const { notFound } = getContent("en");
+export default async function NotFound() {
+  const { notFound } = await getContent("en");
   return (
     <div className="wrap section">
       <h1>{notFound.title}</h1>

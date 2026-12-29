@@ -5,19 +5,20 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import { NewsCards } from "@/components/NewsCards";
 import styles from "@/components/page/Article.module.css";
 import { PageHero } from "@/components/page/PageHero";
-import { getContent } from "@/content";
+import { builtIn, getContent } from "@/content";
 
 type Props = { params: Promise<{ locale: string; article: string }> };
 
 async function find({ params }: Props) {
   const { locale, article } = await params;
-  const { news, header } = getContent(locale);
+  const { news, header } = await getContent(locale);
   const found = news.articles.find((a) => a.slug === article);
   if (!found) notFound();
   return { news, header, article: found };
 }
 
-export const generateStaticParams = () => getContent("en").news.articles.map((a) => ({ article: a.slug }));
+// Articles added in the admin after the site was built are made on their first visit.
+export const generateStaticParams = () => builtIn("en").news.articles.map((a) => ({ article: a.slug }));
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { article } = await find(props);

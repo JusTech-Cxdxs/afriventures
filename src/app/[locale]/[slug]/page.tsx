@@ -3,11 +3,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Jobs } from "@/components/page/Jobs";
 import { LegalArticle } from "@/components/page/LegalArticle";
 import { PageHero } from "@/components/page/PageHero";
 import { ContentSection } from "@/components/page/Sections";
 import { Gallery } from "@/components/slider/Gallery";
-import { getContent } from "@/content";
+import { builtIn, getContent } from "@/content";
 import type { ContentPage } from "@/content/types";
 import styles from "./slug.module.css";
 
@@ -15,7 +16,7 @@ type Props = { params: Promise<{ locale: string; slug: string }> };
 
 async function find({ params }: Props) {
   const { locale, slug } = await params;
-  const content = getContent(locale);
+  const content = await getContent(locale);
   const page = [...content.businessPages, ...content.companyPages].find((p) => p.slug === slug);
   const legal = content.legalPages.find((p) => p.slug === slug);
   if (!page && !legal) notFound();
@@ -23,7 +24,7 @@ async function find({ params }: Props) {
 }
 
 export const generateStaticParams = () => {
-  const { businessPages, companyPages, legalPages } = getContent("en");
+  const { businessPages, companyPages, legalPages } = builtIn("en");
   return [...businessPages, ...companyPages, ...legalPages].map((p) => ({ slug: p.slug }));
 };
 
@@ -86,6 +87,8 @@ export default async function Page(props: Props) {
       ))}
 
       {business ? <Gallery title={labels.gallery} pictures={photographs(page)} labels={content.slider} /> : null}
+
+      {page.slug === "careers" ? <Jobs jobs={content.jobs} /> : null}
 
       {page.where ? (
         <section className={`section ${styles.where}`}>
