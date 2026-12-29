@@ -1,4 +1,5 @@
 "use client";
+import { LoadingLeaf } from "@/components/loading/Leaf";
 import { startTransition, useActionState, useEffect, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { sendEnquiry } from "./send-enquiry";
@@ -76,7 +77,7 @@ export function ContactForm({ teams, labels, countries }: Props) {
         {labels.privacy} <a href="/privacy">{labels.privacyLink}</a>
       </p>
       {result?.error ? <p className={styles.error} role="alert">{labels.errors[result.error]}</p> : null}
-      <button type="submit" className="button" disabled={busy}>{busy ? labels.sending : labels.send}</button>
+      <button type="submit" className="button" disabled={busy}>{busy ? <LoadingLeaf label={labels.sending} /> : labels.send}</button>
     </form>
   );
 }

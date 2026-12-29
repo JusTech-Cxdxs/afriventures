@@ -1,4 +1,5 @@
 "use client";
+import { LoadingLeaf } from "./loading/Leaf";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -158,7 +159,9 @@ export function Search({ labels, index }: { labels: SiteContent["search"]; index
                   {labels.contact.label}
                 </Link>
               </>
-            ) : null}
+            ) : (
+              <LoadingLeaf />
+            )}
           </div>
         </div>
       </dialog>

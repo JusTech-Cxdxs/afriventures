@@ -52,3 +52,5 @@ body.admin { background: var(--pale); font-size: 0.98rem; }
 .admin th { font-weight: 500; text-align: left; overflow-wrap: anywhere; }
 .admin td { text-align: right; }
 .admin th, .admin td { padding: 0.35rem 0.75rem; border-bottom: 1px solid var(--rule); }
+
+.credit { margin-top: 2rem; text-align: center; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }

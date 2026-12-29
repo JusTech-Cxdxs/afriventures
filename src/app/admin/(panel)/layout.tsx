@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { redirect } from "next/navigation";
 import { Nav } from "@/components/admin/Nav";
+import { credit } from "@/server/credit";
 import { requireUser } from "@/server/auth";
 import { hasDatabase } from "@/server/db";
 import { leave } from "./actions";
@@ -22,7 +23,10 @@ export default async function Layout({ children }: { children: React.ReactNode }
           <button type="submit">Sign out ({user.name})</button>
         </form>
       </div>
-      <main className="page">{children}</main>
+      <main className="page">
+        {children}
+        {credit() ? <p className="credit">{credit()}</p> : null}
+      </main>
     </div>
   );
 }

@@ -62,13 +62,13 @@ Every brand and mark seen in the corporate video is now in material/logos, as PN
 - [x] The country names on the map (China, India, Kenya, Nigeria and the rest) are buttons, just like the country shapes and points. Tapping a name does the same: a bright light runs to it, its card comes forward and the right group tab opens. Tap area at least 44 px, a hand pointer and a soft highlight on a computer, and usable with the keyboard.
 
 ## 11. Loading screen
-- [ ] Public site: study BrandLoader on chanrainigeria and make a more beautiful one for Afri Ventures. The leaf draws itself from the bottom upwards in green, the name "Afri Ventures" appears, then "Touching Lives Across Africa", over a very faint turning globe like the one in material/brand/film-poster.jpg, with a soft shine across the logo. Greens only, designed for light and dark.
-- [ ] Shown on the first visit of a session. It leaves as soon as the page is ready: at most about 1.5 seconds, never holding back a page that is ready. The opening film begins loading behind it, so that the film is already playing when it lifts.
-- [ ] Moving between pages: no full screen. A thin green line at the top at once, and if a page takes longer than about half a second, the small leaf with a soft pulse. The same small leaf wherever something is loading (forms, search, news, pictures).
-- [ ] The public site shows only the Afri Ventures name and logo.
-- [ ] There are three different loading effects: the welcome above (first visit only), the thin line and small leaf (moving between pages), and the admin's own.
-- [ ] Admin (sign-in, loading and footer only): the hexagon with turning rings and a soft green glow, as in src/components/ejo/EjoLoader.tsx on chanrainigeria, written again cleanly here with CSS only and no extra package, and a small line "Powered by EJO 100". The words come from a server setting, so that they can be changed or removed. This is the only place where that name may appear.
-- [ ] With reduced motion on: a still logo, briefly.
+- [x] Public site: study BrandLoader on chanrainigeria and make a more beautiful one for Afri Ventures. The leaf draws itself from the bottom upwards in green, the name "Afri Ventures" appears, then "Touching Lives Across Africa", over a very faint turning globe like the one in material/brand/film-poster.jpg, with a soft shine across the logo. Greens only, designed for light and dark.
+- [x] Shown on the first visit of a session. It leaves as soon as the page is ready: at most about 1.5 seconds, never holding back a page that is ready. The opening film begins loading behind it, so that the film is already playing when it lifts.
+- [x] Moving between pages: no full screen. A thin green line at the top at once, and if a page takes longer than about half a second, the small leaf with a soft pulse. The same small leaf wherever something is loading (forms, search, news, pictures).
+- [x] The public site shows only the Afri Ventures name and logo.
+- [x] There are three different loading effects: the welcome above (first visit only), the thin line and small leaf (moving between pages), and the admin's own.
+- [x] Admin (sign-in, loading and footer only): the hexagon with turning rings and a soft green glow, as in src/components/ejo/EjoLoader.tsx on chanrainigeria, written again cleanly here with CSS only and no extra package, and a small line "Powered by EJO 100". The words come from a server setting, so that they can be changed or removed. This is the only place where that name may appear.
+- [x] With reduced motion on: a still logo, briefly.
 
 ## 12. Finish
 - [ ] Open every page on a phone, a tablet and a desktop. On each one, open the picture viewer, move every slider, and check that captions, titles and text share one left line.

@@ -118,3 +118,8 @@ body { top: 0 !important; }
 /* Shown only to a signed-in person previewing a draft. */
 .preview { position: fixed; z-index: 90; inset: auto 0 0 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 1rem; padding: 0.5rem 1rem; background: #a7e3bc; color: #0b2416; font-weight: 700; }
 .preview a { display: inline-flex; align-items: center; min-height: 2.75rem; color: inherit; }
+
+/* A picture still on its way shows the small leaf behind it. */
+.waits { isolation: isolate; }
+.waits::before { content: ""; position: absolute; z-index: -1; inset: 0; margin: auto; width: 1.6rem; height: 2rem; background: #2fbf5b; mask: url(/brand/leaf.svg) center / contain no-repeat; animation: waits 0.9s ease-in-out infinite alternate; }
+@keyframes waits { from { opacity: 0.25; } to { opacity: 0.8; } }

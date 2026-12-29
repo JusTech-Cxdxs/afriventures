@@ -11,7 +11,7 @@ export function NewsCards({ news, level }: { news: SiteContent["news"]; level: "
       {news.articles.map((a) => (
         <li key={a.slug} data-reveal>
           <Link href={`/news/${a.slug}`} className={styles.card}>
-            <span className={styles.picture}>
+            <span className={`waits ${styles.picture}`}>
               <Image src={a.picture.src} alt={a.picture.alt} fill sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 50vw, 100vw" quality={85} style={{ objectPosition: a.picture.focus }} />
             </span>
             <span className={styles.meta}>
