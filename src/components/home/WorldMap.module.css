@@ -101,3 +101,10 @@
   .names span[data-side][data-top] { translate: -0.5rem 0.6rem; }
   .dot { stroke-width: 3; }
 }
+
+/* As every row of cards on phones: one whole card at the margin, a little of the next. */
+@media (max-width: 47.99rem) {
+  .cards { --card: min(100vw - 2 * var(--gutter) - 2rem, 20rem); gap: var(--edge); }
+  .cards > li { flex-basis: var(--card); }
+  .cards::after { content: ""; flex: 0 0 max(0px, 100vw - var(--card) - 3 * var(--edge)); }
+}

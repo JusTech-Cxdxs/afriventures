@@ -51,7 +51,7 @@ export const en: SiteContent = {
     { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" }, film: "/brands/foton.mp4", wide: true, text: "Pickups, minibuses and trucks. In 2016 a Foton Auman was the first vehicle off our assembly line in Isolo, Lagos.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
     { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" }, film: "/brands/isuzu.mp4", text: "Light, medium and heavy trucks through Koncept Autocentre, assembled at the Isolo hub.", link: { label: "isuzu-nigeria.com", href: "https://isuzu-nigeria.com" } },
     { id: "baic", name: "BAIC", picture: { src: "/brands/baic.jpg", alt: "An orange BAIC B40 4x4" }, film: "/brands/baic.mp4", text: "SUVs and 4x4s, sold in Nigeria by Omni Auto, a sister company in the Kewalram Chanrai Group.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
-    { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" }, film: "/brands/arcfox.mp4", text: "BAIC's electric brand, sold in Nigeria through Omni Auto.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
+    { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A dark grey Arcfox T5 electric SUV" }, film: "/brands/arcfox.mp4", text: "BAIC's electric brand, sold in Nigeria through Omni Auto.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
   ],
   businessPages,
   companyPages,

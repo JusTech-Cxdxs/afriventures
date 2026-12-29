@@ -60,3 +60,10 @@
 /* Edge-to-edge pictures keep square corners. */
 .wide .frame { border-radius: 0; }
 @media (min-width: 60rem) { .wide .slide { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); } .wide .frame { border-radius: var(--radius); } }
+
+/* A row of cards on a phone runs to the screen's edges and leaves room for its shadows. */
+@media (max-width: 47.99rem) {
+  .cards > .track { --card: min(100vw - 2 * var(--gutter) - 2rem, 23rem); gap: var(--gutter); margin-inline: calc(-1 * var(--gutter)); padding: 0.4rem var(--gutter) 1.5rem; scroll-padding-inline: var(--gutter); }
+  .cards > .track > .slide { flex-basis: var(--card); }
+  .cards > .track::after { content: ""; flex: 0 0 max(0px, 100vw - var(--card) - 3 * var(--gutter)); }
+}
