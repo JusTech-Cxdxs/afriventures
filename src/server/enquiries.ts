@@ -1,8 +1,10 @@
 import "server-only";
 import { CV_MOST } from "@/lib/cv";
+import { fill, letter } from "@/lib/letter";
+import { siteUrl } from "@/lib/site-url";
 import { query } from "./db";
 import { send } from "./mail";
-import { reply, teamAddress, teams } from "./settings";
+import { teamAddress, teams, template } from "./settings";
 
 export type Enquiry = { team: string; kind: string; business: string; position: string; chat?: string; name: string; email: string; phone: string; company: string; country: string; message: string };
 export type Cv = { name: string; bytes: Buffer } | null;
@@ -15,26 +17,29 @@ export function checkCv(name: string, b: Buffer): boolean {
   return b.toString("ascii", 0, 2) === "PK" && b.includes("word/document.xml") && /\.docx$/i.test(name);
 }
 
-/** Saved first, then sent: an enquiry is never lost because an email failed. */
+/** Saved first, then sent: an enquiry is never lost because an email failed. Returns its number. */
 export async function receive(e: Enquiry, cv: Cv): Promise<number> {
   const [{ id }] = await query<{ id: number }>(
     "insert into enquiries (team, name, email, phone, company, country, message, cv, cv_name, kind, business, position, chat) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) returning id",
     [e.team, e.name, e.email, e.phone, e.company, e.country, e.message, cv?.bytes ?? null, cv?.name ?? "", e.kind, e.business, e.position, e.chat ?? ""],
   );
-  const who = (await teams()).find((t) => t.id === e.team)!.who;
+  const site = siteUrl().toString().replace(/\/$/, "");
+  const who = (await teams()).find((t) => t.id === e.team)?.who ?? e.team;
+  const details = [["Name", e.name], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country], ["Position", e.position]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const values = { name: e.name, team: who, number: String(id), details, message: e.message, link: `${site}/admin/enquiries/${id}` };
+  const mail = async (name: "notice" | "reply", to: string, extra: object) => {
+    const t = await template(name);
+    const text = fill(t.text, values);
+    await send({ to, subject: fill(t.subject, values).replace(/[\r\n]+/g, " "), text, html: letter(text, site), ...extra }, id);
+  };
   try {
-    const to = await teamAddress(e.team);
-    if (!to) throw new Error("no test address is set yet");
-    const details = [["Name", e.name], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`);
-    await send({ to, replyTo: e.email, subject: `Website enquiry ${id}: ${who}`, text: `${details.join("\n")}\n\n${e.message}`, attachments: cv ? [{ filename: cv.name, content: cv.bytes }] : undefined });
+    await mail("notice", await teamAddress(e.team), { replyTo: e.email, attachments: cv ? [{ filename: cv.name, content: cv.bytes }] : undefined });
     await query("update enquiries set delivered = true where id = $1", [id]);
   } catch (error) {
     console.error(`Enquiry ${id} is saved but was not emailed:`, (error as Error).message);
   }
   try {
-    const auto = await reply();
-    const fill = (s: string) => s.replaceAll("{name}", e.name).replaceAll("{team}", who);
-    await send({ to: e.email, subject: fill(auto.subject), text: fill(auto.text) });
+    await mail("reply", e.email, {});
   } catch {
     // The visitor still sees that the message was received.
   }

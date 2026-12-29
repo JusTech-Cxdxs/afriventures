@@ -165,3 +165,6 @@ create table if not exists mail_log (
   enquiry_id integer references enquiries on delete cascade,
   error text not null default ''
 );
+
+-- One row for each piece.
+create unique index if not exists file_parts_one on file_parts (file_id, part);

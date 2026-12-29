@@ -2,19 +2,23 @@ import "server-only";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { cache } from "react";
+import { type Area, can, type Role } from "@/lib/roles";
 import { query } from "./db";
 import { fingerprint, newToken } from "./secret";
 
 const COOKIE = "av_session";
 const HOURS = 12;
 
-export type User = { id: number; name: string; email: string; role: "admin" | "editor"; team: string };
+export type User = { id: number; name: string; email: string; role: Role; team: string };
 
-export async function signIn(userId: number) {
+/** `pending`: the password was right, and the code from the authenticator app is still to come. */
+export async function signIn(userId: number, pending = false) {
   const token = newToken();
+  const minutes = pending ? 10 : HOURS * 60;
   await query("delete from sessions where expires_at < now()");
-  await query("insert into sessions (token, user_id, expires_at) values ($1, $2, now() + make_interval(hours => $3))", [fingerprint(token), userId, HOURS]);
-  (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.SITE_URL?.startsWith("https:") ?? false, path: "/", maxAge: HOURS * 3600 });
+  await query("insert into sessions (token, user_id, expires_at, pending) values ($1, $2, now() + make_interval(mins => $3), $4)", [fingerprint(token), userId, minutes, pending]);
+  if (!pending) await query("update users set last_sign_in = now() where id = $1", [userId]);
+  (await cookies()).set(COOKIE, token, { httpOnly: true, sameSite: "lax", secure: process.env.SITE_URL?.startsWith("https:") ?? false, path: "/", maxAge: minutes * 60 });
 }
 
 export async function signOut() {
@@ -24,18 +28,21 @@ export async function signOut() {
   jar.delete(COOKIE);
 }
 
-export const currentUser = cache(async (): Promise<User | null> => {
+async function sessionUser(pending: boolean) {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
-  const [user] = await query<User>("select u.id, u.name, u.email, u.role, u.team from sessions s join users u on u.id = s.user_id where s.token = $1 and s.expires_at > now()", [fingerprint(token)]);
+  const [user] = await query<User>("select u.id, u.name, u.email, u.role, u.team from sessions s join users u on u.id = s.user_id where s.token = $1 and s.expires_at > now() and s.pending = $2", [fingerprint(token), pending]);
   return user ?? null;
-});
+}
 
-/** For every admin page and action: the signed-in user, or away to the sign-in page. */
-export async function requireUser(role?: "admin") {
+export const currentUser = cache(() => sessionUser(false));
+export const pendingUser = () => sessionUser(true);
+
+/** For every admin page and action: the signed-in user, or away if they may not be there. */
+export async function requireUser(area?: Area) {
   const user = await currentUser();
   if (!user) redirect("/admin/sign-in");
-  if (role && user.role !== role) redirect("/admin");
+  if (area && !can(user, area)) redirect("/admin");
   return user;
 }
 

@@ -1,3 +1,4 @@
+import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
 
 export const metadata = { title: "Visitors" };
@@ -5,6 +6,7 @@ export const metadata = { title: "Visitors" };
 const GROUPS = [["page", "Pages"], ["country", "Countries"], ["device", "Devices"], ["source", "Came from"]] as const;
 
 export default async function Visitors() {
+  await requireUser("pages");
   const tables = await Promise.all(
     GROUPS.map(([column]) =>
       // The column names come from the list above, never from the visitor.
@@ -18,7 +20,7 @@ export default async function Visitors() {
       <p>Page views in the last 30 days by visitors who accepted counting: <strong>{all}</strong>. The real number of visitors is higher.</p>
       <div className="row">
         {GROUPS.map(([column, title], i) => (
-          <table key={column} className="card">
+          <table key={column}>
             <caption>{title}</caption>
             <tbody>
               {tables[i].map((r) => (

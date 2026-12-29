@@ -9,7 +9,7 @@ export const metadata = { title: "Sign in" };
 
 export default async function SignIn() {
   if (!hasDatabase()) return null;
-  if (await currentUser()) redirect("/admin/enquiries");
+  if (await currentUser()) redirect("/admin");
   if (!(await query("select 1 from users limit 1")).length) redirect("/admin/setup");
   return (
     <>

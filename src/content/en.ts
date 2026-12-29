@@ -254,6 +254,17 @@ export const en: SiteContent = {
     line: "Touching lives across Africa through agriculture, mobility and other ventures.",
   },
   home: {
+    layout: [
+      { id: "figures", title: "Figures under the opening" },
+      { id: "businesses", title: "Our businesses" },
+      { id: "companies", title: "Our companies" },
+      { id: "brands", title: "Vehicle brands and partners" },
+      { id: "map", title: "Where we work" },
+      { id: "film", title: "Corporate film and heritage" },
+      { id: "impact", title: "Impact" },
+      { id: "news", title: "Latest news" },
+      { id: "join", title: "Work with us" },
+    ],
     opening: {
       label: "Highlights",
       controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },

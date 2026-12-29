@@ -286,6 +286,8 @@ export type SiteContent = {
     copyright: string;
   };
   home: {
+    /** The order of the blocks below the opening; a hidden one is left out */
+    layout: { id: string; title: string; hidden?: boolean }[];
     opening: {
       label: string;
       slides: Slide[];

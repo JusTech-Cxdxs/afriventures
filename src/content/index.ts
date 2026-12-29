@@ -32,6 +32,13 @@ async function saved(locale: string, preview: boolean): Promise<SiteContent> {
   }
 }
 
+/** Whatever the admin has hidden in any list is left out. */
+function withoutHidden<T>(value: T): T {
+  if (Array.isArray(value)) return value.filter((v) => !(v as { hidden?: boolean })?.hidden).map(withoutHidden) as T;
+  if (typeof value === "object" && value) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, withoutHidden(v)])) as T;
+  return value;
+}
+
 /** News is linked only while there is an article to read. */
 function withoutEmptyNews(content: SiteContent): SiteContent {
   if (content.news.articles.length) return content;
@@ -44,4 +51,4 @@ function withoutEmptyNews(content: SiteContent): SiteContent {
 }
 
 /** What pages show: published changes, or drafts while a signed-in person previews them. */
-export const getContent = cache(async (locale: string) => withoutEmptyNews(await saved(locale, (await draftMode()).isEnabled)));
+export const getContent = cache(async (locale: string) => withoutEmptyNews(withoutHidden(await saved(locale, (await draftMode()).isEnabled))));
