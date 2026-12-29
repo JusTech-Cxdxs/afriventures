@@ -29,7 +29,7 @@ First compare this list with what is already on main. Skip anything already done
 
 ## 5. Footer
 - [x] Equal columns: six links each. Businesses: the five businesses and "Vehicle Brands". Company: Home, About, ESG, News & Insights, Careers, Contact.
-- [x] Add the row of brand logos, as on kewalramnigeria.
+- [x] No brand logos in the footer (changed by the owner, see OWNER-REVIEW-3.md).
 
 ## 6. Partner logos
 Every brand and mark seen in the corporate video is now in material/logos, as PNG without background. This replaces the earlier note that five logos were still to come.
