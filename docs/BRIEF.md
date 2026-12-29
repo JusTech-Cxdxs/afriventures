@@ -15,6 +15,8 @@ Build the new Afri Ventures corporate website. It replaces afriventures.com, the
 - A News section the client can publish from the admin. It stays hidden from visitors until the first article is published.
 - One consistent layout for all five business pages: what we do, where, proof, pictures, who to contact.
 
+**The client's pictures and sliders.** Follow material/CLIENT-PICTURES.md. It replaces anything in docs/DESIGN.md about a single opening picture or no moving sliders. Record where each picture is used in docs/PICTURE-CHECK.md.
+
 **The film is the content.** Every line of material/VIDEO-CHECKLIST.md must be on the site, in the place it names. Tick each one in a copy at docs/VIDEO-CHECK.md with the page and section.
 
 **Vehicle brands.** On Mobility Solutions, a brand section for Foton, Isuzu, Soueast, BAIC and Arcfox with the pictures and short silent films in material/brands/ (official maker's media; Isuzu has a picture only). Films load only when they come into view, show the picture first, have a pause button, and do not play with reduced motion or data saving on. Make smaller web copies; keep them out of the homepage's first load. On the homepage, one compact moving brand strip inside or after Mobility is enough.
