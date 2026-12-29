@@ -5,6 +5,7 @@ import { CookieNotice } from "@/components/Cookies";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
+import { VisitCount } from "@/components/VisitCount";
 import { getContent, locales } from "@/content";
 import { siteUrl } from "@/lib/site-url";
 import { applyTheme } from "@/lib/theme";
@@ -57,6 +58,7 @@ export default async function Layout({ children, params }: Props & { children: R
         <Footer company={content.company} footer={content.footer} cookieLabel={content.cookies.settings} />
         <CookieNotice cookies={content.cookies} />
         <Reveal />
+        {process.env.DATABASE_URL ? <VisitCount /> : null}
         {(await draftMode()).isEnabled ? (
           <p className="preview">
             Preview of unpublished changes <a href="/admin/preview">Leave preview</a>
