@@ -18,7 +18,7 @@ export const companyPages: ContentPage[] = [
         title: "Our heritage",
         steps: [
           { title: "165+ years", text: "The legacy of the Kewalram Chanrai Group, our parent company." },
-          { title: "1920 to 2025", text: "The century our corporate film counts through: what started then has created strong footprints across Africa." },
+          { title: "1920 to 2025", text: "The century our corporate video counts through: what started then has created strong footprints across Africa." },
           { title: "Seventh generation", text: "The group is now led by its seventh generation." },
           { title: "Today", text: "Agriculture, mobility and other ventures, serving Africa and international markets." },
         ],

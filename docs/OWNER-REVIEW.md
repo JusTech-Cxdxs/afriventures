@@ -11,11 +11,11 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 - [x] Speed: first picture first, films after the page is ready and only when in view. Quality wins over a perfect speed score.
 
 ## 2. Films play by themselves
-- [ ] The opening film and every vehicle film start by themselves, silently, in a loop, as on the two reference sites. No play or pause buttons on them. They pause when off screen, and stay as pictures with reduced motion or data saving on.
-- [ ] Opening slider: remove the pause button. Keep progress lines and two arrows. It pauses on hover, touch and focus.
-- [ ] Vehicle brands: Soueast (the green night film) first, then Foton (its film is very wide: keep the wide shape, do not enlarge it to fill), Isuzu (new film), BAIC, Arcfox. The next brand comes by itself when a film ends.
-- [ ] The corporate video opens large with its sound when tapped. Browsers do not allow sound to start by itself.
-- [ ] Button text: "Watch our corporate video", not "Watch our film".
+- [x] The opening film and every vehicle film start by themselves, silently, in a loop, as on the two reference sites. No play or pause buttons on them. They pause when off screen, and stay as pictures with reduced motion or data saving on.
+- [x] Opening slider: remove the pause button. Keep progress lines and two arrows. It pauses on hover, touch and focus.
+- [x] Vehicle brands: Soueast (the green night film) first, then Foton (its film is very wide: keep the wide shape, do not enlarge it to fill), Isuzu (new film), BAIC, Arcfox. The next brand comes by itself when a film ends.
+- [x] The corporate video opens large with its sound when tapped. Browsers do not allow sound to start by itself.
+- [x] Button text: "Watch our corporate video", not "Watch our film".
 
 ## 3. Header and navigation
 - [ ] "Home" is the first item in the desktop menu, the phone menu and the footer. The logo also goes home. The page you are on is marked. Inner pages show a breadcrumb starting with Home.

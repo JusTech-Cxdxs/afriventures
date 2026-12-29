@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Slider } from "@/components/slider/Slider";
 import type { Brand, Item, Section, SiteContent } from "@/content/types";
-import { BrandFilm } from "./BrandFilm";
+import { Loop } from "@/components/Loop";
 import { Words } from "./Words";
 import styles from "./Sections.module.css";
 
@@ -165,7 +165,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
                 <article key={b.id} id={b.id} className={styles.brand}>
                   <div className={styles.media}>
                     <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 48rem) 40rem, 120vw" quality={90} />
-                    {b.film ? <BrandFilm src={b.film} name={b.name} labels={slider} /> : null}
+                    {b.film ? <Loop src={b.film} fit={b.wide ? "whole" : "cover"} /> : null}
                   </div>
                   <h3>{b.name}</h3>
                   <p>{b.text}</p>

@@ -1,6 +1,8 @@
 "use client";
 import Image, { getImageProps } from "next/image";
 import { useEffect, useRef, useState } from "react";
+import { Loop } from "@/components/Loop";
+import { OPEN_FILM } from "./Film";
 import type { SiteContent, Slide } from "@/content/types";
 import styles from "./Opening.module.css";
 
@@ -8,36 +10,6 @@ type Props = { opening: SiteContent["home"]["opening"] };
 
 // The same test as the stylesheet: screens taller than they are wide.
 const UPRIGHT = "(max-aspect-ratio: 1/1)";
-
-/** The silent film over the first still. It is fetched only after the page is ready. */
-function Film({ film, running }: { film: NonNullable<Slide["film"]>; running: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [src, setSrc] = useState<string>();
-  const [shown, setShown] = useState(false);
-
-  useEffect(() => {
-    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (saving || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    let wait = 0;
-    const start = () => (wait = window.setTimeout(() => setSrc(matchMedia(UPRIGHT).matches ? film.phone : film.wide), 600));
-    if (document.readyState === "complete") start();
-    else window.addEventListener("load", start, { once: true });
-    return () => {
-      window.removeEventListener("load", start);
-      clearTimeout(wait);
-    };
-  }, [film]);
-
-  useEffect(() => {
-    const el = video.current;
-    if (!el || !src) return;
-    if (running) el.play().catch(() => {});
-    else el.pause();
-  }, [running, src]);
-
-  if (!src) return null;
-  return <video ref={video} className={styles.film} data-shown={shown || undefined} src={src} muted loop playsInline aria-hidden onPlaying={() => setShown(true)} />;
-}
 
 function Picture({ slide, first }: { slide: Slide; first: boolean }) {
   const { picture, phone } = slide;
@@ -64,11 +36,19 @@ export function Opening({ opening }: Props) {
   const [at, setAt] = useState(0);
   // Pictures are fetched as the show reaches them, one ahead.
   const [reach, setReach] = useState(0);
-  const [paused, setPaused] = useState(false);
   const [held, setHeld] = useState(false);
   const [away, setAway] = useState(false);
   const root = useRef<HTMLElement>(null);
   const touch = useRef<number | null>(null);
+  // The phone version of the film on screens taller than they are wide.
+  const [upright, setUpright] = useState(false);
+  useEffect(() => {
+    const tall = matchMedia(UPRIGHT);
+    const look = () => setUpright(tall.matches);
+    look();
+    tall.addEventListener("change", look);
+    return () => tall.removeEventListener("change", look);
+  }, []);
 
   const go = (n: number) => {
     const to = ((n % total) + total) % total;
@@ -94,7 +74,7 @@ export function Opening({ opening }: Props) {
     };
   }, []);
 
-  const still = paused || held || away;
+  const still = held || away;
   const slide = slides[at];
 
   return (
@@ -111,9 +91,13 @@ export function Opening({ opening }: Props) {
       onFocus={(e) => e.target.matches(":focus-visible") && setHeld(true)}
       onBlur={() => setHeld(false)}
       onPointerDown={(e) => {
-        if (e.pointerType !== "mouse") touch.current = e.clientX;
+        if (e.pointerType === "mouse") return;
+        touch.current = e.clientX;
+        setHeld(true);
       }}
+      onPointerCancel={(e) => e.pointerType !== "mouse" && setHeld(false)}
       onPointerUp={(e) => {
+        if (e.pointerType !== "mouse") setHeld(false);
         const from = touch.current;
         touch.current = null;
         if (from !== null && Math.abs(e.clientX - from) > 45) go(at + (e.clientX < from ? 1 : -1));
@@ -127,7 +111,7 @@ export function Opening({ opening }: Props) {
         <div key={s.title} className={styles.slide} data-on={i === at || undefined} data-place={s.place} aria-hidden={i !== at}>
           <div className={styles.frame}>
             {i <= reach || i === at ? <Picture slide={s} first={i === 0} /> : null}
-            {s.film ? <Film film={s.film} running={i === at && !paused && !away} /> : null}
+            {s.film ? <Loop src={upright ? s.film.phone : s.film.wide} active={i === at} key={upright ? "tall" : "wide"} className={styles.film} /> : null}
           </div>
         </div>
       ))}
@@ -147,7 +131,15 @@ export function Opening({ opening }: Props) {
                   <a href={s.cta.href} className="button button-light">
                     {s.cta.label}
                   </a>
-                  <a href={s.second.href} className="button button-glass">
+                  <a
+                    href={s.second.href}
+                    className="button button-glass"
+                    onClick={(e) => {
+                      if (s.second.href !== "#film") return;
+                      e.preventDefault();
+                      window.dispatchEvent(new Event(OPEN_FILM));
+                    }}
+                  >
                     {s.second.label}
                   </a>
                 </div>
@@ -168,9 +160,6 @@ export function Opening({ opening }: Props) {
               </li>
             ))}
           </ol>
-          <button type="button" className={`${styles.round} ${styles.pause}`} onClick={() => setPaused((p) => !p)} aria-label={paused ? controls.play : controls.pause}>
-            <span className={paused ? styles.play : styles.bars} aria-hidden />
-          </button>
           <button type="button" className={styles.round} onClick={() => go(at - 1)} aria-label={controls.previous}>
             <span className={styles.prev} aria-hidden />
           </button>
