@@ -144,7 +144,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
                     />
                   ) : null}
                 </div>
-                {s.caption && s.caption.toLowerCase() !== title?.toLowerCase() ? <figcaption>{s.caption}</figcaption> : null}
+                {s.caption && s.caption.toLowerCase() !== title?.toLowerCase() ? <figcaption>{s.caption}</figcaption> : <figcaption aria-hidden />}
               </figure>
             ))
           : cards.map((child, i) => (

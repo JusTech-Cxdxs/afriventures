@@ -67,3 +67,9 @@
   .cards > .track > .slide { flex-basis: var(--card); }
   .cards > .track::after { content: ""; flex: 0 0 max(0px, 100vw - var(--card) - 3 * var(--gutter)); }
 }
+
+/* No empty line under a picture without a caption, except in a row of cards, where titles must stay level. */
+.slide figcaption:empty { display: none; }
+.cards .card > .track > .slide > figcaption:empty { display: block; }
+.cards .card > .track > .slide > figcaption:empty::before { content: "\a0"; }
+.cards .card > .track > .slide > figcaption { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }

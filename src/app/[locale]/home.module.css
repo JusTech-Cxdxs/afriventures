@@ -101,3 +101,4 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 /* News, before Careers. */
 .news { background: var(--pale); }
 .newsHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
+@media (min-width: 64rem) { .marquee li > span { zoom: 1.3; } .marquee li { height: 7rem; padding-inline: 2rem; } }
