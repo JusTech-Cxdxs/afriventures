@@ -132,6 +132,22 @@ export type SiteContent = {
     action: string;
     picture: Picture;
     teams: { id: string; who: string; text: string }[];
+    form: {
+      title: string;
+      team: string;
+      choose: string;
+      name: string;
+      email: string;
+      phone: string;
+      company: string;
+      message: string;
+      privacy: string;
+      privacyLink: string;
+      send: string;
+      sending: string;
+      sent: string;
+      errors: { check: string; busy: string; failed: string };
+    };
   };
   legalPages: LegalPage[];
   news: {

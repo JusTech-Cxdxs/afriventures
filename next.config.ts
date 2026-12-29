@@ -71,7 +71,7 @@ const config: NextConfig = {
       beforeFiles: [],
       afterFiles: [
         { source: "/", destination: "/en" },
-        { source: "/:path((?!en$|en/).*)", destination: "/en/:path" },
+        { source: "/:path((?!en$|en/|admin$|admin/|api/).*)", destination: "/en/:path" },
       ],
       fallback: [],
     };
