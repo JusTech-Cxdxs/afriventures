@@ -1,0 +1,14 @@
+.footer { background: var(--ink); color: #c9d3ce; padding-block: clamp(3rem, 6vw, 5rem) 1.5rem; font-size: 0.975rem; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
+.grid > div:first-child, .grid > div:last-child { grid-column: 1 / -1; }
+.logo { width: auto; height: 3rem; }
+.heading { margin-bottom: 0.5rem; font-weight: 600; color: #fff; }
+.footer a { display: inline-flex; align-items: center; min-height: 2.75rem; min-width: 2.75rem; text-decoration: none; overflow-wrap: anywhere; }
+.footer a:hover { color: #fff; text-decoration: underline; }
+.legal { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; margin-top: 2.5rem; font-size: 0.85rem; }
+.legal::before { content: ""; width: 100%; margin-bottom: 0.75rem; border-top: 1px solid rgb(255 255 255 / 0.14); }
+
+@media (min-width: 56rem) {
+  .grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
+  .grid > div:first-child, .grid > div:last-child { grid-column: auto; }
+}

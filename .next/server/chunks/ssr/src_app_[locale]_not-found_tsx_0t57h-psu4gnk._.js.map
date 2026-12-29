@@ -1,9 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/%5Blocale%5D/not-found.tsx"],"sourcesContent":["import Link from \"next/link\";\nimport { getContent } from \"@/content\";\n\nexport default function NotFound() {\n  const { notFound } = getContent(\"en\");\n  return (\n    <div className=\"wrap section\">\n      <h1>{notFound.title}</h1>\n      <p className=\"lead\">{notFound.text}</p>\n      <p style={{ marginTop: \"2rem\" }}>\n        <Link href={notFound.link.href} className=\"button\">\n          {notFound.link.label}\n        </Link>\n      </p>\n    </div>\n  );\n}\n"],"names":["NotFound","notFound","className","title","text","style","marginTop","href","link","label"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,GAAM,UAAEC,CAAQ,CAAE,CAAG,CAAA,EAAA,EAAA,CAAU,EAAC,MAChC,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAU,yBACb,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,UAAID,EAASE,KAAK,GACnB,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAED,UAAU,gBAAQD,EAASG,IAAI,GAClC,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEC,MAAO,CAAEC,UAAW,MAAO,WAC5B,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CAACC,KAAMN,EAASO,IAAI,CAACD,IAAI,CAAEL,UAAU,kBACvCD,EAASO,IAAI,CAACC,KAAK,OAK9B"}},
-    {"offset": {"line": 0, "column": 420}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
-    {"offset": {"line": 0, "column": 426}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
-    {"offset": {"line": 0, "column": 453}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
