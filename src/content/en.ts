@@ -266,7 +266,7 @@ export const en: SiteContent = {
           picture: { src: "/opening/poster-wide.jpg", alt: "A smiling colleague on a production floor", focus: "40% 30%" },
           phone: "/opening/poster-phone.jpg",
           place: "shift",
-          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", light: { wide: "/opening/film-wide.hevc.mp4", phone: "/opening/film-phone.hevc.mp4" }, moving: { avif: "/opening/film-phone.avif", webp: "/opening/film-phone.webp", seconds: "17" } },
+          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", light: { wide: "/opening/film-wide.hevc.mp4", phone: "/opening/film-phone.hevc.mp4" }, moving: { avif: "/opening/film-phone.avif", webp: "/opening/film-phone.webp", seconds: "16.3" } },
         },
         {
           eyebrow: "Assembly plant",
