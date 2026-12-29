@@ -1,0 +1,14 @@
+.form { position: relative; display: grid; gap: 1rem; max-width: 46rem; margin: 0 auto 2.5rem; padding: clamp(1.25rem, 4vw, 2.25rem); border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 6rem; }
+.form h2 { font-size: 1.6rem; }
+.form label { display: grid; gap: 0.3rem; font-weight: 600; font-size: 0.92rem; color: var(--ink); }
+.form input, .form select, .form textarea { width: 100%; min-height: 3rem; padding: 0.65rem 0.9rem; border: 1px solid var(--rule-strong); border-radius: 0.7rem; background: var(--paper); color: var(--text); font: inherit; font-weight: 400; }
+.form textarea { line-height: 1.5; }
+.form button { justify-self: start; }
+.two { display: grid; gap: 1rem; }
+.form .trap { position: absolute; left: -100vw; width: 1px; min-height: 0; height: 1px; opacity: 0; }
+.privacy { font-size: 0.85rem; color: var(--muted); }
+.privacy a { display: inline-block; padding-block: 0.85rem; margin-block: -0.85rem; color: var(--accent); }
+.error { font-weight: 600; color: #b3261e; }
+:global([data-theme="dark"]) .error { color: #ffb4ab; }
+.done { max-width: 46rem; margin: 0 auto 2.5rem; padding: 2rem; border: 1px solid var(--accent); border-radius: var(--radius); background: var(--card); font-size: 1.15rem; text-align: center; }
+@media (min-width: 40rem) { .two { grid-template-columns: 1fr 1fr; } }

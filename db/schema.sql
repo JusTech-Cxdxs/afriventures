@@ -1,0 +1,64 @@
+-- The database of the Afri Ventures website. Safe to run again: it only creates what is missing.
+
+create table if not exists users (
+  id serial primary key,
+  name text not null,
+  email text not null unique,
+  password text not null,
+  role text not null check (role in ('admin', 'editor')),
+  created_at timestamptz not null default now()
+);
+
+-- Only a fingerprint of each sign-in or reset key is stored, never the key itself.
+create table if not exists sessions (
+  token text primary key,
+  user_id integer not null references users on delete cascade,
+  expires_at timestamptz not null
+);
+create table if not exists resets (
+  token text primary key,
+  user_id integer not null references users on delete cascade,
+  expires_at timestamptz not null
+);
+
+-- Recent attempts, to slow down guessing and form spam.
+create table if not exists attempts (
+  key text not null,
+  at timestamptz not null default now()
+);
+create index if not exists attempts_key on attempts (key, at);
+
+create table if not exists settings (
+  key text primary key,
+  value jsonb not null
+);
+
+create table if not exists enquiries (
+  id serial primary key,
+  created_at timestamptz not null default now(),
+  team text not null,
+  name text not null,
+  email text not null,
+  phone text not null default '',
+  company text not null default '',
+  message text not null,
+  status text not null default 'new' check (status in ('new', 'in progress', 'answered', 'closed', 'spam')),
+  assignee integer references users on delete set null,
+  delivered boolean not null default false,
+  reminded_at timestamptz
+);
+
+create table if not exists notes (
+  id serial primary key,
+  enquiry_id integer not null references enquiries on delete cascade,
+  user_id integer references users on delete set null,
+  text text not null,
+  created_at timestamptz not null default now()
+);
+
+create table if not exists activity (
+  id serial primary key,
+  at timestamptz not null default now(),
+  user_id integer references users on delete set null,
+  action text not null
+);

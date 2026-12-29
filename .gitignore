@@ -9,3 +9,4 @@ next-env.d.ts
 # The silent opening film: the owner's files and the copies the site serves.
 !material/opening/*.mp4
 !public/opening/*.mp4
+!.env.example
