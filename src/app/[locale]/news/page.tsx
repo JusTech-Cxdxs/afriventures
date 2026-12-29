@@ -1,7 +1,7 @@
-import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Breadcrumb } from "@/components/Breadcrumb";
+import { NewsCards } from "@/components/NewsCards";
 import styles from "@/components/page/Article.module.css";
 import { getContent } from "@/content";
 
@@ -17,20 +17,17 @@ export default async function News({ params }: Props) {
   // There is no News page until there is something to report.
   if (!news.articles.length) notFound();
   return (
-    <div className={`wrap section ${styles.article}`}>
-      <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={news.title} />
-      <h1>{news.title}</h1>
-      <ul className={styles.list}>
-        {news.articles.map((a) => (
-          <li key={a.slug}>
-            <Link href={`/news/${a.slug}`}>
-              <p className={styles.date}>{a.date}</p>
-              <h2>{a.title}</h2>
-              <p>{a.summary}</p>
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
+    <>
+      <header className={styles.head}>
+        <div className="wrap">
+          <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={news.title} />
+          <h1>{news.title}</h1>
+          <p className="lead">{news.homeText}</p>
+        </div>
+      </header>
+      <div className="wrap section">
+        <NewsCards news={news} level="h2" />
+      </div>
+    </>
   );
 }

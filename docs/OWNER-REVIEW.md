@@ -26,11 +26,11 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 
 ## 4. Translator
 - [x] A language button works now, on every page, the same way as LanguagePicker on the reference sites (nothing loads from Google until someone chooses a language). English, French, Portuguese, Arabic, Hausa, Yoruba, Igbo, Hindi, Chinese, Spanish, German. The choice is remembered, "English" returns to the original, and the layout holds in Arabic and in longer languages. Allow what it needs in the security rules. Brand and company names are not translated.
-- [x] The checked French and Portuguese pages replace it for those two languages later.
+- [ ] The checked French and Portuguese pages replace it for those two languages later.
 
 ## 5. News and blog
-- [ ] A visible section named "News & Insights": in the menu, in the footer, and as three cards on the homepage before Careers.
-- [ ] Start with three articles written only from CONTENT.md and VIDEO-CHECKLIST.md: the Isolo assembly plant from 2016 to the first Soueast S07 on 20 October 2026; Afcott Cashew in Yamoussoukro; the group's health centres and the 1.7 million people served. Date only what has a confirmed date.
+- [x] A visible section named "News & Insights": in the menu, in the footer, and as three cards on the homepage before Careers.
+- [x] Start with three articles written only from CONTENT.md and VIDEO-CHECKLIST.md: the Isolo assembly plant from 2016 to the first Soueast S07 on 20 October 2026; Afcott Cashew in Yamoussoukro; the group's health centres and the 1.7 million people served. Date only what has a confirmed date.
 
 ## 6. Footer, as on chanrainigeria
 - [ ] The same deep green (#0B2416) with a slow, soft moving glow of greens and a little gold.

@@ -1,3 +1,4 @@
+import { NewsCards } from "@/components/NewsCards";
 import Link from "next/link";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
@@ -12,7 +13,7 @@ import styles from "./home.module.css";
 const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
-  const { home, film, brands, slider } = getContent((await params).locale);
+  const { news, home, film, brands, slider } = getContent((await params).locale);
   const { opening, businesses, companies, map, impact, join } = home;
 
   return (
@@ -151,6 +152,23 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* 9. Careers and work with us */}
+      {news.articles.length ? (
+        <section id="news" className={`section ${styles.news}`}>
+          <div className="wrap">
+            <div className={styles.newsHead} data-reveal>
+              <div>
+                <h2>{news.title}</h2>
+                <p className="lead">{news.homeText}</p>
+              </div>
+              <Link href="/news" className="more">
+                {news.all}
+              </Link>
+            </div>
+            <NewsCards news={{ ...news, articles: news.articles.slice(0, 3) }} level="h3" />
+          </div>
+        </section>
+      ) : null}
+
       <section id="work-with-us" className={`${styles.band} ${styles.joinBand}`}>
         <div className={`wrap ${styles.join}`}>
           <div className={styles.careers} data-reveal>

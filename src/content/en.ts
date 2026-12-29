@@ -197,9 +197,9 @@ export const en: SiteContent = {
       { label: "Home", href: "/" },
       { label: "About", href: "/about" },
       { label: "ESG", href: "/esg" },
+      ...newsLinks,
       { label: "Careers", href: "/careers" },
       { label: "Contact", href: "/contact" },
-      ...newsLinks,
     ],
     legal: [
       { label: "Privacy", href: "/privacy" },

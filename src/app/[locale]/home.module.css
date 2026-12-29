@@ -90,3 +90,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .forest::before, .joinBand::before { content: ""; position: absolute; z-index: -1; width: min(34rem, 80vw); aspect-ratio: 1; background: url("/brand/leaf.png") center / contain no-repeat; pointer-events: none; }
 .forest::before { top: -2rem; right: -6rem; opacity: 0.1; rotate: 14deg; }
 .joinBand::before { bottom: -4rem; left: -8rem; opacity: 0.08; rotate: -16deg; }
+
+/* News, before Careers. */
+.news { background: var(--pale); }
+.newsHead { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; margin-bottom: 2rem; }
