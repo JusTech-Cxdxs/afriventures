@@ -32,3 +32,19 @@ His draft also has 10 plain colour blocks marked as placeholders (all in Mobilit
 - **Agriculture, Mobility, Other Ventures on the homepage:** a small slider each, moved by the visitor only.
 - Only the first picture of each slider loads at the start; the rest load when needed, so the speed target still holds.
 - No sign or logo is cut off. Choose the crop for each picture, separately for phone and desktop.
+
+## The same pictures, page by page
+Use them on the inner pages too, not only the homepage. The opening picture of a page is large; the others sit beside the text they belong to. Do not repeat one picture twice on the same page.
+
+| Page | Client pictures |
+|---|---|
+| Home | Opening slider: hero 1, 2, 3, 4, 5, 6, 9. Agriculture slider: agriculture 3, 4. Other Ventures slider: other-ventures 1, 4 |
+| Agro Inputs | Opening: agriculture 4 (Sagamu). Crop Protection: hero 5 (Springfield Agro). Farm Mechanization: agriculture 3 (Mahindra). Menu: menu-agro-inputs 1 |
+| Agro Processing | Opening: hero 4 (Sunseed). Oil Mill text beside it. Cashew Processing: hero 1 (Afcott Cashew). New facilities: hero 3 (factory opening). Menu: menu-agro-processing 1 |
+| Agro Commodities | Opening: menu-agro-commodities 1 (cashew, sesame, coffee), also in the menu. Grains, pulses and oil seeds: hero 2 (Afcott Grains) |
+| Mobility Solutions | Passenger Vehicles and the Soueast brand: hero 6. Hero motorcycles: hero 9. Assembly: the film scenes from hero 8 |
+| Other Ventures | Healthcare: other-ventures 1. Captive Insurance: other-ventures 2. Joint Ventures: other-ventures 4. Industrial Chemicals: the film scene from other-ventures 3 |
+| About | Opening: hero 1 or agriculture 4. "Our companies" row: hero 2 (Afcott Grains), hero 4 (Sunseed), hero 5 (Springfield Agro), other-ventures 2 (Afri Ventures Insurance) |
+| ESG | other-ventures 1 beside affordable medicines; agriculture 3 beside farming. The rest from the film: health talk, hospital, farmer training |
+| Careers | hero 3 (factory opening) with the film's staff pictures |
+| Contact | One quiet picture: hero 5 or the film's reception |
