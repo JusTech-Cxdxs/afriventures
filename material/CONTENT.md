@@ -9,7 +9,8 @@ Sources, in order: (1) Mr Bhushan's draft, https://cozy-truffle-db6e9a.netlify.a
 - The film's "Global Network" map labels its countries in two groups. **Origins:** Nigeria, Ghana, Cameroon, Ivory Coast, Kenya, Tanzania, Malawi, Mozambique, South Africa. **Markets:** UAE, India, China, Vietnam. Where nothing more is known about a country, show only that label (Origin or Market) and nothing else.
 - 21+ products, 2,600+ customers
 - Head office address and phone number: leave out until supplied. Never print a placeholder on the page.
-- BAIC and Arcfox appear in his pictures but are not named in the video. Do not list them as brands until confirmed.
+- BAIC and Arcfox: now included on JusTech's instruction. The film does not name them, so the client still confirms.
+- Certificates shown in the film: are they still valid? Show them in the admin as items with an on/off switch and a year.
 
 ## Home
 - Eyebrow: 165+ Years of Heritage
@@ -53,6 +54,16 @@ Automobiles: Commercial Vehicles, Passenger Vehicles. After-sales: Multi-brand W
 - Multi-brand workshops, service centres and nationwide spare parts; a market leader in commercial vehicles
 - Tyres for passenger and commercial vehicles; auto accessories and after-sales parts
 
+### Vehicle brands (facts from the Kewalram Nigeria website; media in material/brands/)
+- **Foton:** pickups, minibuses and trucks. In 2016 a Foton Auman was the first vehicle off the group's assembly line in Isolo, Lagos. (Do not write "the first truck ever assembled in Nigeria".)
+- **Isuzu:** light, medium and heavy trucks through Koncept Autocentre, assembled at the Isolo hub.
+- **Soueast:** the S05, S06, S07 and S09 SUVs, in Nigeria since April 2026. The S07 has been assembled in Isolo since 20 October 2026.
+- **BAIC:** SUVs and 4x4s, sold in Nigeria by Omni Auto, a sister company in the Kewalram Chanrai Group.
+- **Arcfox:** BAIC's electric brand, also through Omni Auto.
+- Do not say that BAIC or Arcfox vehicles are assembled by the group.
+- Sinotruk, Tata commercial vehicles, Hero motorcycles and Mitsubishi (joint venture): names only, no brand media supplied.
+- No prices, specifications or model pages here. This is the group's website: give each brand a short introduction and a link to its own website (kewalramnigeria.com, isuzu-nigeria.com, omniauto.com.ng), each link editable in the admin.
+
 ## Other Ventures (Industrial Chemicals, Healthcare, Captive Insurance, Joint Ventures)
 - Industrial chemicals for foam, cosmetics, tanneries, refineries and paint
 - Healthcare: affordable medicines for Nigeria, focused on specialised therapeutic segments
@@ -64,10 +75,13 @@ Committed to responsible growth, we create lasting value for our people, our par
 - **Environment:** sustainable farming through agricultural extension programmes; partnering with smallholder farmers; responsible sourcing and processing
 - **Social:** contract farming; group-owned public health centres focused on women and child care; continuous learning; specialised courses at renowned institutions in Finance, IT, Production, Business Management and more
 - **Governance:** 165+ years of heritage; sustainable value creation; enduring partnerships; joint ventures with reputable international partners
-- **Community health:** the group's primary healthcare centres, including G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. (Do not say the two hospitals alone served that number.) Support for Indo Eye Care, Lagos, and an eye hospital in Abuja (confirm its exact name). Blood donation drives and revived healthcare centres.
+- **Community health:** the group's primary healthcare centres, including G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. (Do not say the two hospitals alone served that number.) Support for Indo Eye Care, Lagos, and Abuja Eye Hospital, Abuja (the name used in the film; client to confirm). Blood donation drives and revived healthcare centres.
 
 ## Careers
 Build your career with us. Explore opportunities across our businesses and locations. No open roles are supplied yet: invite CVs by email instead of showing an empty list.
+
+## Facts written on screen in the film
+See VIDEO-CHECKLIST.md. Everything in it is approved content, and every line must appear on the site.
 
 ## Appendix: full narration of the corporate video (machine transcript, some names misheard; the sections above have the corrected names)
 

@@ -1,0 +1,213 @@
+{
+  "version": 3,
+  "pages404": true,
+  "appType": "app",
+  "caseSensitive": false,
+  "basePath": "",
+  "redirects": [
+    {
+      "source": "/:path+/",
+      "destination": "/:path+",
+      "internal": true,
+      "priority": true,
+      "statusCode": 308,
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))/$"
+    },
+    {
+      "source": "/en",
+      "destination": "/",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/en(?:/)?$"
+    },
+    {
+      "source": "/en/:path*",
+      "destination": "/:path*",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/en(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    },
+    {
+      "source": "/who-we-are",
+      "destination": "/about",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/who-we-are(?:/)?$"
+    },
+    {
+      "source": "/joint-ventures",
+      "destination": "/other-ventures#joint-ventures",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/joint-ventures(?:/)?$"
+    },
+    {
+      "source": "/agriculture",
+      "destination": "/agro-inputs",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/agriculture(?:/)?$"
+    },
+    {
+      "source": "/automobile",
+      "destination": "/mobility-solutions",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/automobile(?:/)?$"
+    },
+    {
+      "source": "/food-and-fmcg",
+      "destination": "/agro-processing",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/food-and-fmcg(?:/)?$"
+    },
+    {
+      "source": "/healthcare",
+      "destination": "/other-ventures#healthcare",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/healthcare(?:/)?$"
+    },
+    {
+      "source": "/transport",
+      "destination": "/mobility-solutions",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/transport(?:/)?$"
+    },
+    {
+      "source": "/distributors-for",
+      "destination": "/mobility-solutions",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/distributors-for(?:/)?$"
+    },
+    {
+      "source": "/csr-healthcare",
+      "destination": "/esg#community-health",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/csr-healthcare(?:/)?$"
+    },
+    {
+      "source": "/education",
+      "destination": "/esg#social",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/education(?:/)?$"
+    },
+    {
+      "source": "/other-activities",
+      "destination": "/other-ventures",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/other-activities(?:/)?$"
+    },
+    {
+      "source": "/people-and-career",
+      "destination": "/careers",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/people-and-career(?:/)?$"
+    },
+    {
+      "source": "/contact-us",
+      "destination": "/contact",
+      "statusCode": 308,
+      "regex": "^(?!/_next)/contact-us(?:/)?$"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/:path*",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self' https:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ],
+      "regex": "^(?:/((?:[^/]+?)(?:/(?:[^/]+?))*))?(?:/)?$"
+    }
+  ],
+  "onMatchHeaders": [],
+  "rewrites": {
+    "beforeFiles": [],
+    "afterFiles": [
+      {
+        "source": "/",
+        "destination": "/en",
+        "regex": "^/(?:/)?$"
+      },
+      {
+        "source": "/:path((?!en$|en/).*)",
+        "destination": "/en/:path",
+        "regex": "^(?:/((?!en$|en/).*))(?:/)?$"
+      }
+    ],
+    "fallback": []
+  },
+  "dynamicRoutes": [
+    {
+      "page": "/[locale]",
+      "regex": "^/([^/]+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlocale": "nxtPlocale"
+      },
+      "namedRegex": "^/(?<nxtPlocale>[^/]+?)(?:/)?$"
+    },
+    {
+      "page": "/[locale]/[...rest]",
+      "regex": "^/([^/]+?)/(.+?)(?:/)?$",
+      "routeKeys": {
+        "nxtPlocale": "nxtPlocale",
+        "nxtPrest": "nxtPrest"
+      },
+      "namedRegex": "^/(?<nxtPlocale>[^/]+?)/(?<nxtPrest>.+?)(?:/)?$"
+    }
+  ],
+  "staticRoutes": [
+    {
+      "page": "/_global-error",
+      "regex": "^/_global\\-error(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_global\\-error(?:/)?$"
+    },
+    {
+      "page": "/_not-found",
+      "regex": "^/_not\\-found(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/_not\\-found(?:/)?$"
+    },
+    {
+      "page": "/icon.png",
+      "regex": "^/icon\\.png(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/icon\\.png(?:/)?$"
+    }
+  ],
+  "dataRoutes": [],
+  "rsc": {
+    "header": "rsc",
+    "varyHeader": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+    "prefetchHeader": "next-router-prefetch",
+    "didPostponeHeader": "x-nextjs-postponed",
+    "contentTypeHeader": "text/x-component",
+    "suffix": ".rsc",
+    "prefetchSegmentHeader": "next-router-segment-prefetch",
+    "prefetchSegmentSuffix": ".segment.rsc",
+    "prefetchSegmentDirSuffix": ".segments",
+    "clientParamParsing": false,
+    "dynamicRSCPrerender": false
+  },
+  "rewriteHeaders": {
+    "pathHeader": "x-nextjs-rewritten-path",
+    "queryHeader": "x-nextjs-rewritten-query"
+  }
+}
