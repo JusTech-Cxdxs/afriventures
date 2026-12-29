@@ -1,7 +1,0 @@
-{
-  "/[locale]/[...rest]/page": "app/[locale]/[...rest]/page.js",
-  "/[locale]/page": "app/[locale]/page.js",
-  "/_global-error/page": "app/_global-error/page.js",
-  "/_not-found/page": "app/_not-found/page.js",
-  "/icon.png/route": "app/icon.png/route.js"
-}
