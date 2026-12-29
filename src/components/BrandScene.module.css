@@ -1,0 +1,14 @@
+.scene { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #efefef; }
+.scene img { object-fit: cover; }
+.globe { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #1f7a3d; stroke-width: 2.5; pointer-events: none; }
+/* A meridian seen from the front crosses the globe as a sine, which is what this easing draws. */
+.globe ellipse { transform-origin: 975px 1971px; opacity: 0.3; animation: turn 20s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.globe .still { stroke-width: 3; opacity: 0.18; animation: none; }
+@keyframes turn { from { transform: scaleX(-1); } to { transform: scaleX(1); } }
+.dots i { position: absolute; border-radius: 50%; background: #2fbf5b; opacity: 0; animation: drift linear infinite; }
+@keyframes drift { 0% { translate: 0 0; opacity: 0; } 25% { opacity: 0.55; } 75% { opacity: 0.35; } 100% { translate: 3rem -2.5rem; opacity: 0; } }
+/* A band of light, which shows where the lettering and the leaf are dark enough to catch it. */
+.shine { position: absolute; left: 15%; top: 36%; width: 70%; height: 25%; mask-image: linear-gradient(90deg, transparent, #000 18%, #000 82%, transparent); overflow: hidden; pointer-events: none; mix-blend-mode: screen; }
+.shine::before { content: ""; position: absolute; inset: -20% auto -20% 0; width: 28%; background: linear-gradient(90deg, transparent, rgb(190 255 215 / 0.75), transparent); transform: translateX(-160%) skewX(-18deg); animation: shine 6s ease-in-out infinite; }
+@keyframes shine { 0%, 45% { transform: translateX(-160%) skewX(-18deg); } 90%, 100% { transform: translateX(460%) skewX(-18deg); } }
+@media (prefers-reduced-motion: reduce) { .globe, .dots, .shine { display: none; } }
