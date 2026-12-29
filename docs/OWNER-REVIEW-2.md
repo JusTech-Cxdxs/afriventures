@@ -50,7 +50,7 @@ First compare this list with what is already on main. Skip anything already done
 - [x] Remove gold from the whole site: lines, numbers, labels, map and footer. Use greens only: deep #0B2A1C, brand #1F7A3D, bright leaf #2FBF5B, soft mint #A7E3BC. On the map: Origins bright leaf, Markets blue-teal, Captive insurance pale mint with a ring, so the three stay easy to tell apart.
 
 ## 9. Cookies
-- [ ] Cookie settings as on kewalramnigeria: a panel titled "Your cookie choices" with the shield icon, the present choice, Essential "Always on", Visit statistics with a switch, and Decline, Save my choice, Accept. On phones nothing is cut off at the top.
+- [x] Cookie settings as on kewalramnigeria: a panel titled "Your cookie choices" with the shield icon, the present choice, Essential "Always on", Visit statistics with a switch, and Decline, Save my choice, Accept. On phones nothing is cut off at the top.
 
 ## 10. Map names
 - [ ] The country names on the map (China, India, Kenya, Nigeria and the rest) are buttons, just like the country shapes and points. Tapping a name does the same: a bright light runs to it, its card comes forward and the right group tab opens. Tap area at least 44 px, a hand pointer and a soft highlight on a computer, and usable with the keyboard.
