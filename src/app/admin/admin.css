@@ -143,4 +143,11 @@ a.stat:hover { border-color: var(--accent); }
 .rich a { text-decoration: underline; }
 .rich ul, .rich ol { padding-left: 1.4rem; }
 
+.row-actions { gap: 0.1rem 0.8rem; font-size: 0.85rem; font-weight: 600; }
+.row-actions button, .row-actions a { min-height: 2rem; display: inline-flex; align-items: center; font-weight: 600; color: var(--accent); }
+.news-editor { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+@media (min-width: 80rem) { .news-editor { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; } .news-editor > .savebar { grid-column: 1 / -1; } }
+.news-editor > div:not(.savebar) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+.admin input.title { font-size: 1.5rem; font-weight: 700; min-height: 3.25rem; }
+.add { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .mail-preview { width: 100%; height: 26rem; border: 1px solid var(--rule); border-radius: 0.6rem; background: #fff; }
