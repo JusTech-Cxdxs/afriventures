@@ -92,5 +92,5 @@
 :global(body:has([data-opening])) .header:not([data-solid]) .bar .onLight { display: none; }
 :global(body:has([data-opening])) .header:not([data-solid]) .bar .onDark { display: block; }
 :global(body:has([data-opening])) .header:not([data-solid])::after { display: none; }
-:global(body:has([data-opening])) .header:not([data-solid]) .bar ul { --ink: #0b2a1c; --accent: #1f7a3d; color: var(--ink); }
-:global(html[data-theme="dark"] body:has([data-opening])) .header:not([data-solid]) .bar ul { --ink: #eef5ef; --accent: #6ed092; }
+:global(body:has([data-opening])) .header:not([data-solid]) .bar :is(ul, dialog) { --ink: #0b2a1c; --accent: #1f7a3d; color: var(--ink); }
+:global(html[data-theme="dark"] body:has([data-opening])) .header:not([data-solid]) .bar :is(ul, dialog) { --ink: #eef5ef; --accent: #6ed092; }

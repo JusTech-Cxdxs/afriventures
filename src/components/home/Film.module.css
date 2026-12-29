@@ -1,12 +1,19 @@
-.frame { position: relative; aspect-ratio: 16 / 9; max-height: 86svh; width: 100%; overflow: hidden; background: #000; }
+.frame { position: relative; height: clamp(34rem, 86svh, 50rem); width: 100%; overflow: hidden; background: #000; }
 .frame button { position: absolute; inset: 0; width: 100%; height: 100%; }
 .frame img { object-fit: cover; transition: scale 1.2s cubic-bezier(0.2, 0.7, 0.2, 1); }
-.frame button::after { content: ""; position: absolute; inset: 0; background: rgb(4 16 10 / 0.28); transition: background-color 0.4s; }
+.frame button::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 20 13 / 0.94), rgb(7 20 13 / 0.6) 40%, rgb(7 20 13 / 0.1) 70%); transition: opacity 0.4s; }
 .frame button:hover img { scale: 1.03; }
-.frame button:hover::after { background: rgb(4 16 10 / 0.15); }
+.frame button:hover::after { opacity: 0.85; }
 .frame video { width: 100%; height: 100%; }
-.control { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-.play { position: relative; width: clamp(4.5rem, 12vw, 7rem); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.94); box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5); animation: ring 2.6s ease-out infinite; }
+.control { position: absolute; z-index: 1; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: clamp(0.75rem, 2vw, 1.25rem); padding-top: 22%; }
+.intro { position: absolute; z-index: 1; inset: auto 0 0; padding-bottom: clamp(2rem, 6vw, 4.5rem); color: #fff; pointer-events: none; }
+.intro a { pointer-events: auto; }
+.intro h2 { max-width: 40rem; margin-block: 0.5rem 0.75rem; color: #fff; }
+.play { position: relative; width: clamp(3.75rem, 8vw, 6.5rem); aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 0.94); box-shadow: 0 0 0 0 rgb(255 255 255 / 0.5); animation: ring 2.6s ease-out infinite; }
 .play::after { content: ""; position: absolute; top: 50%; left: 54%; translate: -50% -50%; border-block: 0.8rem solid transparent; border-left: 1.25rem solid #1f7a3d; }
-.label { position: absolute; bottom: clamp(0.75rem, 3vw, 2rem); padding: 0.4rem 1.1rem; border-radius: 3rem; background: rgb(7 20 13 / 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.9rem; font-weight: 600; }
+.label { padding: 0.4rem 1.1rem; border-radius: 3rem; background: rgb(7 20 13 / 0.75); backdrop-filter: blur(8px); color: #fff; font-size: 0.9rem; font-weight: 600; }
 @keyframes ring { 70% { box-shadow: 0 0 0 1.5rem rgb(255 255 255 / 0); } 100% { box-shadow: 0 0 0 0 rgb(255 255 255 / 0); } }
+@media (min-width: 64rem) {
+  .control { justify-content: center; align-items: flex-end; padding: 0 12% 0 0; }
+  .frame button::after { background: linear-gradient(0deg, rgb(7 20 13 / 0.88), rgb(7 20 13 / 0.3) 55%, transparent); }
+}

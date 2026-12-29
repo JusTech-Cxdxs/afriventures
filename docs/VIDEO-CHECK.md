@@ -7,9 +7,9 @@ Each line of material/VIDEO-CHECKLIST.md and where it is on the site.
 | ✔ | 0:01 | A century ago, footprints across Africa; years 1920, 2000, 2025 | About: Our heritage |
 | ✔ | 0:15 | Wholly owned subsidiary, 165 years, seventh generation | About: Part of the Kewalram Chanrai Group |
 | ✔ | 0:15 | Afri Ventures, Kewalram Indonesia, Easyaccess Financial Services | About: Part of the Kewalram Chanrai Group |
-| ✔ | 0:29 | Journey of transformation; mission; transforming lives | Home: About us; About: Transforming lives across the continent |
+| ✔ | 0:29 | Journey of transformation; mission; transforming lives | Home: Film and heritage; About: Transforming lives across the continent |
 | ✔ | 0:46 | Origins and Markets map | Home: Where we work |
-| ✔ | 0:52 | Three pillars; farmers and food security | Home: Agriculture; Agro Inputs: opening |
+| ✔ | 0:52 | Three pillars; farmers and food security | Home: Our businesses; About: What we do; Agro Inputs: opening |
 | ✔ | 1:06 | Planting seeds through global partners | Agro Inputs: Hybrid Seeds |
 | ✔ | 1:11 | Own-brand fertilizers; five grades | Agro Inputs: Fertilizers, Crop Nutrition |
 | ✔ | 1:16 | Blending plants in Sagamu and Douala | Agro Inputs: Fertilizers, Where we do it; map |
@@ -36,7 +36,7 @@ Each line of material/VIDEO-CHECKLIST.md and where it is on the site.
 | ✔ | 5:18 | Captive insurance, Isle of Man, Marsh | Other Ventures: Captive Insurance (Marsh is shown by its logo in the picture, not named in the text); map |
 | ✔ | 5:27 | CFAO, Mitsubishi, Massilia Motors | Other Ventures: Joint Ventures |
 | ✔ | 5:37 | Corporate Social Responsibility | ESG: Community health |
-| ✔ | 5:43 | 1.7 million people, two hospitals, women and children | ESG: Community health; Home: ESG |
+| ✔ | 5:43 | 1.7 million people, two hospitals, women and children | ESG: Community health; Home: Impact |
 | ✔ | 6:04 | Indo Eye Care, Abuja Eye Hospital | ESG: Community health |
 | ✔ | 6:10 | Blood donation, health centres, facilities | ESG: Community health |
 | ✔ | 6:23 | Our people, training, team building | Careers: Our people, our strength, Learning never stops; ESG: Social |

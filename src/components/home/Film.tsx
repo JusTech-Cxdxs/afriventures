@@ -1,11 +1,11 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import type { SiteContent } from "@/content/types";
+import type { Picture, SiteContent } from "@/content/types";
 import styles from "./Film.module.css";
 
-/** The corporate film. Nothing of the video is fetched until someone presses play. */
-export function Film({ film }: { film: SiteContent["film"] }) {
+/** The corporate film on a full-width picture. Nothing of the video is fetched until someone presses play. */
+export function Film({ film, picture, children }: { film: SiteContent["film"]; picture: Picture; children: React.ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   useEffect(() => {
@@ -17,15 +17,18 @@ export function Film({ film }: { film: SiteContent["film"] }) {
       {playing ? (
         <video ref={video} src={film.url} poster={film.poster.src} controls autoPlay playsInline tabIndex={0} aria-label={film.title} />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} aria-label={`${film.playLabel}, ${film.length}`}>
-          <Image src={film.poster.src} alt={film.poster.alt} fill sizes="100vw" />
-          <span className={styles.control} aria-hidden>
-            <span className={styles.play} />
-            <span className={styles.label}>
-              {film.title} · {film.length}
+        <>
+          <button type="button" onClick={() => setPlaying(true)} aria-label={`${film.playLabel}, ${film.length}`}>
+            <Image src={picture.src} alt={picture.alt} fill sizes="100vw" />
+            <span className={styles.control} aria-hidden>
+              <span className={styles.play} />
+              <span className={styles.label}>
+                {film.title} · {film.length}
+              </span>
             </span>
-          </span>
-        </button>
+          </button>
+          <div className={styles.intro}>{children}</div>
+        </>
       )}
     </div>
   );

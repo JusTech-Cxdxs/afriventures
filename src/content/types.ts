@@ -112,6 +112,8 @@ export type Slide = {
   cta: Link;
   second: Link;
   picture: Picture;
+  /** On wide screens, keeps the words clear of a face ("shift") or of a sign or logo ("aside") */
+  place?: "shift" | "aside";
   /** A separate still for upright screens */
   phone?: string;
   film?: { wide: string; phone: string };
@@ -188,7 +190,8 @@ export type SiteContent = {
       choose: string;
       countries: Country[];
     };
-    film: { eyebrow: string; title: string; text: string; more: Link };
+    film: {
+      picture: Picture; eyebrow: string; title: string; text: string; more: Link };
     impact: {
       eyebrow: string;
       figure: { value: string; text: string };

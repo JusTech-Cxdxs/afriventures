@@ -112,16 +112,17 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* 7. Film and heritage */}
-      <section id="film" className={`${styles.band} ${styles.filmBand}`}>
-        <div className={`wrap ${styles.head} ${styles.centre}`} data-reveal>
-          <p className="eyebrow">{home.film.eyebrow}</p>
-          <h2>{home.film.title}</h2>
-          <p>{home.film.text}</p>
-          <Link href={home.film.more.href} className="more">
-            {home.film.more.label}
-          </Link>
-        </div>
-        <Film film={film} />
+      <section id="film">
+        <Film film={film} picture={home.film.picture}>
+          <div className="wrap" data-reveal>
+            <p className={styles.kicker}>{home.film.eyebrow}</p>
+            <h2>{home.film.title}</h2>
+            <p className={styles.filmText}>{home.film.text}</p>
+            <Link href={home.film.more.href} className={`more ${styles.lightMore}`}>
+              {home.film.more.label}
+            </Link>
+          </div>
+        </Film>
       </section>
 
       {/* 8. Impact */}
@@ -148,7 +149,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       </section>
 
       {/* 9. Careers and work with us */}
-      <section id="work-with-us" className={styles.band}>
+      <section id="work-with-us" className={`${styles.band} ${styles.joinBand}`}>
         <div className={`wrap ${styles.join}`}>
           <div className={styles.careers} data-reveal>
             <Shot picture={join.picture} sizes="(min-width: 64rem) 44rem, 100vw" />

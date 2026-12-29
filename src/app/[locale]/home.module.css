@@ -40,7 +40,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .marquee li::after { content: ""; width: 0.4rem; height: 0.4rem; rotate: 45deg; background: var(--gold); }
 @keyframes slide { to { transform: translateX(-50%); } }
 
-.filmBand { padding-bottom: 0; }
+.filmText { margin-bottom: 0.25rem; color: rgb(255 255 255 / 0.86); }
 .centre { text-align: center; }
 .centre h2, .centre > p { margin-inline: auto !important; }
 .centre :global(.eyebrow) { margin-bottom: 0.75rem; }
@@ -82,3 +82,8 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
   .join { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
   .careers { min-height: 36rem; }
 }
+/* The leaf from the logo, large and faint. */
+.forest, .joinBand { position: relative; isolation: isolate; overflow: hidden; }
+.forest::before, .joinBand::before { content: ""; position: absolute; z-index: -1; width: min(34rem, 80vw); aspect-ratio: 1; background: url("/brand/leaf.png") center / contain no-repeat; pointer-events: none; }
+.forest::before { top: -2rem; right: -6rem; opacity: 0.1; rotate: 14deg; }
+.joinBand::before { bottom: -4rem; left: -8rem; opacity: 0.08; rotate: -16deg; }

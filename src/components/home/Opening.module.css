@@ -14,15 +14,17 @@
 .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 16 10 / 0.88), rgb(4 16 10 / 0.55) 38%, transparent 68%), linear-gradient(0deg, rgb(4 16 10 / 0.82), transparent 46%), linear-gradient(180deg, rgb(4 16 10 / 0.5), transparent 20%); }
 
 .over { padding-top: calc(var(--header) + 2rem); padding-bottom: 6.5rem; }
-.words { max-width: 50rem; }
-.words > * { animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.words > :nth-child(2) { animation-delay: 80ms; }
-.words > :nth-child(3) { animation-delay: 160ms; }
-.words > :nth-child(4) { animation-delay: 240ms; }
+.stack { display: grid; align-items: end; }
+.words { grid-area: 1 / 1; max-width: 50rem; visibility: hidden; }
+.words[data-on] { visibility: visible; }
+.words[data-on] > * { animation: up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+.words[data-on] > :nth-child(2) { animation-delay: 80ms; }
+.words[data-on] > :nth-child(3) { animation-delay: 160ms; }
+.words[data-on] > :nth-child(4) { animation-delay: 240ms; }
 @keyframes up { from { opacity: 0; transform: translateY(1.5rem); } }
 .eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #e4cc97; }
 .eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: var(--gold); }
-.words h1 { margin-block: 0.9rem 0.9rem; font-size: clamp(2.5rem, 0.6rem + 5.2vw, 5.25rem); line-height: 1.03; letter-spacing: -0.022em; color: #fff; }
+.title { margin-block: 0.9rem 0.9rem; font-size: clamp(2.5rem, 0.6rem + 5.2vw, 5.25rem); line-height: 1.03; letter-spacing: -0.022em; color: #fff; }
 .text { max-width: 34rem; font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.25rem); color: rgb(255 255 255 / 0.86); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
@@ -58,12 +60,27 @@
 @media (max-aspect-ratio: 1/1) {
   .frame { bottom: auto; height: min(125vw, 62%); }
   .haze { display: block; object-fit: cover; filter: blur(22px) saturate(1.2) brightness(0.65); transform: scale(1.2); }
-  .picture[data-whole] { top: var(--header); height: calc(100% - var(--header) - 2.5rem); object-fit: contain; object-position: center; }
-  .shade { background: linear-gradient(180deg, rgb(4 16 10 / 0.62), transparent 13%, transparent 40%, rgb(7 20 13 / 0.82) 52%, #07140d 61%); }
+  .picture[data-whole] { padding-block: var(--header) 2.5rem; object-fit: contain; object-position: center; }
+  .shade { background: linear-gradient(180deg, rgb(4 16 10 / 0.62), transparent 13%, transparent 30%, rgb(7 20 13 / 0.78) 45%, #07140d 60%); }
+}
+/* Wide screens: the face or the sign stands to the right of the words, its edge melting into the green. */
+@media (min-aspect-ratio: 1001/1000) {
+  .slide[data-place="shift"] .frame { left: 30%; mask-image: linear-gradient(90deg, transparent, #000 34%); }
+  .slide[data-place="shift"] .picture, .slide[data-place="shift"] .film { object-position: 25% 30%; }
+  .slide[data-place="aside"] .haze { display: block; object-fit: cover; filter: blur(30px) saturate(1.2) brightness(0.55); transform: scale(1.2); }
+  .slide[data-place="aside"] .picture:not(.haze) { padding-left: 40%; object-fit: contain; object-position: 100% 45%; animation: none; mask-image: linear-gradient(90deg, transparent 40%, #000 47%); }
+  .words[data-place="aside"] { max-width: min(34rem, calc(40vw - var(--gutter))); }
+  .words[data-place="aside"] .title { font-size: clamp(2.25rem, 3.7vw, 3.75rem); }
+}
+
+/* Short phones: lift a sign clear of the words. */
+@media (max-aspect-ratio: 1/1) and (max-height: 48rem) and (max-width: 29.99rem) {
+  .picture[data-whole] { padding-bottom: 9rem; }
 }
 @media (max-width: 29.99rem) {
   .actions > a { flex: 1 1 100%; }
-  .words h1 { font-size: 2.5rem; }
+  .title { font-size: 2.5rem; }
+  .eyebrow::before { display: none; }
   .over { padding-bottom: 5.5rem; }
   .controls { margin-top: 1.25rem; }
 }

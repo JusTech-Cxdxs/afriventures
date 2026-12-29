@@ -218,6 +218,7 @@ export const en: SiteContent = {
           second: { label: "Watch our film", href: "#film" },
           picture: { src: "/opening/poster-wide.jpg", alt: "A smiling colleague on a production floor", focus: "40% 30%" },
           phone: "/opening/poster-phone.jpg",
+          place: "shift",
           film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4" },
         },
         {
@@ -243,6 +244,7 @@ export const en: SiteContent = {
           cta: { label: "Cashew Processing", href: `${processing}#cashew-processing` },
           second: { label: "Contact us", href: "/contact" },
           picture: { ...pictures.cashewDusk, whole: true },
+          place: "aside",
         },
         {
           eyebrow: "Mobility Solutions",
@@ -266,7 +268,8 @@ export const en: SiteContent = {
           text: "With CFAO, we bring the Mitsubishi range to Nigeria.",
           cta: { label: "Other Ventures", href: ventures },
           second: { label: "Contact us", href: "/contact" },
-          picture: { ...pictures.mitsubishiCfao, focus: "0% 40%" },
+          picture: { ...pictures.mitsubishiCfao, focus: "50% 50%" },
+          place: "aside",
         },
       ],
     },
@@ -291,11 +294,11 @@ export const en: SiteContent = {
       link: { label: "About the group", href: "/about" },
       cards: [
         { title: "Afcott Grains", text: "Part of our agriculture business.", picture: { ...pictures.grainsSign, whole: true } },
-        { title: "Afcott Cashew", text: "Cashew processing in Yamoussoukro.", picture: pictures.cashewBuilding },
-        { title: "Afcott Nigeria", text: "Organic farming, certified by Ecocert SA.", picture: pictures.farmerProgramme },
+        { title: "Afcott Cashew", text: "Cashew processing in Yamoussoukro.", picture: pictures.cashewPacking },
+        { title: "Afcott Nigeria", text: "Organic farming, certified by Ecocert SA.", picture: { ...pictures.farmerProgramme, whole: true } },
         { title: "Sunola Foods", text: "Oil bottling plant and food park.", picture: pictures.bottling },
         { title: "Afri Ventures Insurance", text: "Our captive insurance company, Isle of Man.", picture: pictures.insurance },
-        { title: "Healthcare", text: "Affordable medicines for Nigeria.", picture: pictures.pharmacyCounter },
+        { title: "Healthcare", text: "Affordable medicines for Nigeria.", picture: { ...pictures.pharmacyCounter, whole: true } },
         { title: "Afcott", text: "Opening day at one of our factories.", picture: { ...pictures.factoryOpening, whole: true } },
       ],
     },
@@ -344,6 +347,7 @@ export const en: SiteContent = {
       eyebrow: "About us",
       title: "Over 165 Years of Innovation. A Future of Opportunity.",
       text: "Transforming lives across the continent.",
+      picture: pictures.sagamuDay,
       more: { label: "Read our story", href: "/about" },
     },
     impact: {

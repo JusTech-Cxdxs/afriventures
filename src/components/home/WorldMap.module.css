@@ -24,10 +24,10 @@
 [data-role="market"]::before { background: #7fc99a !important; }
 [data-role="insurance"]::before { background: #c6a15b !important; }
 
-.cards { --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2)); display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.25rem var(--edge) 0.5rem; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.cards { align-items: flex-start; --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2)); display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.25rem var(--edge) 0.5rem; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .cards::-webkit-scrollbar { display: none; }
-.cards li { flex: 0 0 min(17rem, 74vw); scroll-snap-align: start; }
-.cards button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; width: 100%; height: 100%; max-height: 14rem; overflow-y: auto; padding: 1.1rem 1.25rem; border: 1px solid rgb(255 255 255 / 0.1); border-radius: var(--radius); background: #0f2217; text-align: left; transition: border-color 0.3s, background-color 0.3s; }
+.cards li { flex: 0 0 min(18rem, 76vw); scroll-snap-align: start; }
+.cards button { display: flex; flex-direction: column; align-items: flex-start; gap: 0.3rem; width: 100%; min-height: 11rem; height: 100%; padding: 1.1rem 1.25rem; border: 1px solid rgb(255 255 255 / 0.1); border-radius: var(--radius); background: #0f2217; text-align: left; transition: border-color 0.3s, background-color 0.3s; }
 .cards button:hover { background: #142d1e; }
 .cards button[aria-pressed="true"] { border-color: var(--gold); background: #142d1e; }
 .role { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #9fc0ab; }

@@ -16,10 +16,11 @@ function Film({ film, running }: { film: NonNullable<Slide["film"]>; running: bo
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    const saving = net?.saveData || (net?.effectiveType && net.effectiveType !== "4g");
     if (saving || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let wait = 0;
-    const start = () => (wait = window.setTimeout(() => setSrc(matchMedia(UPRIGHT).matches ? film.phone : film.wide), 600));
+    const start = () => (wait = window.setTimeout(() => setSrc(matchMedia(UPRIGHT).matches ? film.phone : film.wide), 2500));
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
@@ -74,7 +75,12 @@ export function Opening({ opening }: Props) {
   const root = useRef<HTMLElement>(null);
   const touch = useRef<number | null>(null);
 
-  const go = (n: number) => setAt(((n % total) + total) % total);
+  const go = (n: number) => {
+    const to = ((n % total) + total) % total;
+    // A picture once shown stays, so that the next one can fade in over it.
+    setReach((r) => Math.max(r, at, to));
+    setAt(to);
+  };
 
   useEffect(() => {
     const ahead = () => setReach((r) => Math.max(r, Math.min(total - 1, at + 1)));
@@ -101,6 +107,7 @@ export function Opening({ opening }: Props) {
       ref={root}
       className={styles.opening}
       data-opening
+      data-place={slide.place}
       data-still={still || undefined}
       aria-roledescription="carousel"
       aria-label={opening.label}
@@ -122,7 +129,7 @@ export function Opening({ opening }: Props) {
       }}
     >
       {slides.map((s, i) => (
-        <div key={s.title} className={styles.slide} data-on={i === at || undefined} aria-hidden={i !== at}>
+        <div key={s.title} className={styles.slide} data-on={i === at || undefined} data-place={s.place} aria-hidden={i !== at}>
           <div className={styles.frame}>
             {i <= reach || i === at ? <Picture slide={s} first={i === 0} /> : null}
             {s.film ? <Film film={s.film} running={i === at && !paused && !away} /> : null}
@@ -132,18 +139,26 @@ export function Opening({ opening }: Props) {
       <div className={styles.shade} aria-hidden />
 
       <div className={`wrap ${styles.over}`}>
-        <div key={at} className={styles.words} role="group" aria-roledescription="slide" aria-label={controls.slide.replace("{n}", String(at + 1)).replace("{total}", String(total))}>
-          <p className={styles.eyebrow}>{slide.eyebrow}</p>
-          <h1>{slide.title}</h1>
-          <p className={styles.text}>{slide.text}</p>
-          <div className={styles.actions}>
-            <a href={slide.cta.href} className="button button-light">
-              {slide.cta.label}
-            </a>
-            <a href={slide.second.href} className="button button-glass">
-              {slide.second.label}
-            </a>
-          </div>
+        {/* All the words share one place, so the tallest sets the height and nothing jumps between slides. */}
+        <div className={styles.stack}>
+          {slides.map((s, i) => {
+            const Heading = i === 0 ? "h1" : "h2";
+            return (
+              <div key={s.title} className={styles.words} data-place={s.place} data-on={i === at || undefined} role="group" aria-roledescription="slide" aria-label={controls.slide.replace("{n}", String(i + 1)).replace("{total}", String(total))}>
+                <p className={styles.eyebrow}>{s.eyebrow}</p>
+                <Heading className={styles.title}>{s.title}</Heading>
+                <p className={styles.text}>{s.text}</p>
+                <div className={styles.actions}>
+                  <a href={s.cta.href} className="button button-light">
+                    {s.cta.label}
+                  </a>
+                  <a href={s.second.href} className="button button-glass">
+                    {s.second.label}
+                  </a>
+                </div>
+              </div>
+            );
+          })}
         </div>
 
         <div className={styles.controls}>
