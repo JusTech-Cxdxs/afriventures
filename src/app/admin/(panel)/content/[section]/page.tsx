@@ -28,6 +28,7 @@ export default async function Section({ params }: { params: Promise<{ section: s
     <>
       <p><Link href="/admin/content">← All content</Link></p>
       <h1>{SECTIONS[section][0]}</h1>
+      {section === "company" ? <p className="note">To confirm with the client before launch: the address, phone, WhatsApp number and opening hours. They came from the group’s present websites. Second office: 8A Karimu Kotun Street, Victoria Island, Lagos.</p> : null}
       <Editor key={section} section={section} initial={value} sample={samplesFor(section, base)} library={await library()} draft={draft} changed={changed} history={history} />
     </>
   );

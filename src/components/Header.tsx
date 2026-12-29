@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MenuGroup, Picture, SiteContent } from "@/content/types";
 import styles from "./Header.module.css";
+import { Icon, type IconName } from "./Icon";
 import { LanguagePicker } from "./LanguagePicker";
 import { Search } from "./Search";
 import { ThemeChoice, ThemeSwitch } from "./ThemeSwitch";
@@ -18,9 +19,10 @@ type Props = {
   searchIndex: string;
   theme: SiteContent["theme"];
   language: SiteContent["language"];
+  company: SiteContent["company"];
 };
 
-export function Header({ header, menu, pictures, search, searchIndex, theme, language }: Props) {
+export function Header({ header, menu, pictures, search, searchIndex, theme, language, company }: Props) {
   const [panel, setPanel] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The wide menu: the business under the pointer, and the picture it or one of its links shows.
@@ -29,6 +31,8 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
   const drawer = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const [businesses, setBusinesses] = useState(false);
   const leaving = useRef(0);
   // English pages are served without their prefix, so it is taken off before comparing.
   const path = usePathname().replace(/^\/en(?=\/|$)/, "") || "/";
@@ -76,6 +80,14 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
   const here = (href: string) => (href === "/" ? path === "/" : path === href || path.startsWith(`${href}/`));
   const mark = (href: string) => (here(href) ? ("page" as const) : undefined);
   const inBusinesses = menu.some((g) => here(g.href));
+  const icon = (href: string): IconName =>
+    href === "/" ? "home" : href.startsWith("/about") ? "about" : href.startsWith("/esg") ? "esg" : href.startsWith("/news") ? "news" : href.startsWith("/careers") ? "careers" : "contact";
+  const openMenu = () => {
+    setBusinesses(inBusinesses);
+    drawer.current?.showModal();
+    // Focus starts on the panel itself, so no ring is drawn around the logo.
+    sheet.current?.focus();
+  };
   const first = [header.start, header.about];
   const after = [header.esg, ...header.more, header.careers];
 
@@ -129,7 +141,7 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
             <Link href={header.contactButton.href} className={`button ${styles.cta}`}>
               {header.contactButton.label}
             </Link>
-            <button type="button" className={styles.burger} onClick={() => drawer.current?.showModal()} aria-label={header.menu} aria-haspopup="dialog">
+            <button type="button" className={styles.burger} onClick={openMenu} aria-label={header.menu} aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" aria-hidden>
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
@@ -187,47 +199,79 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
       </header>
 
       <dialog ref={drawer} className={styles.drawer} aria-label={header.menu} onClick={(e) => e.target === drawer.current && close()}>
-        <div className={styles.sheet}>
+        <div className={styles.sheet} ref={sheet} tabIndex={-1}>
           <div className={styles.drawerTop}>
             <Link href="/" onClick={close} aria-label={header.home} className={styles.home}>
               {logo}
             </Link>
             <button type="button" onClick={close} aria-label={header.close}>
-              ✕
+              <Icon name="close" />
             </button>
           </div>
-          <nav className={styles.drawerBody} aria-label={header.navigation}>
-            {first.map((l) => (
+          <div className={styles.drawerBody}>
+            <nav aria-label={header.navigation}>
+              {first.map((l) => (
               <Link key={l.href} href={l.href} onClick={close} aria-current={mark(l.href)}>
+                <Icon name={icon(l.href)} />
                 {l.label}
               </Link>
-            ))}
-            <details open={inBusinesses || undefined}>
-              <summary data-current={inBusinesses || undefined}>{header.businesses}</summary>
-              <ul>
-                {menu.map((g) => (
-                  <li key={g.href}>
-                    <Link href={g.href} onClick={close} aria-current={mark(g.href)}>
-                      <span className={styles.thumb}>
-                        <Image src={g.picture.src} alt="" fill sizes="10rem" quality={85} />
-                      </span>
-                      {g.title}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </details>
-            {[...after, header.contact].map((l) => (
+              ))}
+              <button type="button" aria-expanded={businesses} aria-controls="menu-businesses" data-current={inBusinesses || undefined} onClick={() => setBusinesses((b) => !b)}>
+                <Icon name="businesses" />
+                {header.businesses}
+                <span className={styles.turn}>
+                  <Icon name="chevron" size={20} />
+                </span>
+              </button>
+              <div id="menu-businesses" className={styles.fold} data-open={businesses || undefined} inert={!businesses}>
+                <ul>
+                  {menu.map((g) => (
+                    <li key={g.href}>
+                      <Link href={g.href} onClick={close} aria-current={mark(g.href)}>
+                        <span className={styles.thumb}>
+                          <Image src={g.picture.src} alt="" fill sizes="10rem" quality={85} />
+                        </span>
+                        {g.title}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              {[...after, header.contact].map((l) => (
               <Link key={l.href} href={l.href} onClick={close} aria-current={mark(l.href)}>
+                <Icon name={icon(l.href)} />
                 {l.label}
               </Link>
-            ))}
-          </nav>
+              ))}
+            </nav>
+            <address className={styles.reach}>
+              <a href={`mailto:${company.email}`}>
+                <Icon name="contact" size={18} />
+                {company.email}
+              </a>
+              {company.phone ? (
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
+                  <Icon name="phone" size={18} />
+                  {company.phone}
+                </a>
+              ) : null}
+              {company.address ? (
+                <p>
+                  <Icon name="pin" size={18} />
+                  {company.address}
+                </p>
+              ) : null}
+            </address>
+          </div>
+          {/* One tidy block: the colour choice, then language and contact side by side. */}
           <div className={styles.drawerFoot}>
             <ThemeChoice labels={theme} />
-            <Link href={header.contactButton.href} className="button" onClick={close}>
-              {header.contactButton.label}
-            </Link>
+            <div>
+              <LanguagePicker labels={language} inMenu />
+              <Link href={header.contactButton.href} className="button" onClick={close}>
+                {header.contactButton.label}
+              </Link>
+            </div>
           </div>
         </div>
       </dialog>
