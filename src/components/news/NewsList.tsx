@@ -2,9 +2,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { NewsCards, type Teaser } from "@/components/NewsCards";
+import { NewsCards } from "@/components/NewsCards";
 import type { SiteContent } from "@/content/types";
-import { day } from "@/lib/article";
+import { day, type Teaser } from "@/lib/article";
 import styles from "./News.module.css";
 
 const PER = 9;

@@ -12,7 +12,7 @@ export const businessPages: ContentPage[] = [
     title: "Agro Inputs",
     description: "Seeds, fertilizers, crop protection, tractors and farm implements from Afri Ventures, with blending plants in Nigeria and Cameroon.",
     intro: "Everything a farm needs, from one partner. Agro inputs is the first pillar of our agriculture business: we empower farmers and help to ensure food security.",
-    hero: [p.sagamuDay, p.tractor, p.seedlings],
+    hero: [p.sagamuDay, p.tractor, p.blendingPlant],
     sections: [
       {
         id: "journey",
@@ -209,7 +209,7 @@ export const businessPages: ContentPage[] = [
     title: "Mobility Solutions",
     description: "Vehicle assembly, multi-brand showrooms, workshops, spare parts and tyres from Afri Ventures in Nigeria, Cameroon and the Gulf.",
     intro: "We assemble vehicles for African roads, sell them and keep them running, and we lead the market in commercial vehicles.",
-    hero: [p.vans, p.vehicleAssembly, p.assemblyLine],
+    hero: [p.assemblyFilm, p.vans, p.workshop],
     sections: [
       {
         id: "journey",

@@ -10,6 +10,18 @@ export type Picture = {
   focus?: string;
   /** Never crop: signs or logos reach its edges */
   whole?: boolean;
+  /** A silent film that plays over it, on the sliders at the top of pages */
+  film?: Film;
+};
+
+/** A silent film with its phone version. */
+export type Film = {
+  wide: string;
+  phone: string;
+  /** The same film in a smaller format (HEVC), for browsers that can play it */
+  light?: { wide: string; phone: string };
+  /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
+  moving?: { avif: string; webp: string; seconds: string };
 };
 
 export type SliderLabels = {
@@ -124,14 +136,7 @@ export type Slide = {
   place?: "shift" | "aside";
   /** A separate still for upright screens */
   phone?: string;
-  /** `light` is the same film in a smaller format (HEVC), for browsers that can play it */
-  film?: {
-    wide: string;
-    phone: string;
-    light?: { wide: string; phone: string };
-    /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
-    moving?: { avif: string; webp: string; seconds: string };
-  };
+  film?: Film;
 };
 
 export type Logo = { name: string; src: string; href: string; hidden: boolean };

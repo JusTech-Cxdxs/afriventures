@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { teaser } from "@/components/NewsCards";
+import { teaser } from "@/lib/article";
 import { NewsList } from "@/components/news/NewsList";
 import { PageHero } from "@/components/page/PageHero";
 import { getContent } from "@/content";

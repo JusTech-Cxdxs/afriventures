@@ -1,7 +1,8 @@
 import { LogoLine } from "@/components/home/LogoLine";
 import { Mark } from "@/components/Marks";
 import Image from "next/image";
-import { NewsCards, teaser } from "@/components/NewsCards";
+import { NewsCards } from "@/components/NewsCards";
+import { teaser } from "@/lib/article";
 import Link from "next/link";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";

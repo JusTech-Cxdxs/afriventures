@@ -114,3 +114,7 @@ export function tidy(input: unknown): Article {
     seoDescription: line(o.seoDescription, 200),
   };
 }
+
+/** What a card shows of an article. */
+export type Teaser = Pick<Article, "slug" | "title" | "category" | "date" | "summary" | "picture">;
+export const teaser = ({ slug, title, category, date, summary, picture }: Article): Teaser => ({ slug, title, category, date, summary, picture });

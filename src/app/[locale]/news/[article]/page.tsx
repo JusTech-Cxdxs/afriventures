@@ -3,13 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
-import { NewsCards, teaser } from "@/components/NewsCards";
+import { NewsCards } from "@/components/NewsCards";
+import { day, minutes, teaser } from "@/lib/article";
 import { ReadingProgress, Share } from "@/components/news/ArticleTools";
 import { Blocks } from "@/components/news/Blocks";
 import styles from "@/components/news/News.module.css";
 import { PageHero } from "@/components/page/PageHero";
 import { builtIn, getContent } from "@/content";
-import { day, minutes } from "@/lib/article";
 import { siteUrl } from "@/lib/site-url";
 
 type Props = { params: Promise<{ locale: string; article: string }> };

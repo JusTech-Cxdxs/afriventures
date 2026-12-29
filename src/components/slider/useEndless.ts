@@ -11,12 +11,28 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
   const [first, setFirst] = useState(0);
   const [turning, setTurning] = useState(false);
   const [at, setAt] = useState(0);
-  const shift = useRef(0);
+  // Where the row must stand once the cards have turned, and a step to take from there.
+  const pending = useRef<{ place: number; then: number } | null>(null);
   const order = Array.from({ length: count }, (_, i) => (i + first) % count);
+  // With three or more, one card waits on each side; with two, the next one waits ahead.
+  const rest = count > 2 ? 1 : 0;
 
   const step = () => {
     const [a, b] = (track.current?.children ?? []) as unknown as HTMLElement[];
     return a && b ? b.offsetLeft - a.offsetLeft : 0;
+  };
+  const place = () => (step() ? Math.round((track.current?.scrollLeft ?? 0) / step()) : 0);
+  const scrollTo = useCallback((to: number) => {
+    const gentle = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    track.current?.scrollTo({ left: to * step(), behavior: gentle ? "smooth" : "instant" });
+  }, []);
+
+  /** Turns the cards so that the one now on show stands at `to`. */
+  const turn = (to: number, then = 0) => {
+    const by = place() - to;
+    if (!by) return then ? scrollTo(to + then) : undefined;
+    pending.current = { place: to, then };
+    setFirst((f) => (f + by + count) % count);
   };
 
   useEffect(() => {
@@ -24,9 +40,19 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
     if (!el) return;
     const look = () => {
       const [a, b] = el.children as unknown as HTMLElement[];
-      // Turning needs one card to spare on each side of those in view.
-      const wide = Boolean(b) && (b.offsetLeft - a.offsetLeft) * (count - 1) >= el.clientWidth - 4;
-      setTurning(wide && count > 1);
+      // Only a row wider than its box turns. Where less than a card lies beyond the edge, room is
+      // added at the end, so that the row can still move on by a whole card.
+      const spare = el.style.paddingRight ? parseFloat(el.style.paddingRight) - parseFloat(el.dataset.pad ?? "0") : 0;
+      const over = el.scrollWidth - el.clientWidth - spare;
+      const wide = Boolean(b) && over > 4;
+      el.style.paddingRight = "";
+      if (!wide) return setTurning(false);
+      const step = b.offsetLeft - a.offsetLeft;
+      if (over < step) {
+        el.dataset.pad = String(parseFloat(getComputedStyle(el).paddingRight) || 0);
+        el.style.paddingRight = `${Number(el.dataset.pad) + step - over}px`;
+      }
+      setTurning(true);
     };
     look();
     const size = new ResizeObserver(look);
@@ -36,22 +62,19 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
 
   // When turning begins the last card goes to the front, and the first stays in view.
   useLayoutEffect(() => {
-    shift.current = 0;
-    if (turning) {
-      shift.current = -1;
-      setFirst(count - 1);
-    } else {
-      setFirst(0);
-    }
+    const to = turning ? (count - rest) % count : 0;
+    pending.current = { place: turning ? rest : 0, then: 0 };
+    setFirst(to);
   }, [turning, count]);
 
-  // Cards have moved from one end to the other: the row is moved as far, unseen.
+  // The cards have turned: the row is put where the card on show now stands, unseen.
   useLayoutEffect(() => {
     const el = track.current;
-    if (!el || !shift.current) return;
-    const to = el.scrollLeft - shift.current * step();
-    shift.current = 0;
-    el.scrollTo({ left: to, behavior: "instant" });
+    const wanted = pending.current;
+    if (!el || !wanted) return;
+    pending.current = null;
+    el.scrollTo({ left: wanted.place * step(), behavior: "instant" });
+    if (wanted.then) requestAnimationFrame(() => scrollTo(wanted.place + wanted.then));
   }, [first]);
 
   useEffect(() => {
@@ -59,26 +82,23 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
     if (!el) return;
     let timer: ReturnType<typeof setTimeout>;
     let touching = false;
-    const place = () => (step() ? Math.round(el.scrollLeft / step()) : 0);
+    // After a swipe the cards turn again, ready for the next one.
     const settle = () => {
-      if (touching) return;
-      const by = place() - 1;
-      if (turning && by && Math.abs(el.scrollLeft - place() * step()) < 2) {
-        shift.current = by;
-        setFirst((f) => (f + by + count) % count);
-      }
+      if (!touching && turning && Math.abs(el.scrollLeft - place() * step()) < 12 && place() !== rest) turn(rest);
+    };
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(settle, 160);
     };
     const scroll = () => {
-      const n = turning ? place() : el.scrollLeft >= el.scrollWidth - el.clientWidth - 4 && el.scrollLeft > 0 ? count - 1 : place();
-      setAt((((n + first) % count) + count) % count);
-      clearTimeout(timer);
-      timer = setTimeout(settle, 140);
+      const end = !turning && el.scrollLeft >= el.scrollWidth - el.clientWidth - 4 && el.scrollLeft > 0;
+      setAt(((end ? count - 1 : place()) + first) % count);
+      later();
     };
     const down = () => (touching = true);
     const up = () => {
       touching = false;
-      clearTimeout(timer);
-      timer = setTimeout(settle, 140);
+      later();
     };
     el.addEventListener("scroll", scroll, { passive: true });
     el.addEventListener("touchstart", down, { passive: true });
@@ -93,14 +113,26 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
     };
   }, [turning, first, count]);
 
-  const scrollTo = useCallback((place: number) => {
-    const gentle = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    track.current?.scrollTo({ left: place * step(), behavior: gentle ? "smooth" : "instant" });
-  }, []);
-  /** One card on (1) or back (-1). */
-  const move = useCallback((way: number) => scrollTo(Math.round((track.current?.scrollLeft ?? 0) / (step() || 1)) + way), [scrollTo]);
+  /** One card on (1) or back (-1), always in that direction. */
+  const move = (way: number) => {
+    const el = track.current;
+    if (!el) return;
+    const from = place();
+    const most = step() ? Math.round((el.scrollWidth - el.clientWidth) / step()) : 0;
+    if (turning && (from + way < 0 || from + way > most)) turn(way > 0 ? 0 : most, way);
+    else scrollTo(from + way);
+  };
   /** To a particular card. */
-  const show = useCallback((card: number) => scrollTo((card - first + count) % count), [first, count, scrollTo]);
+  const show = (card: number) => {
+    const to = (card - first + count) % count;
+    const el = track.current;
+    const most = el && step() ? Math.round((el.scrollWidth - el.clientWidth) / step()) : 0;
+    if (turning && to > most) {
+      // It stands beyond the end: bring it round first.
+      pending.current = { place: 0, then: 0 };
+      setFirst(card);
+    } else scrollTo(to);
+  };
 
   return { order, at, turning, move, show };
 }

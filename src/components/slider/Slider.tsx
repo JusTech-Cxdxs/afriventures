@@ -69,7 +69,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
     if (!moving) return;
     const next = setTimeout(() => move(1), SECONDS * 1000);
     return () => clearTimeout(next);
-  }, [moving, index, move]);
+  }, [moving, index]);
 
   const hold = () => {
     setHeld(true);

@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Slide } from "@/content/types";
+import type { Film } from "@/content/types";
 import styles from "./Opening.module.css";
 
 type Props = {
-  film: NonNullable<Slide["film"]>;
+  film: Film;
   upright: boolean;
   /** Its slide is the one on show */
   active: boolean;

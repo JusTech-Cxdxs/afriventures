@@ -2,11 +2,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
-import { type Article, day } from "@/lib/article";
+import { day, type Teaser } from "@/lib/article";
 import styles from "./NewsCards.module.css";
-
-export type Teaser = Pick<Article, "slug" | "title" | "category" | "date" | "summary" | "picture">;
-export const teaser = ({ slug, title, category, date, summary, picture }: Article): Teaser => ({ slug, title, category, date, summary, picture });
 
 /**
  * The articles as picture cards. With `row`, phones show them as one sideways row drawn with the
@@ -27,7 +24,7 @@ export function NewsCards({ articles, read, level, row }: { articles: Teaser[]; 
     <>
       <ul className={`${styles.cards} ${row ? styles.row : ""}`} ref={list} onScroll={row ? follow : undefined}>
         {articles.map((a) => (
-          <li key={a.slug} data-reveal={row ? undefined : true}>
+          <li key={a.slug}>
             <Link href={`/news/${a.slug}`} className={styles.card}>
               <span className={`waits ${styles.picture}`}>
                 {a.picture.src ? <Image src={a.picture.src} alt={a.picture.alt} fill sizes="(min-width: 64rem) 30rem, (min-width: 40rem) 50vw, 90vw" quality={85} style={{ objectPosition: a.picture.focus }} /> : null}
