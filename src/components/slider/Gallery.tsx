@@ -19,8 +19,9 @@ export function Gallery({ title, pictures, labels }: { title: string; pictures: 
     <section className={`wrap ${styles.gallery}`}>
       <h2>{title}</h2>
       <ul>
+        {/* A few pictures take double width, so the phone's three columns and the wider six both end on a full row. */}
         {pictures.map((p, i) => (
-          <li key={p.src}>
+          <li key={p.src} data-phone={i < (3 - (pictures.length % 3)) % 3 || undefined} data-wide={i < (6 - (pictures.length % 6)) % 6 || undefined}>
             <button type="button" onClick={() => show(i)} aria-label={`${labels.open}: ${p.caption}`} aria-haspopup="dialog">
               <Image src={p.src} alt="" fill sizes="(min-width: 60rem) 16rem, (min-width: 40rem) 25vw, 33vw" />
             </button>

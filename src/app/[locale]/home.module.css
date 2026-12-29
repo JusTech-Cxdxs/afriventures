@@ -51,7 +51,8 @@
 .pillars > div { border-top: 2px solid var(--accent); padding-top: 1.25rem; }
 .pillars li { margin-top: 0.75rem; line-height: 1.5; }
 
-.routes { margin-top: 2rem; display: grid; }
+.routes { margin-top: 2rem; display: grid; grid-template-columns: 1fr 1fr; column-gap: 1.25rem; }
+.routes li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .routes li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; padding-block: 1.5rem 0.75rem; border-top: 1px solid var(--rule-strong); }
 .routes h3 { font-size: 1.35rem; }
 .routes p { line-height: 1.5; }
@@ -68,7 +69,7 @@
 
 @media (min-width: 40rem) {
   .actions > a { flex: 0 0 auto; }
-  .routes { grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .routes { column-gap: 2rem; }
 }
 @media (min-width: 48rem) {
   .figures ul { grid-template-columns: repeat(4, 1fr); }
@@ -87,6 +88,7 @@
   .impact { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 4rem; }
   .impact .photo { aspect-ratio: 16 / 9; }
   .routes { grid-template-columns: repeat(5, 1fr); column-gap: 1.5rem; }
+  .routes li:last-child:nth-child(odd) { grid-column: auto; }
   .careers { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); }
   .careersPhoto { aspect-ratio: auto; min-height: 32rem; }
 }

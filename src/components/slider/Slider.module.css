@@ -5,7 +5,8 @@
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; }
 .frame { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--pale); }
 .frame img { object-fit: cover; transition: transform 7s ease-out, opacity 0.6s; }
-.whole { background: #10181c; }
+.whole { background: var(--pale); }
+.full .whole { background: none; }
 .frame.whole img { object-fit: contain; }
 /* The picture on show drifts very slightly closer. */
 .hero [data-current] .frame:not(.whole) img { transform: scale(1.045); }

@@ -68,6 +68,9 @@
 .quiet > p { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.6; }
 .quiet .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2rem; border: 0; text-align: left; }
 .quiet .certificates { margin-top: 2rem; }
+.quiet:has(.list) { max-width: var(--measure); text-align: left; }
+.media img { transition: scale 0.6s var(--ease); }
+.card:hover .media img, .brand:hover .media img { scale: 1.06; }
 
 @media (min-width: 48rem) {
   .duo { grid-template-columns: 1fr 1fr; gap: 2rem; }

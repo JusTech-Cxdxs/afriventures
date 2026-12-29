@@ -52,7 +52,7 @@ export const companyPages: ContentPage[] = [
         pictures: [p.sagamuPlant, p.cashewPlant],
       },
     ],
-    contact: { title: "Touching Lives Across Africa", text: "Customers, suppliers, partners and journalists are welcome.", link: { label: "Contact us", href: "/contact" } },
+    contact: { title: "Talk to our team", text: "Customers, suppliers, partners and journalists are welcome.", link: { label: "Contact us", href: "/contact" } },
   },
   {
     slug: "esg",

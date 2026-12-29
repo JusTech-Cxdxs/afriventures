@@ -65,7 +65,7 @@ export const businessPages: ContentPage[] = [
         id: "farm-implements",
         layout: "split",
         title: "Farm Implements",
-        text: ["The right implement saves days of work. Ours are assembled with Mahindra & Mahindra and supported with spare parts across the country."],
+        text: ["Implements assembled with Mahindra & Mahindra and supported with spare parts across the country."],
         pictures: [p.implements],
       },
       {
@@ -194,11 +194,11 @@ export const businessPages: ContentPage[] = [
         title: "What we export",
         items: [
           { id: "raw-cashew-nuts", title: "Raw Cashew Nuts", text: "From the tree to the buyer, with cashew expertise of our own.", pictures: [p.cashewFruit], link: enquire("agro-commodities", "Ask about raw cashew nuts") },
-          { id: "cocoa", title: "Cocoa", text: "Beans dried and prepared for export.", pictures: [p.cocoa], link: enquire("agro-commodities", "Ask about cocoa") },
+          { id: "cocoa", title: "Cocoa", text: "Cocoa beans for international buyers.", pictures: [p.cocoa], link: enquire("agro-commodities", "Ask about cocoa") },
           { id: "sesame", title: "Sesame", text: "Processed in our own facilities in Nigeria and Mozambique.", pictures: [p.sesame], link: enquire("agro-commodities", "Ask about sesame") },
           { id: "oil-seeds", title: "Oil Seeds", text: "Tell us the seed, grade and quantity you need.", link: enquire("agro-commodities", "Ask about oil seeds") },
           { id: "pulses", title: "Pulses", text: "Tell us the variety and quantity you need.", link: enquire("agro-commodities", "Ask about pulses") },
-          { id: "coffee-beans", title: "Coffee Beans", text: "Green coffee for international buyers.", link: enquire("agro-commodities", "Ask about coffee beans") },
+          { id: "coffee-beans", title: "Coffee Beans", text: "Coffee beans for international buyers.", link: enquire("agro-commodities", "Ask about coffee beans") },
         ],
       },
       {
@@ -273,7 +273,7 @@ export const businessPages: ContentPage[] = [
         title: "Parts and tyres",
         items: [
           { id: "spares-and-accessories", title: "Spares & Accessories", text: "Auto accessories and after-sales parts nationwide, including Bosch, NGK and KYB products.", pictures: [p.diagnostics, p.dieselBench] },
-          { id: "tyres", title: "Tyres", text: "Premium Bridgestone and Firestone tyres for passenger and commercial vehicles, made to last on every terrain.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
+          { id: "tyres", title: "Tyres", text: "Premium tyres for passenger and commercial vehicles, made to last on every terrain. Our shops carry the Bridgestone and Firestone names.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
         ],
       },
     ],

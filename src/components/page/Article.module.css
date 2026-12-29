@@ -8,3 +8,11 @@
 .list a { display: block; min-height: 2.75rem; text-decoration: none; }
 .picture { position: relative; aspect-ratio: 16 / 9; margin-block: 1.5rem; }
 .picture img { object-fit: cover; }
+.legal { display: grid; gap: 2rem; align-items: start; }
+.side { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+.side a { display: flex; align-items: center; min-height: 3rem; min-width: 2.75rem; border-bottom: 2px solid transparent; font-weight: 600; color: var(--ink); text-decoration: none; }
+.side a:hover, .side a[aria-current] { border-color: var(--accent); color: var(--accent); }
+@media (min-width: 60rem) {
+  .legal { grid-template-columns: 14rem minmax(0, 1fr); gap: 5rem; }
+  .side { position: sticky; top: calc(var(--header) + 2rem); flex-direction: column; }
+}

@@ -51,7 +51,7 @@ const photographs = (page: ContentPage) => {
 
 export default async function Page(props: Props) {
   const { content, page, legal } = await find(props);
-  if (!page) return <LegalArticle page={legal!} />;
+  if (!page) return <LegalArticle page={legal!} others={content.footer.legal} />;
   const labels = content.businessLabels;
   const business = content.businessPages.includes(page);
   const context = { brands: content.brands, labels, slider: content.slider };

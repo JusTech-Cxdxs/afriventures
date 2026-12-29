@@ -1,9 +1,18 @@
-import type { LegalPage } from "@/content/types";
+import Link from "next/link";
+import type { LegalPage, Link as L } from "@/content/types";
 import styles from "./Article.module.css";
 
-export function LegalArticle({ page }: { page: LegalPage }) {
+export function LegalArticle({ page, others }: { page: LegalPage; others: L[] }) {
   return (
-    <article className={`wrap section ${styles.article}`}>
+    <div className={`wrap section ${styles.legal}`}>
+    <nav className={styles.side} aria-label={others.map((o) => o.label).join(", ")}>
+      {others.map((o) => (
+        <Link key={o.href} href={o.href} aria-current={o.href === `/${page.slug}` ? "page" : undefined}>
+          {o.label}
+        </Link>
+      ))}
+    </nav>
+    <article className={styles.article}>
       <h1>{page.title}</h1>
       <p className={styles.date}>{page.updated}</p>
       {page.sections.map((s) => (
@@ -15,5 +24,6 @@ export function LegalArticle({ page }: { page: LegalPage }) {
         </section>
       ))}
     </article>
+    </div>
   );
 }

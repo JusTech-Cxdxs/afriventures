@@ -1,8 +1,9 @@
 .footer { position: relative; overflow: hidden; background: var(--deep); color: var(--on-deep); padding-bottom: 1.5rem; font-size: 0.975rem; }
 
-/* The closing line, on two greens that drift past each other. */
-.banner { margin-bottom: clamp(2.5rem, 5vw, 4rem); padding-block: clamp(2.25rem, 5vw, 3.75rem); background: linear-gradient(100deg, #12502a, #2a9150, #175e2f, #1f7a3d, #12502a); background-size: 300% 100%; animation: flow 18s ease-in-out infinite alternate; }
-.banner p { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(2rem, 1rem + 4.5vw, 4.75rem); line-height: 1.1; letter-spacing: -0.015em; color: #fff; }
+/* A green line, then the closing words filled with two greens that drift past each other. */
+.footer::before { content: ""; display: block; height: 0.35rem; background: linear-gradient(90deg, #175e2f, #3fae66, #175e2f); background-size: 200% 100%; animation: flow 10s linear infinite alternate; }
+.banner { margin-bottom: clamp(2rem, 4vw, 3.5rem); padding-block: clamp(2.25rem, 5vw, 3.75rem) clamp(1.75rem, 4vw, 3rem); border-bottom: 1px solid var(--deep-rule); }
+.banner p { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(2.25rem, 1rem + 5.4vw, 5.5rem); line-height: 1.2; padding-bottom: 0.08em; letter-spacing: -0.015em; color: transparent; background: linear-gradient(100deg, #3fae66, #b9f0cc, #2f9a57, #7fd8a0, #3fae66); background-size: 300% 100%; background-clip: text; -webkit-background-clip: text; animation: flow 14s ease-in-out infinite alternate; }
 @keyframes flow { to { background-position: 100% 0; } }
 
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 1.5rem; }
