@@ -4,6 +4,7 @@ import { Slider } from "@/components/slider/Slider";
 import type { Brand, Item, Section, SiteContent } from "@/content/types";
 import { Loop } from "@/components/Loop";
 import { Words } from "./Words";
+import { BrandScene } from "@/components/BrandScene";
 import styles from "./Sections.module.css";
 
 type Context = { brands: Brand[]; labels: SiteContent["businessLabels"]; slider: SiteContent["slider"] };
@@ -57,6 +58,11 @@ export function ContentSection({ section, flip, context }: { section: Section; f
       return (
         <section id={id} className={`${styles.section} ${styles.journey}`}>
           <div className="wrap">
+            {id === "heritage" ? (
+              <div className={styles.scene} data-reveal>
+                <BrandScene alt="Afri Ventures" sizes="(min-width: 80rem) 80rem, 140vw" />
+              </div>
+            ) : null}
             <h2 data-reveal>{title}</h2>
             <ol style={{ ["--steps" as string]: section.steps?.length }}>
               {section.steps?.map((s, i) => (

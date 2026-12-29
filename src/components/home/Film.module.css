@@ -20,3 +20,19 @@
   .control { justify-content: center; align-items: flex-end; padding: 0 12% 0 0; }
   .cover::after { background: linear-gradient(0deg, rgb(7 20 13 / 0.88), rgb(7 20 13 / 0.3) 55%, transparent); }
 }
+
+.stage { position: absolute; inset: 0; display: block; }
+/* The globe picture is shown whole, on its own pale sky, with the words below it on the dark green. */
+.frame[data-globe] { height: auto; background: #07140d; }
+[data-globe] .cover { position: relative; display: block; height: auto; }
+[data-globe] .cover::after { display: none; }
+[data-globe] .stage { position: relative; overflow: hidden; }
+[data-globe] .intro { position: static; padding-top: 1.75rem; }
+[data-globe] .control { inset: auto 0 0; flex-direction: row; justify-content: center; align-items: center; gap: 0.75rem; padding: 0 0 2.5%; }
+[data-globe] .play { width: clamp(3rem, 6vw, 5rem); background: #1f7a3d; }
+[data-globe] .play::after { border-left-color: #fff; }
+/* Phones: the sides of the sky are trimmed, so that the name stays large. */
+@media (max-width: 40rem) {
+  [data-globe] .stage > * { width: 140%; margin-left: -20%; }
+  [data-globe] .control { position: static; padding: 1.6rem 0 0; }
+}

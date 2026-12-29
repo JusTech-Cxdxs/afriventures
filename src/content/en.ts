@@ -397,7 +397,7 @@ export const en: SiteContent = {
       eyebrow: "About us",
       title: "Over 165 Years of Innovation. A Future of Opportunity.",
       text: "Transforming lives across the continent.",
-      picture: pictures.sagamuPlant,
+      picture: { src: "/images/film-poster.jpg", alt: "Afri Ventures" },
       more: { label: "Read our story", href: "/about" },
     },
     impact: {
