@@ -2,7 +2,7 @@
 
 Cinematic and luxurious. The standard is "Design direction" in docs/BRIEF.md and material/SLIDERS.md; where this file differs, they win.
 
-Status: the homepage is rebuilt to this standard and waits for approval. The inner pages keep their earlier layouts until then. They already share the new colours, header, menu and footer.
+Where docs/OWNER-REVIEW.md differs from this file, it wins.
 
 ## Colour
 
@@ -18,7 +18,7 @@ Small gold lettering on white uses a darker gold (`#7A5C1E`) so that it can be r
 
 ## Type and shape
 
-Source Serif 4 for headings, Public Sans for text. Main heading 84 px on a desktop, 40 px on a phone. Cards and pictures have 20 px rounded corners; buttons are fully round.
+Source Serif 4 for headings, Public Sans for text. Main heading 72 px on a desktop, 36 px on a phone; section headings 48 px and 28 px. Cards and pictures have 20 px rounded corners; buttons are fully round.
 
 ## Homepage
 
@@ -30,26 +30,35 @@ Source Serif 4 for headings, Public Sans for text. Main heading 84 px on a deskt
 6. Where we work: the map and swipeable country cards, on a dark ground
 7. Film and heritage: full-width film picture with a large play button
 8. Impact: 1.7 million over a full-width picture, three short pillars
-9. Careers and Work with us together
-10. Footer
+9. News & Insights, three cards
+10. Careers and Work with us together
+11. Footer
 
 Each section has one idea, at most two sentences and a link for more.
 
 ## Opening slider
 
-Full screen on a phone (100svh), about 92% of the screen on a desktop. 6.5 seconds a slide, a one-second cross-fade and a slow zoom from 105% to 100%. Words rise one after another. Progress lines, pause and arrows sit on the picture. Swipe and arrow keys work; it pauses under the pointer, with keyboard focus and in a hidden tab; it stands still with reduced motion.
+Full screen on a phone (100svh), about 92% of the screen on a desktop. 6.5 seconds a slide, a one-second cross-fade and a slow zoom from 105% to 100%. Words rise one after another. Progress lines and arrows sit on the picture. Swipe and arrow keys work; it waits while pointed at, touched or focused and in a hidden tab; it stands still with reduced motion.
 
 On an upright screen the picture fills the top and melts into deep green behind the words. A picture with a sign or logo near its edges is shown whole over a soft copy of itself, so that nothing is cut.
 
 The film is fetched only after the page is ready, with its own phone version, and not at all with reduced motion or data saving. The still picture is shown first.
 
-## Phone
+## Films
 
-A bar at the foot holds Menu, Businesses, Search and Contact. The menu fills the screen and shows each business as a picture. Rows of cards swipe, with the next one peeking in.
+The opening film and the brand films start by themselves, silently, with no buttons, and only while on screen. When a brand film ends the next brand comes. The corporate video opens large, with sound, when tapped.
+
+## Header, phone menu and footer
+
+Clear over each page's opening picture and solid on scrolling. On a phone: search, language and menu; the menu slides in from the right with every page and the light or dark choice. The wide businesses menu shows small pictures and one large picture that follows the pointer. The footer is deep green with a slow glow, contact rows that appear only when filled in, and a shining closing line.
+
+## Inner pages
+
+The same manner as the homepage: a picture from edge to edge with the words on it, rounded labels for the places on the page, rounded cards, a closing panel and picture links to the other businesses.
 
 ## Movement
 
-Slow zoom, headings and cards arriving one after another, figures counting, the map drawing itself from Nigeria, the impact picture moving a little slower than the page, hover and press effects. All still with reduced motion.
+Slow zoom, headings and cards arriving one after another, figures counting, the map drawing itself from Nigeria and then carrying small lights along its lines, the impact picture moving a little slower than the page, hover and press effects. All still with reduced motion.
 
 ## Still needed from the client
 
