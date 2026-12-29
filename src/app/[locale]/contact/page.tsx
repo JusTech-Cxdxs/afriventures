@@ -26,7 +26,7 @@ export default async function Contact({ params }: Props) {
           <p>{company.website}</p>
         </div>
         <div className={styles.picture}>
-          <Image src={contactPage.picture.src} alt={contactPage.picture.alt} fill preload sizes="(min-width: 60rem) 36rem, 100vw" />
+          <Image src={contactPage.picture.src} alt={contactPage.picture.alt} fill preload sizes="(min-width: 60rem) 40rem, 180vw" quality={90} />
         </div>
       </div>
       <ul className={styles.teams}>

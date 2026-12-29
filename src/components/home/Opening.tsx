@@ -16,11 +16,10 @@ function Film({ film, running }: { film: NonNullable<Slide["film"]>; running: bo
   const [shown, setShown] = useState(false);
 
   useEffect(() => {
-    const net = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
-    const saving = net?.saveData || (net?.effectiveType && net.effectiveType !== "4g");
+    const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     if (saving || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let wait = 0;
-    const start = () => (wait = window.setTimeout(() => setSrc(matchMedia(UPRIGHT).matches ? film.phone : film.wide), 2500));
+    const start = () => (wait = window.setTimeout(() => setSrc(matchMedia(UPRIGHT).matches ? film.phone : film.wide), 600));
     if (document.readyState === "complete") start();
     else window.addEventListener("load", start, { once: true });
     return () => {
@@ -43,7 +42,7 @@ function Film({ film, running }: { film: NonNullable<Slide["film"]>; running: bo
 function Picture({ slide, first }: { slide: Slide; first: boolean }) {
   const { picture, phone } = slide;
   if (phone) {
-    const shared = { alt: picture.alt, fill: true, sizes: "100vw", quality: 75 } as const;
+    const shared = { alt: picture.alt, fill: true, sizes: "100vw", quality: 90 } as const;
     const { props: wide } = getImageProps({ ...shared, src: picture.src });
     const { props: upright } = getImageProps({ ...shared, src: phone });
     return (
@@ -54,13 +53,9 @@ function Picture({ slide, first }: { slide: Slide; first: boolean }) {
       </picture>
     );
   }
-  return (
-    <>
-      {/* On upright screens a picture with a sign is shown whole, over a soft copy of itself. */}
-      {picture.whole ? <Image src={picture.src} alt="" fill sizes="10vw" className={styles.haze} /> : null}
-      <Image src={picture.src} alt={picture.alt} fill sizes="100vw" className={styles.picture} data-whole={picture.whole || undefined} style={{ "--focus": picture.focus ?? "50% 50%" } as React.CSSProperties} />
-    </>
-  );
+  // A picture is cropped to cover its frame, so it needs more pixels than the frame is wide.
+  const sizes = picture.whole ? "(max-aspect-ratio: 1/1) 150vw, 100vw" : "(max-aspect-ratio: 1/1) 230vw, 100vw";
+  return <Image src={picture.src} alt={picture.alt} fill sizes={sizes} quality={90} className={styles.picture} data-whole={picture.whole || undefined} style={{ "--focus": picture.focus ?? "50% 50%" } as React.CSSProperties} />;
 }
 
 export function Opening({ opening }: Props) {

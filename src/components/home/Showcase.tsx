@@ -61,7 +61,7 @@ export function Showcase({ brands, labels, label }: { brands: Brand[]; labels: {
           {brands.map((b, i) =>
             seen.includes(i) ? (
               <div key={b.id} className={styles.view} data-on={i === at || undefined}>
-                <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 64rem) 52rem, 100vw" />
+                <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 64rem) 60rem, 130vw" quality={90} />
                 {i === at && b.film ? <BrandFilm src={b.film} name={b.name} labels={labels} /> : null}
               </div>
             ) : null,

@@ -31,7 +31,7 @@ export default async function Article(props: Props) {
       <p className={styles.date}>{article.date}</p>
       {article.picture ? (
         <div className={styles.picture}>
-          <Image src={article.picture.src} alt={article.picture.alt} fill preload sizes="(min-width: 48rem) 48rem, 100vw" />
+          <Image src={article.picture.src} alt={article.picture.alt} fill preload sizes="(min-width: 48rem) 48rem, 180vw" quality={90} />
         </div>
       ) : null}
       {article.text.map((t) => (

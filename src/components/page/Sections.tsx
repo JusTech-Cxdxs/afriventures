@@ -107,7 +107,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             </div>
           </div>
           <div data-reveal>
-            <Pictures section={section} slider={slider} variant="wide" sizes="100vw" />
+            <Pictures section={section} slider={slider} variant="wide" sizes="(max-aspect-ratio: 1/1) 180vw, 100vw" />
           </div>
         </section>
       );
@@ -135,7 +135,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             <div className={section.items?.length === 3 ? `${styles.duo} ${styles.trio}` : styles.duo}>
               {section.items?.map((i) => (
                 <div key={i.id} data-reveal>
-                  <Card item={i} slider={slider} sizes="(min-width: 48rem) 38rem, 100vw" />
+                  <Card item={i} slider={slider} sizes="(min-width: 48rem) 48rem, 160vw" />
                 </div>
               ))}
             </div>
@@ -149,7 +149,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
           <div className="wrap" data-reveal>
             <h2>{title}</h2>
             <Slider label={title} labels={slider} variant="cards">
-              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} sizes="23rem" />)}
+              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} sizes="40rem" />)}
             </Slider>
           </div>
         </section>
@@ -164,7 +164,7 @@ export function ContentSection({ section, flip, context }: { section: Section; f
               {brands.map((b) => (
                 <article key={b.id} id={b.id} className={styles.brand}>
                   <div className={styles.media}>
-                    <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 48rem) 34rem, 90vw" />
+                    <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 48rem) 40rem, 120vw" quality={90} />
                     {b.film ? <BrandFilm src={b.film} name={b.name} labels={slider} /> : null}
                   </div>
                   <h3>{b.name}</h3>
