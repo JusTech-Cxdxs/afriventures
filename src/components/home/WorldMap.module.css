@@ -30,13 +30,18 @@
 .ring { fill: none; stroke: #fff; stroke-width: 2; pointer-events: none; }
 .origin { fill: #fff; pointer-events: none; }
 
-/* Names beside the main countries. */
-.names span { position: absolute; padding: 0.18rem 0.6rem; border: 1px solid var(--group); border-radius: 3rem; background: rgb(7 20 13 / 0.82); color: #fff; font-size: 0.72rem; font-weight: 600; line-height: 1.5; white-space: nowrap; pointer-events: none; }
-.names span[data-side="right"] { translate: 0.8rem -50%; }
-.names span[data-side="left"] { translate: calc(-100% - 1rem) -50%; }
-.names span[data-side="above"] { translate: -50% calc(-100% - 0.6rem); }
-.names span[data-side="below"] { translate: -50% 0.7rem; }
-.names span[data-chosen] { background: var(--group); color: #04100a; }
+/* Names beside the main countries. Each is a button: the pill is small, the place to tap is not. */
+.names button { position: absolute; display: flex; align-items: center; justify-content: center; min-width: 2.75rem; height: 2.75rem; pointer-events: auto; cursor: pointer; border-radius: 3rem; }
+.names span { padding: 0.18rem 0.6rem; border: 1px solid var(--group); border-radius: 3rem; background: rgb(7 20 13 / 0.82); color: #fff; font-size: 0.72rem; font-weight: 600; line-height: 1.5; white-space: nowrap; transition: box-shadow 0.25s, background-color 0.25s; }
+.names button:hover span { box-shadow: 0 0 0 4px color-mix(in srgb, var(--group) 35%, transparent); }
+.names button:focus-visible { outline: 0; }
+.names button:focus-visible span { outline: 2px solid #fff; outline-offset: 2px; }
+.names button[data-side="right"] { translate: 0.55rem -50%; justify-content: flex-start; }
+.names button[data-side="left"] { translate: calc(-100% - 0.75rem) -50%; justify-content: flex-end; }
+.names button[data-side="above"] { translate: -50% calc(-100% - 0.1rem); }
+.names button[data-side="below"] { translate: -50% 0.2rem; }
+.names button[data-chosen] span { background: var(--group); color: #04100a; }
+.flash { fill: none; stroke: var(--group); stroke-width: 3; transform-box: fill-box; transform-origin: center; opacity: 0; pointer-events: none; }
 
 @media (prefers-reduced-motion: no-preference) {
   .figure[data-draw="waiting"] .route { stroke-dashoffset: 1; }
@@ -49,6 +54,7 @@
   .beam { animation: beam 1.5s ease-in-out 3; }
   .meridian { animation: turn 24s cubic-bezier(0.37, 0, 0.63, 1) var(--delay) infinite alternate; }
   .names span { animation: show 0.5s ease-out both; }
+  .flash { animation: great 1.1s ease-out 2; }
   /* Nothing moves while the map is out of sight. */
   .figure:not([data-live]) * { animation-play-state: paused !important; }
 }
@@ -94,11 +100,11 @@
 /* On phones only the chosen country is named. */
 @media (max-width: 47.99rem) {
   .figure { padding-inline: 0.75rem; }
-  .names span { display: none; }
-  .names span[data-chosen] { display: block; }
-  .names span[data-side][data-edge="right"] { translate: calc(-100% + 0.5rem) calc(-100% - 0.6rem); }
-  .names span[data-side][data-edge="left"] { translate: -0.5rem calc(-100% - 0.6rem); }
-  .names span[data-side][data-top] { translate: -0.5rem 0.6rem; }
+  .names button { display: none; }
+  .names button[data-chosen] { display: flex; }
+  .names button[data-side][data-edge="right"] { translate: calc(-100% + 0.5rem) calc(-100% - 0.1rem); }
+  .names button[data-side][data-edge="left"] { translate: -0.5rem calc(-100% - 0.1rem); }
+  .names button[data-side][data-top] { translate: -0.5rem 0.2rem; }
   .dot { stroke-width: 3; }
 }
 

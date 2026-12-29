@@ -41,6 +41,7 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
   const [group, setGroup] = useState<Country["role"]>("origin");
   const [draw, setDraw] = useState<"complete" | "waiting" | "drawing">("complete");
   const [live, setLive] = useState(false);
+  const [tap, setTap] = useState(0);
   const [all, setAll] = useState<Country | null>(null);
   const figure = useRef<HTMLDivElement>(null);
   const cards = useRef<HTMLUListElement>(null);
@@ -77,6 +78,7 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
   /** Chooses a country and brings its card to the front of the row. */
   const pick = (code: string) => {
     setChosen(code);
+    setTap((n) => n + 1);
     const role = map.countries.find((c) => c.code === code)!.role;
     if (role === group) return bring(code);
     setGroup(role);
@@ -153,18 +155,19 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
                   </g>
                 );
               })}
-            {chosen !== HOME ? <path key={chosen} d={route(chosen).d} pathLength={1} className={styles.beam} data-role={current.role} /> : null}
+            {chosen !== HOME ? <path key={`${chosen} ${tap}`} d={route(chosen).d} pathLength={1} className={styles.beam} data-role={current.role} /> : null}
+            {tap ? <circle key={`flash ${tap}`} cx={points[chosen][0]} cy={points[chosen][1]} r={12} className={styles.flash} data-role={current.role} /> : null}
             <circle cx={points[HOME][0]} cy={points[HOME][1]} r={16} className={`${styles.pulse} ${styles.centre}`} />
             <circle cx={points[HOME][0]} cy={points[HOME][1]} r={15} className={styles.ring} />
             <circle cx={points[HOME][0]} cy={points[HOME][1]} r={5} className={styles.origin} />
           </svg>
-          <div className={styles.names} aria-hidden>
+          <div className={styles.names} role="group" aria-label={map.choose}>
             {map.countries
               .filter((c) => NAMED[c.code] || c.code === chosen)
               .map((c) => (
-                <span key={c.code} data-role={c.role} data-chosen={c.code === chosen || undefined} data-side={NAMED[c.code] ?? "above"} data-top={points[c.code][1] < H * 0.12 || undefined} data-edge={points[c.code][0] > W * 0.72 ? "right" : points[c.code][0] < W * 0.28 ? "left" : undefined} style={place(c.code)}>
-                  {c.name}
-                </span>
+                <button key={c.code} type="button" aria-pressed={c.code === chosen} onClick={() => pick(c.code)} data-role={c.role} data-chosen={c.code === chosen || undefined} data-side={NAMED[c.code] ?? "above"} data-top={points[c.code][1] < H * 0.12 || undefined} data-edge={points[c.code][0] > W * 0.72 ? "right" : points[c.code][0] < W * 0.28 ? "left" : undefined} style={place(c.code)}>
+                  <span>{c.name}</span>
+                </button>
               ))}
           </div>
         </div>

@@ -53,7 +53,7 @@ First compare this list with what is already on main. Skip anything already done
 - [x] Cookie settings as on kewalramnigeria: a panel titled "Your cookie choices" with the shield icon, the present choice, Essential "Always on", Visit statistics with a switch, and Decline, Save my choice, Accept. On phones nothing is cut off at the top.
 
 ## 10. Map names
-- [ ] The country names on the map (China, India, Kenya, Nigeria and the rest) are buttons, just like the country shapes and points. Tapping a name does the same: a bright light runs to it, its card comes forward and the right group tab opens. Tap area at least 44 px, a hand pointer and a soft highlight on a computer, and usable with the keyboard.
+- [x] The country names on the map (China, India, Kenya, Nigeria and the rest) are buttons, just like the country shapes and points. Tapping a name does the same: a bright light runs to it, its card comes forward and the right group tab opens. Tap area at least 44 px, a hand pointer and a soft highlight on a computer, and usable with the keyboard.
 
 ## 11. Loading screen
 - [ ] Public site: study BrandLoader on chanrainigeria and make a more beautiful one for Afri Ventures. The leaf draws itself from the bottom upwards in green, the name "Afri Ventures" appears, then "Touching Lives Across Africa", over a very faint turning globe like the one in material/brand/film-poster.jpg, with a soft shine across the logo. Greens only, designed for light and dark.
