@@ -84,7 +84,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {b.id === "mobility" ? <BrandStrip brands={brands} labels={home.brandStrip} /> : null}
             </Fragment>
           ))}
-          <div className={styles.partners} data-reveal>
+          <div id="partners" className={styles.partners} data-reveal>
             <h2 className="eyebrow">{partners.title}</h2>
             <ul>
               {partners.names.map((n) => (
@@ -95,7 +95,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className={`section ${styles.pale}`}>
+      <section id="where-we-work" className={`section ${styles.pale}`}>
         <div className="wrap">
           <div className={styles.head}>
             <h2>{map.title}</h2>
@@ -119,7 +119,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
 
-      <section className="section">
+      <section id="esg" className="section">
         <div className="wrap">
           <div className={styles.head} data-reveal>
             <p className="eyebrow">{esg.eyebrow}</p>

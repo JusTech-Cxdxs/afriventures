@@ -25,10 +25,43 @@ export type Brand = {
   id: string;
   name: string;
   picture: Picture;
+  /** A short silent film, shown only while it is on screen */
+  film?: string;
+  text: string;
+  link: Link;
+};
+
+export type Section = {
+  /** The anchor the menu links to */
+  id: string;
+  title: string;
+  text?: string[];
+  list?: { title: string; items: string[] };
+  certificates?: { name: string; note: string }[];
+  pictures?: Picture[];
+  /** A link offered where there is little else to say yet */
+  enquire?: Link;
+};
+
+export type BusinessPage = {
+  slug: string;
+  family: string;
+  title: string;
+  description: string;
+  intro: string;
+  picture: Picture;
+  /** "cards" suits many short entries, such as the commodities */
+  layout: "rows" | "cards";
+  sections: Section[];
+  where: { place: string; what: string }[];
+  contact: { title: string; text: string; link: Link };
 };
 
 export type SiteContent = {
   brands: Brand[];
+  businessPages: BusinessPage[];
+  businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; pause: string; play: string; brands: string };
+  search: { open: string; title: string; label: string; none: string; close: string; hint: string };
   company: { name: string; tagline: string; groupLine: string; email: string; description: string };
   film: { url: string; title: string; length: string; playLabel: string; poster: Picture };
   header: {

@@ -6,7 +6,8 @@
 .home { display: inline-flex; align-items: center; min-height: 2.75rem; }
 .logo { width: auto; height: 2.5rem; }
 
-.nav { display: none; }
+.nav { display: none; margin-left: auto; }
+.tools { display: flex; align-items: center; gap: 0.25rem; }
 .nav > a:not(:global(.button)), .nav > button { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding-inline: 0.85rem; font-weight: 500; color: var(--ink); text-decoration: none; }
 .nav > a:not(:global(.button)):hover, .nav > button:hover, .nav > button[aria-expanded="true"] { color: var(--green); }
 .nav > a:global(.button) { min-height: 2.75rem; margin-left: 0.75rem; }

@@ -1,3 +1,4 @@
+import { businessPages } from "./en-businesses";
 import type { SiteContent } from "./types";
 
 // Every fact here comes from the approved source content. Do not add figures, places or claims.
@@ -27,12 +28,24 @@ export const en: SiteContent = {
     poster: { src: "/images/film-poster.jpg", alt: "" },
   },
   brands: [
-    { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" } },
-    { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" } },
-    { id: "soueast", name: "Soueast", picture: { src: "/brands/soueast.jpg", alt: "A green Soueast S09 SUV" } },
-    { id: "baic", name: "BAIC", picture: { src: "/brands/baic.jpg", alt: "An orange BAIC B40 4x4" } },
-    { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" } },
+    { id: "foton", name: "Foton", picture: { src: "/brands/foton.jpg", alt: "The Foton range of trucks, buses and pickups" }, film: "/brands/foton.mp4", text: "Pickups, minibuses and trucks. In 2016 a Foton Auman was the first vehicle off our assembly line in Isolo, Lagos.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
+    { id: "isuzu", name: "Isuzu", picture: { src: "/brands/isuzu.jpg", alt: "Two Isuzu truck chassis cabs" }, text: "Light, medium and heavy trucks through Koncept Autocentre, assembled at the Isolo hub.", link: { label: "isuzu-nigeria.com", href: "https://isuzu-nigeria.com" } },
+    { id: "soueast", name: "Soueast", picture: { src: "/brands/soueast.jpg", alt: "A green Soueast S09 SUV" }, film: "/brands/soueast.mp4", text: "The S05, S06, S07 and S09 SUVs, in Nigeria since April 2026. The S07 has been assembled in Isolo since 20 October 2026.", link: { label: "kewalramnigeria.com", href: "https://kewalramnigeria.com" } },
+    { id: "baic", name: "BAIC", picture: { src: "/brands/baic.jpg", alt: "An orange BAIC B40 4x4" }, film: "/brands/baic.mp4", text: "SUVs and 4x4s, sold in Nigeria by Omni Auto, a sister company in the Kewalram Chanrai Group.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
+    { id: "arcfox", name: "Arcfox", picture: { src: "/brands/arcfox.jpg", alt: "A light blue Arcfox electric car" }, film: "/brands/arcfox.mp4", text: "BAIC's electric brand, sold in Nigeria through Omni Auto.", link: { label: "omniauto.com.ng", href: "https://omniauto.com.ng" } },
   ],
+  businessPages,
+  businessLabels: {
+    onThisPage: "On this page",
+    where: "Where we do it",
+    others: "Our other businesses",
+    certificates: "Certificates",
+    email: "Or write to",
+    pause: "Pause film",
+    play: "Play film",
+    brands: "Vehicle brands",
+  },
+  search: { open: "Search", title: "Search this site", label: "What are you looking for?", none: "Nothing matches. Try another word, or contact us.", close: "Close", hint: "For example: fertilizer, Foton, cashew" },
   header: {
     about: { label: "About", href: "/about" },
     businesses: "Our Businesses",
@@ -181,7 +194,7 @@ export const en: SiteContent = {
           id: "agriculture",
           title: "Agriculture",
           lead: "End-to-end farm solutions",
-          text: "Comprehensive agricultural solutions spanning the entire value chain, from sourcing quality farm inputs and cultivating high-quality produce to sourcing, processing and exporting agricultural commodities to global markets.",
+          text: "Comprehensive agricultural solutions spanning the entire value chain, from sourcing quality farm inputs and cultivating high-quality produce to sourcing, processing and exporting agricultural commodities to global markets. Its three pillars, agro inputs, agro processing and agro commodities, empower farmers and help to ensure food security.",
           links: [
             { label: "Agro Inputs", href: inputs },
             { label: "Agro Processing", href: processing },

@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { MenuGroup, SiteContent } from "@/content/types";
 import styles from "./Header.module.css";
+import { Search } from "./Search";
 
 function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
   return group.sections.map((s) => (
@@ -23,7 +24,15 @@ function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
   ));
 }
 
-export function Header({ header, menu, groupLine }: { header: SiteContent["header"]; menu: MenuGroup[]; groupLine: string }) {
+type Props = {
+  header: SiteContent["header"];
+  menu: MenuGroup[];
+  groupLine: string;
+  search: SiteContent["search"];
+  searchIndex: string;
+};
+
+export function Header({ header, menu, groupLine, search, searchIndex }: Props) {
   const [panel, setPanel] = useState(false);
   const sheet = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
@@ -79,10 +88,13 @@ export function Header({ header, menu, groupLine }: { header: SiteContent["heade
               {header.contactButton.label}
             </Link>
           </nav>
+          <div className={styles.tools}>
+          <Search labels={search} index={searchIndex} />
           <button type="button" className={styles.menuButton} onClick={() => sheet.current?.showModal()} aria-haspopup="dialog">
             <span className={styles.burger} aria-hidden />
             {header.menu}
           </button>
+          </div>
         </div>
         <div id="businesses-panel" className={styles.panel} hidden={!panel}>
           <div className={`wrap ${styles.panelGrid}`}>

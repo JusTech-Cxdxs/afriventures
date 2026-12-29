@@ -4,3 +4,5 @@ next-env.d.ts
 *.tsbuildinfo
 .env*
 *.mp4
+# The short silent brand films are small web copies and belong to the site.
+!public/brands/*.mp4
