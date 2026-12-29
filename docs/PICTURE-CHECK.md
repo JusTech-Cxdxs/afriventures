@@ -22,9 +22,11 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - insurance-isle-of-man
 - pharmacy-counter
 - afcott-factory-opening
-- brands/foton
-- sagamu-aerial-day
+- brands/soueast
+- sagamu-plant-aerial
 - health-talk
+- assembly-hall
+- afcott-cashew-building
 - staff-together
 
 ## Agro Inputs (`/agro-inputs`)
@@ -42,6 +44,10 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - mahindra-tractors
 - tractor-training-centre
 - farm-implements-assembly
+- sunseed-aerial
+- cashew-sesame-coffee
+- vans-assembled
+- mitsubishi-on-road
 
 ## Agro Processing (`/agro-processing`)
 
@@ -58,6 +64,10 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - sunola-bottling-line
 - sunola-oil
 - sesame-processing-plant
+- sagamu-aerial-day
+- cashew-sesame-coffee
+- vans-assembled
+- mitsubishi-on-road
 
 ## Agro Commodities (`/agro-commodities`)
 
@@ -68,6 +78,10 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - cocoa-beans
 - sesame-processing-plant
 - warehouse-racking
+- sagamu-aerial-day
+- sunseed-aerial
+- vans-assembled
+- mitsubishi-on-road
 
 ## Mobility Solutions (`/mobility-solutions`)
 
@@ -80,9 +94,9 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - commercial-vehicles-yard
 - soueast-showroom
 - suv-showroom
+- brands/soueast
 - brands/foton
 - brands/isuzu
-- brands/soueast
 - brands/baic
 - brands/arcfox
 - hero-showroom
@@ -95,6 +109,10 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - tyre-showroom
 - tyre-shop-front
 - tyre-warehouse
+- sagamu-aerial-day
+- sunseed-aerial
+- cashew-sesame-coffee
+- mitsubishi-on-road
 
 ## Other Ventures (`/other-ventures`)
 
@@ -106,6 +124,10 @@ Held back: material/images/draft-hero-7 (BAIC showroom reading "DEALER NAME").
 - insurance-isle-of-man
 - mitsubishi-cfao
 - mitsubishi-showroom
+- sagamu-aerial-day
+- sunseed-aerial
+- cashew-sesame-coffee
+- vans-assembled
 
 ## About (`/about`)
 
@@ -159,7 +181,27 @@ No photographs.
 
 ## News (`/news`)
 
-Does not exist until the first article is published.
+- assembly-hall
+- afcott-cashew-building
+- health-talk
+
+## Article: Isolo assembly (`/news/isolo-assembly-soueast-s07`)
+
+- assembly-hall
+- afcott-cashew-building
+- health-talk
+
+## Article: Afcott Cashew (`/news/afcott-cashew-yamoussoukro`)
+
+- afcott-cashew-building
+- assembly-hall
+- health-talk
+
+## Article: Community health (`/news/community-health-centres`)
+
+- health-talk
+- assembly-hall
+- afcott-cashew-building
 
 ## Page not found (`any unknown address`)
 
