@@ -3,11 +3,11 @@
 These points replace anything different in the earlier lists. Tick each line after checking it on a phone and a desktop, in light and dark.
 
 ## 1. The opening films start by themselves
-- [ ] Reason found: an iPhone in Low Power Mode refuses to start any video before a touch. Copied in a test, it gives exactly what the owner sees: only pictures, and the film plays after a swipe. In a normal browser the films already start by themselves.
-- [ ] When the browser refuses the film (SlideFilm, onRefused), show the same film as a moving picture in its place: material/opening/opening-film-phone.avif and assembly-phone.avif (2.0 MB and 1.0 MB), with the .webp files for older phones, in a `<picture>`. Fetch them only after a refusal, never otherwise.
-- [ ] The slide then stays for one full play of the film (17 seconds and 7.8 seconds), exactly as with the video. Each time the slide comes back, the moving picture starts from its first frame. If a touch lets the real film start, do not restart what is already showing.
-- [ ] Order on page load, with no touch: film 1, film 2, then the pictures one after another, then round again. Give the video element autoplay, muted and playsinline in the HTML itself as well.
-- [ ] Test it in both ways: normally, and with play() refused until the first touch. With reduced motion, or when the visitor asks to save data, the still pictures stay.
+- [x] Reason found: an iPhone in Low Power Mode refuses to start any video before a touch. Copied in a test, it gives exactly what the owner sees: only pictures, and the film plays after a swipe. In a normal browser the films already start by themselves.
+- [x] When the browser refuses the film (SlideFilm, onRefused), show the same film as a moving picture in its place: material/opening/opening-film-phone.avif and assembly-phone.avif (2.0 MB and 1.0 MB), with the .webp files for older phones, in a `<picture>`. Fetch them only after a refusal, never otherwise.
+- [x] The slide then stays for one full play of the film (17 seconds and 7.8 seconds), exactly as with the video. Each time the slide comes back, the moving picture starts from its first frame. If a touch lets the real film start, do not restart what is already showing.
+- [x] Order on page load, with no touch: film 1, film 2, then the pictures one after another, then round again. Give the video element autoplay, muted and playsinline in the HTML itself as well.
+- [x] Test it in both ways: normally, and with play() refused until the first touch. With reduced motion, or when the visitor asks to save data, the still pictures stay.
 
 ## 2. Slider controls at the bottom
 - [ ] On phones the lines and arrows were moved to the top of the picture. Move them back to the bottom of the opening, below the buttons, with the design they have now. They stay clear of the figure cards that rise over the opening. The cookie panel may cover them until the visitor answers it.

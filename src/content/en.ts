@@ -268,7 +268,7 @@ export const en: SiteContent = {
           picture: { src: "/opening/poster-wide.jpg", alt: "A smiling colleague on a production floor", focus: "40% 30%" },
           phone: "/opening/poster-phone.jpg",
           place: "shift",
-          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", light: { wide: "/opening/film-wide.hevc.mp4", phone: "/opening/film-phone.hevc.mp4" } },
+          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", light: { wide: "/opening/film-wide.hevc.mp4", phone: "/opening/film-phone.hevc.mp4" }, moving: { avif: "/opening/film-phone.avif", webp: "/opening/film-phone.webp", seconds: "17" } },
         },
         {
           eyebrow: "Assembly plant",
@@ -278,7 +278,7 @@ export const en: SiteContent = {
           second: { label: "Contact us", href: "/contact" },
           picture: { src: "/opening/assembly-poster-wide.jpg", alt: "Vehicles on the assembly line at our plant" },
           phone: "/opening/assembly-poster-phone.jpg",
-          film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", light: { wide: "/opening/assembly-wide.hevc.mp4", phone: "/opening/assembly-phone.hevc.mp4" } },
+          film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", light: { wide: "/opening/assembly-wide.hevc.mp4", phone: "/opening/assembly-phone.hevc.mp4" }, moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
         },
         {
           eyebrow: "Agro Processing",

@@ -11,7 +11,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${google}${dev ? " 'unsafe-eval'" : ""}`,
   `style-src 'self' 'unsafe-inline' ${google}`,
-  `img-src 'self' data: ${google} https://fonts.gstatic.com`,
+  `img-src 'self' data: blob: ${google} https://fonts.gstatic.com`,
   "font-src 'self'",
   "media-src 'self' https:", // the corporate film's address is a setting
   `connect-src 'self' ${google}${dev ? " ws:" : ""}`,
