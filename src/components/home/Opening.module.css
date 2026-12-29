@@ -21,7 +21,7 @@
 .words[data-on] > :nth-child(3) { animation-delay: 160ms; }
 .words[data-on] > :nth-child(4) { animation-delay: 240ms; }
 @keyframes up { from { opacity: 0; transform: translateY(1.5rem); } }
-.eyebrow { display: flex; align-items: center; gap: 0.75rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #a7e3bc; }
+.eyebrow { display: flex; align-items: center; gap: 0.75rem; text-shadow: 0 0 0.5rem rgb(4 16 10 / 0.95), 0 1px 2px rgb(4 16 10 / 0.9); font-size: 0.78rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #a7e3bc; }
 .eyebrow::before { content: ""; width: 2.5rem; height: 1px; background: var(--mark); }
 .title { margin-block: 0.9rem 0.9rem; font-size: clamp(2.25rem, 0.8rem + 4.4vw, 4.5rem); line-height: 1.03; letter-spacing: -0.022em; color: #fff; }
 .text { max-width: 34rem; font-size: clamp(1.02rem, 0.95rem + 0.35vw, 1.25rem); color: rgb(255 255 255 / 0.86); }
