@@ -45,6 +45,10 @@ The softness was made on our side: brand films were reduced to 960 px, the phone
 - [ ] All cards are exactly the same size: small flag or country shape, label, name, and up to three short lines. More than three goes behind "See all", which opens a panel.
 - [ ] Countries with no stated activity get one true line in the same style, for example "Ghana: an origin country in our global network." Do not invent activities. The client will send the rest.
 
+- [ ] Living map: keep the present map and its layout, and make it move. After the lines are drawn from Nigeria, small lights keep travelling along them, one after another, in the colour of each group (leaf green, blue-teal, gold). Lines fade softly in and out, never all at once. Each country point has a slow pulse; Nigeria's is the largest. Behind the map, a very faint globe of thin gold and green lines turns slowly.
+- [ ] Small rounded labels float beside the main countries. On phones show only the label of the chosen country, so nothing is crowded or cut at the edge.
+- [ ] Choosing a country sends a brighter light along its line, and its card comes forward. Drawn with SVG or canvas in our own code, light on the battery, stopped when off screen and with reduced motion on.
+
 ## 8. Other corrections
 - [ ] Favicon: use material/brand/leaf.svg, favicon.ico and apple-touch-icon.png, the same leaf as the other two sites.
 - [ ] Other Ventures card: show the Mitsubishi Motors sign clearly in the picture, not cut or covered by the words.
