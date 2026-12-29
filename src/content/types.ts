@@ -151,6 +151,11 @@ export type SiteContent = {
     };
   };
   legalPages: LegalPage[];
+  offices: {
+    title: string;
+    text: string;
+    countries: { code: string; name: string; address: string; phone: string; companies: { name: string; email: string }[] }[];
+  };
   /** Openings shown on the Careers page until their closing date. */
   jobs: {
     title: string;
@@ -172,7 +177,21 @@ export type SiteContent = {
   cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
-  search: { open: string; title: string; label: string; none: string; close: string; hint: string };
+  search: {
+    open: string;
+    title: string;
+    label: string;
+    close: string;
+    popularTitle: string;
+    popular: string[];
+    businesses: string;
+    pages: string;
+    companies: string;
+    news: string;
+    latest: string;
+    none: string;
+    contact: Link;
+  };
   company: {
     name: string;
     tagline: string;

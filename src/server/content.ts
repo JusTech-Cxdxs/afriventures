@@ -14,6 +14,7 @@ export const SECTIONS: Record<SectionName, [title: string, path: string]> = {
   companyPages: ["About, ESG and Careers", "/about"],
   news: ["News", "/news"],
   jobs: ["Job openings", "/careers"],
+  offices: ["Companies and offices by country", "/contact"],
   brands: ["Vehicle brands and films", "/mobility-solutions"],
   film: ["Corporate video", "/"],
   company: ["Company details, social links and tagline", "/"],
