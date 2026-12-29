@@ -6,3 +6,6 @@ next-env.d.ts
 *.mp4
 # The short silent brand films are small web copies and belong to the site.
 !public/brands/*.mp4
+# The silent opening film: the owner's files and the copies the site serves.
+!material/opening/*.mp4
+!public/opening/*.mp4

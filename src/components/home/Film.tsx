@@ -18,10 +18,12 @@ export function Film({ film }: { film: SiteContent["film"] }) {
         <video ref={video} src={film.url} poster={film.poster.src} controls autoPlay playsInline tabIndex={0} aria-label={film.title} />
       ) : (
         <button type="button" onClick={() => setPlaying(true)} aria-label={`${film.playLabel}, ${film.length}`}>
-          <Image src={film.poster.src} alt={film.poster.alt} fill sizes="(min-width: 64rem) 50rem, 100vw" />
+          <Image src={film.poster.src} alt={film.poster.alt} fill sizes="100vw" />
           <span className={styles.control} aria-hidden>
             <span className={styles.play} />
-            {film.title} · {film.length}
+            <span className={styles.label}>
+              {film.title} · {film.length}
+            </span>
           </span>
         </button>
       )}

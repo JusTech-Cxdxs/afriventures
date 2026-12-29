@@ -1,0 +1,10 @@
+.rail { min-width: 0; }
+/* The row runs to the screen's edges, and its first card lines up with the page. */
+.list { --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2)); display: flex; gap: 1rem; overflow-x: auto; padding: 0.25rem var(--edge) 1.25rem; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; list-style: none; }
+.list::-webkit-scrollbar { display: none; }
+.list > li { flex: none; scroll-snap-align: start; }
+.arrows { display: none; justify-content: flex-end; gap: 0.5rem; margin-top: 0.5rem; }
+.arrows button { width: 2.9rem; height: 2.9rem; border: 1px solid currentColor; border-radius: 50%; font-size: 1.1rem; opacity: 0.85; transition: opacity 0.2s, background-color 0.2s; }
+.arrows button:hover:enabled { background: rgb(127 127 127 / 0.18); }
+.arrows button:disabled { opacity: 0.3; cursor: default; }
+@media (min-width: 48rem) { .list { gap: 1.25rem; } .arrows { display: flex; } }

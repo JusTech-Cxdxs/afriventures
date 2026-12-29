@@ -21,7 +21,9 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
   const [chosen, setChosen] = useState(HOME);
   const [draw, setDraw] = useState<"complete" | "waiting" | "drawing">("complete");
   const figure = useRef<HTMLDivElement>(null);
-  const country = map.countries.find((c) => c.code === chosen) ?? map.countries[0];
+  const cards = useRef<HTMLUListElement>(null);
+  const settle = useRef(0);
+  const picked = useRef(0);
   const roles = [...new Set(map.countries.map((c) => c.role))];
 
   // The map draws itself outward from Nigeria, once. With reduced motion it is simply complete.
@@ -41,13 +43,34 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
     return () => seen.disconnect();
   }, []);
 
+  /** Chooses a country and brings its card to the front of the row. */
+  const pick = (code: string) => {
+    setChosen(code);
+    picked.current = Date.now();
+    const row = cards.current!;
+    const card = row.querySelector<HTMLElement>(`[data-code="${code}"]`)!.parentElement!;
+    row.scrollTo({ left: card.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior: "smooth" });
+  };
+
+  /** Swiping the row lights up the country now at its front. */
+  const swiped = () => {
+    clearTimeout(settle.current);
+    settle.current = window.setTimeout(() => {
+      const row = cards.current!;
+      if (Date.now() - picked.current < 900) return;
+      const front = row.scrollLeft + row.offsetLeft + parseFloat(getComputedStyle(row).paddingLeft);
+      const near = [...row.children].reduce((a, b) => (Math.abs((b as HTMLElement).offsetLeft - front) < Math.abs((a as HTMLElement).offsetLeft - front) ? b : a));
+      setChosen(near.firstElementChild!.getAttribute("data-code")!);
+    }, 140);
+  };
+
   const shape = (c: Country) => {
     const common = {
       className: styles.country,
       "data-role": c.role,
       "data-chosen": c.code === chosen || undefined,
       style: at(c.code === HOME ? 0 : route(c.code).delay + 0.7),
-      onClick: () => setChosen(c.code),
+      onClick: () => pick(c.code),
     };
     return shapes[c.code] ? <path key={c.code} d={shapes[c.code]} {...common} /> : <circle key={c.code} cx={points[c.code][0]} cy={points[c.code][1]} r={6} {...common} />;
   };
@@ -81,32 +104,26 @@ export function WorldMap({ map }: { map: SiteContent["home"]["map"] }) {
         </ul>
       </div>
 
-      <div className={styles.side}>
-        <div className={styles.detail} aria-live="polite">
-          <p className="eyebrow">{map.legend[country.role]}</p>
-          <h3>{country.name}</h3>
-          {country.facts.length ? (
-            <ul>
-              {country.facts.map((f) => (
-                <li key={f}>{f}</li>
+      <p className="visually-hidden" id="choose-country">
+        {map.choose}
+      </p>
+      <ul ref={cards} className={styles.cards} aria-labelledby="choose-country" onScroll={swiped}>
+        {map.countries.map((c) => (
+          <li key={c.code}>
+            <button type="button" data-code={c.code} aria-pressed={c.code === chosen} onClick={() => pick(c.code)}>
+              <span className={styles.role} data-role={c.role}>
+                {map.legend[c.role]}
+              </span>
+              <span className={styles.name}>{c.name}</span>
+              {c.facts.map((f) => (
+                <span key={f} className={styles.fact}>
+                  {f}
+                </span>
               ))}
-            </ul>
-          ) : null}
-        </div>
-        <p className={styles.choose} id="choose-country">
-          {map.choose}
-        </p>
-        <ul className={styles.list} aria-labelledby="choose-country">
-          {map.countries.map((c) => (
-            <li key={c.code}>
-              <button type="button" aria-pressed={c.code === chosen} data-role={c.role} onClick={() => setChosen(c.code)}>
-                {c.name}
-                <span className="visually-hidden">, {map.legend[c.role]}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
-      </div>
+            </button>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

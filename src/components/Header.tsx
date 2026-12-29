@@ -28,14 +28,16 @@ function Columns({ group, onPick }: { group: MenuGroup; onPick: () => void }) {
 type Props = {
   header: SiteContent["header"];
   menu: MenuGroup[];
-  groupLine: string;
   search: SiteContent["search"];
   searchIndex: string;
   theme: SiteContent["theme"];
 };
 
-export function Header({ header, menu, groupLine, search, searchIndex, theme }: Props) {
+export function Header({ header, menu, search, searchIndex, theme }: Props) {
   const [panel, setPanel] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  // The phone's full-screen menu shows everything, or the businesses alone.
+  const [view, setView] = useState<"all" | "businesses">("all");
   const sheet = useRef<HTMLDialogElement>(null);
   const bar = useRef<HTMLElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -47,6 +49,18 @@ export function Header({ header, menu, groupLine, search, searchIndex, theme }: 
   };
 
   useEffect(close, [path]);
+
+  useEffect(() => {
+    const look = () => setScrolled(window.scrollY > 24);
+    look();
+    window.addEventListener("scroll", look, { passive: true });
+    return () => window.removeEventListener("scroll", look);
+  }, []);
+
+  const openSheet = (what: "all" | "businesses") => {
+    setView(what);
+    sheet.current?.showModal();
+  };
 
   useEffect(() => {
     if (!panel) return;
@@ -73,12 +87,7 @@ export function Header({ header, menu, groupLine, search, searchIndex, theme }: 
 
   return (
     <>
-      <div className={styles.strip}>
-        <div className="wrap">
-          <p>{groupLine}</p>
-        </div>
-      </div>
-      <header className={styles.header} ref={bar}>
+      <header className={styles.header} ref={bar} data-solid={scrolled || panel || undefined}>
         <div className={`wrap ${styles.bar}`}>
           <Link href="/" className={styles.home} aria-label={header.home}>
             {logo}
@@ -103,10 +112,6 @@ export function Header({ header, menu, groupLine, search, searchIndex, theme }: 
           <div className={styles.tools}>
           <Search labels={search} index={searchIndex} />
           <ThemeSwitch labels={theme} />
-          <button type="button" className={styles.menuButton} onClick={() => sheet.current?.showModal()} aria-haspopup="dialog">
-            <span className={styles.burger} aria-hidden />
-            <span>{header.menu}</span>
-          </button>
           </div>
         </div>
         <div id="businesses-panel" className={styles.panel} hidden={!panel}>
@@ -127,37 +132,69 @@ export function Header({ header, menu, groupLine, search, searchIndex, theme }: 
         </div>
       </header>
 
-      <dialog ref={sheet} className={styles.sheet} aria-label={header.menu}>
-        <div className={styles.sheetTop}>{logo}</div>
+      <nav className={styles.dock} aria-label={header.navigation}>
+        <button type="button" onClick={() => openSheet("all")} aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M4 7h16M4 12h16M4 17h10" />
+          </svg>
+          {header.menu}
+        </button>
+        <button type="button" onClick={() => openSheet("businesses")} aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z" />
+          </svg>
+          {header.dock.businesses}
+        </button>
+        <button type="button" onClick={() => window.dispatchEvent(new Event("open-search"))} aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m20 20-4.7-4.7" />
+          </svg>
+          {search.open}
+        </button>
+        <Link href={header.contact.href}>
+          <svg viewBox="0 0 24 24" aria-hidden>
+            <path d="M3 6h18v12H3zM3 7l9 7 9-7" />
+          </svg>
+          {header.contact.label}
+        </Link>
+      </nav>
+
+      <dialog ref={sheet} className={styles.sheet} aria-label={header.menu} data-view={view}>
+        <div className={styles.sheetTop}>
+          {logo}
+          <button type="button" onClick={close} aria-label={header.close}>
+            ✕
+          </button>
+        </div>
         <nav className={styles.sheetBody} aria-label={header.navigation}>
           <p className="eyebrow">{header.businesses}</p>
           {menu.map((g) => (
             <details key={g.title} name="business">
-              <summary>{g.title}</summary>
+              <summary>
+                <span className={styles.shot}>
+                  <Image src={g.picture.src} alt="" fill sizes="100vw" />
+                </span>
+                <span className={styles.shotName}>{g.title}</span>
+              </summary>
               <Link href={g.href} className="more" onClick={close}>
                 {g.title}
               </Link>
               <Columns group={g} onPick={close} />
             </details>
           ))}
-          <ul className={styles.sheetLinks}>
-            {[header.about, header.esg, header.careers, ...header.more, header.contact].map((l) => (
-              <li key={l.href}>
-                <Link href={l.href} onClick={close}>
-                  {l.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {view === "all" ? (
+            <ul className={styles.sheetLinks}>
+              {[header.about, header.esg, header.careers, ...header.more, header.contact].map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} onClick={close}>
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </nav>
-        <div className={styles.sheetFoot}>
-          <button type="button" className="button button-quiet" onClick={close}>
-            {header.close}
-          </button>
-          <Link href={header.contactButton.href} className="button" onClick={close}>
-            {header.contactButton.label}
-          </Link>
-        </div>
       </dialog>
     </>
   );

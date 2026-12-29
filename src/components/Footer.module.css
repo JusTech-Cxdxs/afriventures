@@ -22,3 +22,8 @@
   .grid { grid-template-columns: 1.6fr 1fr 1fr 1.2fr; }
   .grid > div:first-child, .grid > div:last-child { grid-column: auto; }
 }
+@media (max-width: 47.99rem) {
+  .banner { padding-block: 1.75rem 1.25rem; margin-bottom: 1.5rem; }
+  .grid { gap: 1.25rem 1rem; }
+  .legal { margin-top: 1.5rem; }
+}

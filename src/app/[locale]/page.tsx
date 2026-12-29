@@ -1,187 +1,181 @@
-import Image from "next/image";
 import Link from "next/link";
-import { Fragment } from "react";
-import { BrandStrip } from "@/components/home/BrandStrip";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
+import { Opening } from "@/components/home/Opening";
+import { Rail } from "@/components/home/Rail";
+import { Shot } from "@/components/home/Shot";
+import { Showcase } from "@/components/home/Showcase";
 import { WorldMap } from "@/components/home/WorldMap";
-import { Slider } from "@/components/slider/Slider";
 import { getContent } from "@/content";
 import styles from "./home.module.css";
 
+const order = (i: number) => ({ "--i": i }) as React.CSSProperties;
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { home, film, brands, slider } = getContent((await params).locale);
-  const { hero, businesses, partners, map, heritage, esg, paths, careers } = home;
+  const { opening, businesses, companies, map, impact, join } = home;
 
   return (
     <>
-      <section className={styles.hero}>
-        <div className={styles.heroPictures}>
-          <Slider label={hero.title} labels={slider} slides={hero.pictures} variant="hero" auto priority sizes="(min-width: 60rem) 62vw, 100vw" />
+      <Opening opening={opening} />
+
+      {/* 2. Figures, on glass, over the foot of the opening */}
+      <ul className={`wrap ${styles.figures}`}>
+        {home.figures.map((f) => (
+          <li key={f.label}>
+            <p className={styles.number}>
+              <CountUp value={f.value} />
+            </p>
+            <p>{f.label}</p>
+          </li>
+        ))}
+      </ul>
+
+      {/* 3. The three businesses */}
+      <section id="businesses" className={styles.band}>
+        <div className={`wrap ${styles.head}`} data-reveal>
+          <h2>{businesses.title}</h2>
+          <p>{businesses.text}</p>
         </div>
-        <div className={styles.heroText}>
-          <p className="eyebrow">{hero.eyebrow}</p>
-          <h1>{hero.title}</h1>
-          <p className="lead">{hero.text}</p>
-          <div className={styles.actions}>
-            <a href={hero.primary.href} className="button">
-              {hero.primary.label}
-            </a>
-            <a href={hero.secondary.href} className="button button-quiet">
-              {hero.secondary.label}
-            </a>
+        <Rail label={businesses.title} labels={slider} className={styles.trio}>
+          {businesses.cards.map((c, i) => (
+            <li key={c.href} data-reveal style={order(i)}>
+              <Link href={c.href} className={`${styles.card} ${styles.tall}`}>
+                <Shot picture={c.picture} sizes="(min-width: 64rem) 26rem, 80vw" />
+                <span className={styles.cardText}>
+                  <span className={styles.cardTitle}>{c.title}</span>
+                  <span>{c.text}</span>
+                  <span className={styles.arrow} aria-hidden>
+                    →
+                  </span>
+                </span>
+              </Link>
+            </li>
+          ))}
+        </Rail>
+      </section>
+
+      {/* 4. Our companies */}
+      <section id="companies" className={`${styles.band} ${styles.forest}`}>
+        <div className={`wrap ${styles.head}`} data-reveal>
+          <h2>{companies.title}</h2>
+          <p>{companies.text}</p>
+          <Link href={companies.link.href} className="more">
+            {companies.link.label}
+          </Link>
+        </div>
+        <Rail label={companies.title} labels={slider} className={styles.companies}>
+          {companies.cards.map((c, i) => (
+            <li key={c.title} data-reveal style={order(Math.min(i, 3))}>
+              <div className={styles.card}>
+                <Shot picture={c.picture} sizes="(min-width: 48rem) 24rem, 75vw" />
+                <span className={styles.cardText}>
+                  <span className={styles.cardTitle}>{c.title}</span>
+                  <span>{c.text}</span>
+                </span>
+              </div>
+            </li>
+          ))}
+        </Rail>
+      </section>
+
+      {/* 5. Vehicle brands, then the moving line of names */}
+      <section id="brands" className={styles.band}>
+        <div className="wrap" data-reveal>
+          <div className={styles.head}>
+            <h2>{home.brands.title}</h2>
+            <p>{home.brands.text}</p>
           </div>
-          <ul className={styles.heroLinks}>
-            {hero.businesses.map((l) => (
-              <li key={l.href}>
-                <a href={l.href}>{l.label}</a>
+          <Showcase brands={brands} labels={slider} label={home.brands.title} />
+        </div>
+        <h3 className="visually-hidden">{home.brands.partnersTitle}</h3>
+        <div className={styles.marquee}>
+          <div>
+            {[0, 1].map((copy) => (
+              <ul key={copy} aria-hidden={copy === 1}>
+                {home.brands.partners.map((name) => (
+                  <li key={name}>{name}</li>
+                ))}
+              </ul>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. Where we work */}
+      <section id="where-we-work" className={`${styles.band} ${styles.night}`}>
+        <div className={`wrap ${styles.head}`} data-reveal>
+          <h2>{map.title}</h2>
+          <p>{map.text}</p>
+        </div>
+        <WorldMap map={map} />
+      </section>
+
+      {/* 7. Film and heritage */}
+      <section id="film" className={`${styles.band} ${styles.filmBand}`}>
+        <div className={`wrap ${styles.head} ${styles.centre}`} data-reveal>
+          <p className="eyebrow">{home.film.eyebrow}</p>
+          <h2>{home.film.title}</h2>
+          <p>{home.film.text}</p>
+          <Link href={home.film.more.href} className="more">
+            {home.film.more.label}
+          </Link>
+        </div>
+        <Film film={film} />
+      </section>
+
+      {/* 8. Impact */}
+      <section id="impact" className={styles.impact}>
+        <div className={styles.impactPicture}>
+          <Shot picture={impact.picture} sizes="100vw" />
+        </div>
+        <div className="wrap" data-reveal>
+          <p className={styles.kicker}>{impact.eyebrow}</p>
+          <h2 className={styles.proof}>{impact.figure.value}</h2>
+          <p className={styles.proofText}>{impact.figure.text}</p>
+          <ul className={styles.pillars}>
+            {impact.pillars.map((p) => (
+              <li key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
               </li>
             ))}
           </ul>
+          <Link href={impact.more.href} className={`more ${styles.lightMore}`}>
+            {impact.more.label}
+          </Link>
         </div>
       </section>
 
-      <section className={styles.figures}>
-        <ul className="wrap">
-          {home.figures.map((f) => (
-            <li key={f.label}>
-              <p className={styles.number}>
-                <CountUp value={f.value} />
-              </p>
-              <p>{f.label}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section id="businesses" className="section">
-        <div className="wrap">
-          <div className={styles.head} data-reveal>
-            <h2>{businesses.title}</h2>
-            <p className="lead">{businesses.text}</p>
+      {/* 9. Careers and work with us */}
+      <section id="work-with-us" className={styles.band}>
+        <div className={`wrap ${styles.join}`}>
+          <div className={styles.careers} data-reveal>
+            <Shot picture={join.picture} sizes="(min-width: 64rem) 44rem, 100vw" />
+            <div>
+              <h2>{join.title}</h2>
+              <p>{join.text}</p>
+              <Link href={join.link.href} className="button button-light">
+                {join.link.label}
+              </Link>
+            </div>
           </div>
-          {businesses.blocks.map((b) => (
-            <Fragment key={b.id}>
-            <article id={b.id} className={styles.business} data-reveal>
-              <div className={styles.blockPictures}>
-                <Slider label={b.title} labels={slider} slides={b.pictures} sizes="(min-width: 60rem) 46rem, 100vw" />
-              </div>
-              <div>
-                <h3>{b.title}</h3>
-                {b.lead ? <p className={styles.blockLead}>{b.lead}</p> : null}
-                <p>{b.text}</p>
-                <ul className={styles.parts}>
-                  {b.links.map((l) => (
-                    <li key={l.href}>
-                      <Link href={l.href}>{l.label}</Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={b.more.href} className="more">
-                  {b.more.label}
-                </Link>
-              </div>
-            </article>
-            {b.id === "mobility" ? <BrandStrip brands={brands} labels={home.brandStrip} /> : null}
-            </Fragment>
-          ))}
-          <div id="partners" className={styles.partners} data-reveal>
-            <h2 className="eyebrow">{partners.title}</h2>
-            <ul>
-              {partners.names.map((n) => (
-                <li key={n}>{n}</li>
+          <div data-reveal>
+            <h2>{join.routesTitle}</h2>
+            <ul className={styles.routes}>
+              {join.routes.map((r) => (
+                <li key={r.href}>
+                  <Link href={r.href}>
+                    <span>
+                      <strong>{r.who}</strong>
+                      {r.text}
+                    </span>
+                    <span aria-hidden>→</span>
+                  </Link>
+                </li>
               ))}
             </ul>
           </div>
-        </div>
-      </section>
-
-      <section id="where-we-work" className={`section ${styles.pale}`}>
-        <div className="wrap">
-          <div className={styles.head}>
-            <h2>{map.title}</h2>
-            <p className="lead">{map.text}</p>
-          </div>
-          <WorldMap map={map} />
-        </div>
-      </section>
-
-      <section id="film" className={`section ${styles.dark}`}>
-        <div className={`wrap ${styles.heritage}`}>
-          <Film film={film} />
-          <div data-reveal>
-            <p className="eyebrow">{heritage.eyebrow}</p>
-            <h2>{heritage.title}</h2>
-            <p>{heritage.text}</p>
-            <p className={styles.motto}>{heritage.motto}</p>
-            <Link href={heritage.more.href} className="more">
-              {heritage.more.label}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section id="esg" className="section">
-        <div className="wrap">
-          <div className={styles.head} data-reveal>
-            <p className="eyebrow">{esg.eyebrow}</p>
-            <h2>{esg.title}</h2>
-            <p className="lead">{esg.text}</p>
-          </div>
-          <div className={styles.impact} data-reveal>
-            <div className={styles.photo}>
-              <Image src={esg.picture.src} alt={esg.picture.alt} fill sizes="(min-width: 60rem) 46rem, 100vw" />
-            </div>
-            <p className={styles.proof}>
-              <strong>{esg.figure.value}</strong>
-              {esg.figure.text}
-            </p>
-          </div>
-          <div className={styles.pillars} data-reveal>
-            {esg.pillars.map((p) => (
-              <div key={p.title}>
-                <h3>{p.title}</h3>
-                <ul>
-                  {p.points.map((x) => (
-                    <li key={x}>{x}</li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          <Link href={esg.more.href} className="more">
-            {esg.more.label}
-          </Link>
-        </div>
-      </section>
-
-      <section className={`section ${styles.pale}`}>
-        <div className="wrap" data-reveal>
-          <h2>{paths.title}</h2>
-          <ul className={styles.routes}>
-            {paths.routes.map((r) => (
-              <li key={r.who}>
-                <h3>{r.who}</h3>
-                <p>{r.text}</p>
-                <Link href={r.link.href} className="more">
-                  {r.link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className={styles.careers}>
-        <div className={styles.careersPhoto}>
-          <Image src={careers.picture.src} alt={careers.picture.alt} fill sizes="(min-width: 60rem) 60vw, 100vw" />
-        </div>
-        <div className={styles.careersText} data-reveal>
-          <h2>{careers.title}</h2>
-          <p className="lead">{careers.text}</p>
-          <Link href={careers.link.href} className={`button ${styles.onGreen}`}>
-            {careers.link.label}
-          </Link>
         </div>
       </section>
     </>
