@@ -73,3 +73,13 @@ export async function cvMonths(): Promise<number> {
     return 12;
   }
 }
+
+/** The name the assistant goes by, set in the admin. */
+export async function assistantName(): Promise<string> {
+  if (!hasDatabase()) return "Chanrai";
+  try {
+    return (await readSetting<{ name?: string }>("assistant"))?.name || "Chanrai";
+  } catch {
+    return "Chanrai";
+  }
+}

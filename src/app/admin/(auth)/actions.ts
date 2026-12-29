@@ -18,8 +18,9 @@ export async function enter(_: Result, data: FormData): Promise<Result> {
   if (!(await allow("sign-in", `${await visitor()} ${email}`, 8, 15)) || !(await allow("account", email, 30, 60))) return { error: BUSY };
   const [user] = await query<{ id: number; password: string; totp_on: boolean }>("select id, password, totp_on from users where email = $1", [email]);
   if (!user || !(await samePassword(String(data.get("password") ?? ""), user.password))) return { error: "That email and password do not match." };
-  await signIn(user.id, user.totp_on);
-  if (user.totp_on) redirect("/admin/code");
+  const keep = data.get("remember") === "on";
+  await signIn(user.id, user.totp_on, keep);
+  if (user.totp_on) redirect(keep ? "/admin/code?keep=1" : "/admin/code");
   await log(user, "Signed in");
   redirect("/admin");
 }
@@ -32,7 +33,7 @@ export async function enterCode(_: Result, data: FormData): Promise<Result> {
   const [{ totp }] = await query<{ totp: string }>("select totp from users where id = $1", [user.id]);
   if (!fits(unseal(totp), field(data, "code"))) return { error: "That code is not right. Codes change every half minute." };
   await signOut();
-  await signIn(user.id);
+  await signIn(user.id, false, data.get("remember") === "on");
   await log(user, "Signed in");
   redirect("/admin");
 }

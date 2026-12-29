@@ -1,12 +1,13 @@
 import { redirect } from "next/navigation";
-import { Frame, type Group } from "@/components/admin/Frame";
+import { Suspense } from "react";
+import { AdminShell, type Group } from "@/components/admin/AdminShell";
+import { NavProgress } from "@/components/ejo/NavProgress";
 import { Unsaved } from "@/components/admin/Unsaved";
-import { builtIn } from "@/content";
-import { type Area, can } from "@/lib/roles";
+import { type Area, can, ROLES } from "@/lib/roles";
 import { seen } from "@/server/access";
 import { requireUser } from "@/server/auth";
-import { credit } from "@/server/credit";
 import { hasDatabase, query } from "@/server/db";
+import { platform } from "@/server/platform";
 import { leave } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -53,10 +54,12 @@ export default async function Layout({ children }: { children: React.ReactNode }
     links: g.links.filter((l) => can(user, l.area)).map(({ area, ...l }) => (area === "enquiries" ? { ...l, count: Number(count) } : l)),
   })).filter((g) => g.links.length);
   return (
-    <Frame groups={groups} name={user.name} theme={builtIn("en").theme} leave={leave}>
+    <AdminShell groups={groups} user={{ name: user.name, email: user.email, role: ROLES[user.role] }} platform={platform()} enquiries={Number(count)} leave={leave}>
+      <Suspense>
+        <NavProgress />
+      </Suspense>
       <Unsaved />
       {children}
-      {credit() ? <p className="credit">{credit()}</p> : null}
-    </Frame>
+    </AdminShell>
   );
 }

@@ -23,7 +23,7 @@ export default async function People() {
           </thead>
           <tbody>
             {people.map((p) => (
-              <tr key={p.id}>
+              <tr key={p.id} id={`p${p.id}`}>
                 <th scope="row">{p.name}{p.id === me.id ? <> <span className="tag">you</span></> : null}{p.totp_on ? <> <span className="tag" data-tone="quiet">2 steps</span></> : null}</th>
                 <td data-label="Email">{p.email}</td>
                 <td data-label="Last sign-in">{p.last_sign_in?.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) ?? "Never"}</td>

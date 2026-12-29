@@ -13,6 +13,7 @@
     "db:migrate": "node --env-file-if-exists=.env scripts/migrate.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
     "@fontsource-variable/public-sans": "^6.0.1",
     "@fontsource/source-serif-4": "^6.0.2",
     "next": "^16.5.3",

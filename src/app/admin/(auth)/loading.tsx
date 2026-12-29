@@ -1,6 +1,6 @@
-import { HexLoader } from "@/components/admin/HexLoader";
-import { credit } from "@/server/credit";
+import { EjoLoader } from "@/components/ejo/EjoLoader";
+import { platform } from "@/server/platform";
 
 export default function Loading() {
-  return <HexLoader label="Loading" credit={credit()} />;
+  return <EjoLoader name={platform().name} />;
 }
