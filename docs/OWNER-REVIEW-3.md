@@ -26,5 +26,5 @@ These points replace anything different in the earlier lists. Tick each line aft
 - [x] Remove the "Vehicle brands" row completely. The partner logos stay on the homepage line and on the business pages only.
 
 ## 6. Phone menu
-- [ ] Remove the email, phone and address from the menu, so that it is open and clear. They stay on the Contact page and in the footer. When the AI assistant is built, they also go under Contact inside it.
-- [ ] Theme choice: one low row, about 44 px high, with a small icon and its word side by side in each of the three parts: Light, Dark, Device. No word goes onto a second line. The full name "Same as my device" stays as the label for screen readers and in the desktop menu.
+- [x] Remove the email, phone and address from the menu, so that it is open and clear. They stay on the Contact page and in the footer. When the AI assistant is built, they also go under Contact inside it.
+- [x] Theme choice: one low row, about 44 px high, with a small icon and its word side by side in each of the three parts: Light, Dark, Device. No word goes onto a second line. The full name "Same as my device" stays as the label for screen readers and in the desktop menu.

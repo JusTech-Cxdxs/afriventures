@@ -19,10 +19,9 @@ type Props = {
   searchIndex: string;
   theme: SiteContent["theme"];
   language: SiteContent["language"];
-  company: SiteContent["company"];
 };
 
-export function Header({ header, menu, pictures, search, searchIndex, theme, language, company }: Props) {
+export function Header({ header, menu, pictures, search, searchIndex, theme, language }: Props) {
   const [panel, setPanel] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   // The wide menu: the business under the pointer, and the picture it or one of its links shows.
@@ -244,24 +243,6 @@ export function Header({ header, menu, pictures, search, searchIndex, theme, lan
               </Link>
               ))}
             </nav>
-            <address className={styles.reach}>
-              <a href={`mailto:${company.email}`}>
-                <Icon name="contact" size={18} />
-                {company.email}
-              </a>
-              {company.phone ? (
-                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
-                  <Icon name="phone" size={18} />
-                  {company.phone}
-                </a>
-              ) : null}
-              {company.address ? (
-                <p>
-                  <Icon name="pin" size={18} />
-                  {company.address}
-                </p>
-              ) : null}
-            </address>
           </div>
           {/* One tidy block: the colour choice, then language and contact side by side. */}
           <div className={styles.drawerFoot}>
