@@ -63,7 +63,7 @@ Committed to responsible growth, we create lasting value for our people, our par
 - **Environment:** sustainable farming through agricultural extension programmes; partnering with smallholder farmers; responsible sourcing and processing
 - **Social:** contract farming; group-owned public health centres focused on women and child care; continuous learning; specialised courses at renowned institutions in Finance, IT, Production, Business Management and more
 - **Governance:** 165+ years of heritage; sustainable value creation; enduring partnerships; joint ventures with reputable international partners
-- **Community health:** G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. Support for Indo Eye Care, Lagos, and an eye hospital in Abuja (confirm its exact name). Blood donation drives and revived healthcare centres.
+- **Community health:** the group's primary healthcare centres, including G. D. Chanrai Memorial Hospital, Yola, and G. K. Chanrai Memorial Hospital, Zaria, have served over 1.7 million people. (Do not say the two hospitals alone served that number.) Support for Indo Eye Care, Lagos, and an eye hospital in Abuja (confirm its exact name). Blood donation drives and revived healthcare centres.
 
 ## Careers
 Build your career with us. Explore opportunities across our businesses and locations. No open roles are supplied yet: invite CVs by email instead of showing an empty list.
