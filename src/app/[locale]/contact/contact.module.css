@@ -19,24 +19,24 @@
 }
 
 .offices { background: var(--pale); scroll-margin-top: 4rem; }
-/* Columns, not a grid: an open country never leaves a hole beside it. */
-.countries { margin-top: 1.75rem; column-gap: 0.75rem; }
-.countries details { break-inside: avoid; margin-bottom: 0.75rem; min-width: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
+/* An open country takes the whole width, and the closed ones fill in around it. */
+.countries { display: grid; grid-auto-flow: row dense; align-items: start; gap: 0.75rem; margin-top: 1.75rem; }
+.countries details { min-width: 0; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); }
 .countries summary { display: flex; align-items: center; gap: 0.75rem; min-height: 3.5rem; padding: 0.5rem 1.25rem; cursor: pointer; list-style: none; }
 .countries summary::-webkit-details-marker { display: none; }
 .countries summary h3 { flex: 1; }
 .countries summary span { min-width: 1.75rem; padding: 0.1rem 0.5rem; border-radius: 2rem; background: var(--pale); color: var(--muted); font-size: 0.85rem; text-align: center; }
 .countries summary::after { content: ""; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); rotate: 45deg; transition: rotate 0.2s; }
+.countries details[open] { grid-column: 1 / -1; }
 .countries details[open] summary::after { rotate: -135deg; }
-.countries ul { padding: 0 1.25rem; list-style: none; }
+.countries ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); column-gap: 1.5rem; row-gap: 0.75rem; padding: 0 1.25rem; list-style: none; }
 .countries li { padding-top: 0.5rem; border-top: 1px solid var(--rule); line-height: 1.4; }
-.countries li + li { margin-top: 0.5rem; }
 .countries strong { display: block; font-weight: 600; color: var(--ink); }
 .countries a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--accent); overflow-wrap: anywhere; }
 .countries p { padding: 0.5rem 1.25rem 0; font-size: 0.9rem; color: var(--muted); }
 .countries details > :last-child { padding-bottom: 1rem; }
-@media (min-width: 40rem) { .countries { columns: 2; } }
-@media (min-width: 64rem) { .countries { columns: 3; } }
+@media (min-width: 40rem) { .countries { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 64rem) { .countries { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 29.99rem) {
   .teams li { padding-inline: 0.85rem; }
   .teams a { font-size: 0.85rem; white-space: nowrap; }

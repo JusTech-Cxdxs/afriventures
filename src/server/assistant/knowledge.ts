@@ -53,12 +53,15 @@ export function core(content: SiteContent, country = "") {
     `${company.name}: ${company.tagline}. ${company.groupLine}.`,
     ...contactFacts(content, country),
     `Businesses:\n${businessPages.map((p) => `- ${p.title} (/${p.slug}): ${first(p.intro)}`).join("\n")}`,
-    `Vehicle brands: ${vehicleBrands(content).join(", ")} (/mobility-solutions)`,
+    `Vehicle brands, of all kinds: ${vehicleBrands(content).join(", ")} (/mobility-solutions)`,
+    ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.filter((x) => x.id === "commercial-vehicles" || x.id === "passenger-vehicles") ?? []).map((x) => `${x.title}: ${x.text?.[0] ?? ""}`),
     ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.flatMap((x) => x.items ?? []) ?? [])
       .filter((x) => x.logos?.length && x.title)
       .map((x) => `${x.title} (/mobility-solutions): ${x.logos!.join(", ")}`),
     `Certifications (/esg): ${content.logos.certifications.filter((c) => !c.hidden).map((c) => c.name).join(", ")}`,
-    `Offices and companies in: ${offices.countries.map((c) => c.name).join(", ")} (/contact). This is not a list of where it buys or sells.`,
+    // Every country is named with its companies, so that none is ever denied. A long list is only counted.
+    `Offices and companies, by country (/contact): ${offices.countries.map((c) => `${c.name}: ${c.companies.length > 2 ? `${c.companies.length} companies` : c.companies.map((x) => `${x.name} ${x.email}`).join(" and ")}`).join("; ")}. This is not a list of where it buys or sells.`,
+    ...(businessPages.find((p) => p.slug === "agro-commodities")?.sections.filter((x) => x.id === "what-we-export") ?? []).map((x) => `${x.title} (/agro-commodities): ${x.items?.map((i) => i.title).join(", ")}`),
     `Pages: /about, /esg, /news, /careers, /privacy. Teams: ${contactPage.teams.map((t) => `/contact#${t.id} ${t.who}`).join("; ")}`,
     `Job openings now: ${jobs.map((j) => `${j.title}, ${j.location}`).join("; ") || "none listed; a CV can be sent at /contact#careers"}`,
   ].join("\n");
@@ -75,8 +78,10 @@ function contactFacts(content: SiteContent, country: string) {
   const others = content.offices.countries.filter((c) => c.address && c.code !== own.code).map((c) => `${c.name}: ${described(officeOf(content, c))}`);
   return [
     `General contact: ${content.company.name}, ${content.company.email}. Page /contact`,
-    own.country ? `The visitor's country is ${own.country}. Its office: ${described(own)}.` : "The visitor's country has no office or is not known: give the general email, or ask which country.",
-    `Other addresses: ${others.join("; ")}. Asked for an address, give the visitor's office and name the other countries. Never give one country's address or number as another's.`,
+    own.country
+      ? `The visitor's country is ${own.country}. Its office: ${described(own)}.`
+      : "The visitor's country is NOT known. Until they name it, give no street address and no opening hours: give the general email and ask which country they are in.",
+    `Addresses of particular countries, only for a visitor in that country or asking about it: ${others.join("; ")}. Asked for an address, give the visitor's office and name the other countries. Never give one country's address, hours or number as another's.`,
   ];
 }
 
