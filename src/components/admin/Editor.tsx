@@ -98,6 +98,15 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
                 {controls}
               </div>
             );
+          // A block of the homepage has nothing to open: its buttons sit on its row.
+          if (path === "home.layout")
+            return (
+              <div key={i} className="entry row">
+                <strong>{nameOf(item, i)}</strong>
+                {hidden ? <span className="tag">hidden</span> : null}
+                {controls}
+              </div>
+            );
           const picture = pictureOf(item);
           return (
             <details key={i}>
@@ -127,8 +136,6 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
   if (isPlain(value)) {
     const { all, required } = keysOf(samples);
     const object = value;
-    // Home blocks are only moved and hidden; their words are changed in their own parts.
-    if (path === "home.layout") return <p className="muted">Use the buttons to move this block or to take it off the homepage.</p>;
     const fields = all.filter((key) => (key !== "hidden" || required.includes(key)) && !(key === "id" && "hidden" in object) && !UNUSED.includes(`${path}.${key}`)).map((key) => {
       const set = (v: unknown) => {
         const next = { ...object, [key]: v };

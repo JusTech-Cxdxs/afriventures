@@ -57,7 +57,8 @@ const step = async (name, job) => {
   try {
     await job();
   } catch (error) {
-    ok(name, false, error.message.split("\n")[0]);
+    await admin.page.screenshot({ path: `${SHOTS}fail-${results.length}.png` }).catch(() => {});
+    ok(name, false, error.message.split("\n").slice(0, 8).join(" / "));
   }
 };
 
@@ -401,6 +402,96 @@ await step("email", async () => {
   await sql("delete from settings where key = 'reply'");
 });
 
+/* The homepage blocks, the welcome screen, search, the bell and unsaved changes */
+const part = (title) => a.locator("[data-part]", { hasText: title });
+const openPart = async (page, title) => {
+  await a.goto(`${SITE}/admin/pages/${page}`);
+  await a.waitForLoadState("networkidle");
+  // A part that is pressed before the page is ready does not open: press until it says it is open.
+  const header = part(title).locator("> button");
+  for (let i = 0; i < 20 && (await header.getAttribute("aria-expanded")) !== "true"; i++) {
+    await header.click();
+    await a.waitForTimeout(500);
+  }
+  await part(title).locator(".bar").waitFor();
+  return part(title);
+};
+const publish = async (box) => {
+  await box.getByRole("button", { name: "Publish", exact: true }).click();
+  await said(a, "Published");
+};
+const undo = async (box) => {
+  await box.getByRole("button", { name: "Undo last publish" }).click();
+  await said(a, "undone");
+};
+const headings = async () => {
+  const v = await person();
+  await v.page.goto(SITE);
+  const list = await v.page.locator("main h2").allTextContents();
+  await v.context.close();
+  return list.join(" | ");
+};
+await step("move and hide homepage blocks", async () => {
+  const before = await headings();
+  const box = await openPart("home", "Order of the homepage");
+  const n = await box.getByRole("button", { name: "Move up" }).count();
+  await box.getByRole("button", { name: "Move up" }).nth(n - 1).click();
+  await publish(box);
+  const moved = await headings();
+  ok("a block moved on the homepage is moved for visitors", moved !== before && moved.split(" | ").sort().join() === before.split(" | ").sort().join(), moved);
+  await undo(box);
+  ok("undo puts the order back", (await headings()) === before);
+  await box.getByLabel("Show on the website").last().uncheck();
+  await publish(box);
+  ok("a hidden block leaves the homepage", (await headings()).length < before.length);
+  await undo(box);
+  ok("and comes back with undo", (await headings()) === before);
+});
+await step("welcome screen settings", async () => {
+  const shown = async () => (await (await admin.context.request.get(SITE)).text()).includes(`style="--t:`);
+  ok("the welcome screen is on the site", await shown());
+  const box = await openPart("site", "Welcome screen");
+  await box.locator("input[type=checkbox]").uncheck();
+  await publish(box);
+  ok("it can be switched off", !(await shown()));
+  await undo(box);
+  ok("and on again", await shown());
+  const length = box.locator("select, input:not([type=checkbox])").first();
+  const was = await length.inputValue();
+  const options = await length.locator("option").allInnerTexts();
+  if (options.length) await length.selectOption({ index: options.length - 1 });
+  else await length.fill("5");
+  const now = await length.inputValue();
+  await publish(box);
+  ok("its length can be changed", was !== now && (await (await admin.context.request.get(SITE)).text()).includes(`style="--t:${now}s"`), `${was} to ${now}`);
+  await undo(box);
+});
+await step("search, bell, unsaved changes", async () => {
+  await a.goto(`${SITE}/admin`);
+  await a.waitForLoadState("networkidle");
+  await a.keyboard.press("Control+k");
+  await a.locator("dialog[open] input").fill("Visitor buy");
+  await a.locator("dialog[open] .hit", { hasText: "Visitor buy" }).first().waitFor();
+  await a.keyboard.press("Enter");
+  await a.waitForURL(/enquiries\/\d+/);
+  ok("search (Ctrl K) finds an enquiry and opens it", true);
+  await a.locator("header button[aria-label*=otification]").first().click();
+  await a.getByText("Visitor", { exact: false }).first().waitFor();
+  ok("the bell lists what is waiting", true);
+  const box = await openPart("home", "Work with us");
+  await box.locator("input[type=text], textarea").first().fill("Changed and not saved");
+  let asked = "";
+  a.removeAllListeners("dialog");
+  a.once("dialog", (d) => {
+    asked = d.message();
+    d.dismiss();
+  });
+  await a.locator("aside a[href='/admin/news']").click();
+  await a.waitForTimeout(800);
+  ok("leaving with unsaved changes asks first", asked.includes("without saving") && a.url().includes("/pages/home"), asked);
+  a.on("dialog", (d) => d.accept());
+});
+
 /* A table of 200 rows, and every screen on a phone and a desktop */
 await sql("insert into enquiries (team, kind, business, name, email, message, country, created_at) select 'mobility', (array['buy','supply','partnership','press','other'])[1 + i % 5], 'mobility', 'Person ' || i, 'p' || i || '@example.com', 'A longer message number ' || i, 'Nigeria', now() - make_interval(hours => i) from generate_series(1, 200) i");
 await step("200 rows", async () => {
@@ -410,7 +501,7 @@ await step("200 rows", async () => {
 });
 const screens = ["", "/enquiries", "/news", "/jobs", "/pages", "/pages/home", "/media", "/logos", "/companies", "/menus", "/teams", "/email", "/people", "/activity", "/account", "/visitors"];
 const state = await admin.context.storageState();
-for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ["desk", { viewport: { width: 1440, height: 900 } }]])
+for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ["tablet", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["desk", { viewport: { width: 1440, height: 900 } }]])
   for (const theme of ["light", "dark"]) {
     await step(`${size} ${theme}`, async () => {
       const u = await person({ ...options, storageState: state });

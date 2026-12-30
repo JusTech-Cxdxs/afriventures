@@ -151,3 +151,7 @@ a.stat:hover { border-color: var(--accent); }
 .admin input.title { font-size: 1.5rem; font-weight: 700; min-height: 3.25rem; }
 .add { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .mail-preview { width: 100%; height: 26rem; border: 1px solid var(--rule); border-radius: 0.6rem; background: #fff; }
+
+/* A row that is only moved and hidden. */
+body.admin .entry.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: 0.6rem; }
+body.admin .entry.row .actions { margin: 0; }
