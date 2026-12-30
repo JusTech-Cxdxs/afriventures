@@ -28,7 +28,7 @@ export default async function People() {
                 <td data-label="Email">{p.email}</td>
                 <td data-label="Last sign-in">{p.last_sign_in?.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) ?? "Never"}</td>
                 <td>
-                  <ActionForm key={`${p.role} ${p.team}`} action={savePerson} submit="Save" className="actions" quiet>
+                  <ActionForm action={savePerson} submit="Save" className="actions" quiet>
                     <input type="hidden" name="id" value={p.id} />
                     <select name="role" defaultValue={p.role} aria-label={`Role of ${p.name}`} style={{ width: "auto", flex: "1 1 9rem" }}>{roles}</select>
                     <select name="team" defaultValue={p.team} aria-label={`Team of ${p.name}`} style={{ width: "auto", flex: "1 1 8rem" }}>{teamChoices}</select>

@@ -215,7 +215,9 @@ for (const [role, { yes, no }] of Object.entries(allowed)) {
     const wrong = [];
     for (const [list, wanted] of [[yes, true], [no, false]])
       for (const path of list) {
-        await p.goto(`${SITE}/admin/${path}`);
+        // A screen that is not theirs sends them away while it loads.
+        await p.goto(`${SITE}/admin/${path}`).catch(() => {});
+        await p.waitForLoadState("networkidle");
         const there = new URL(p.url()).pathname === `/admin/${path}`;
         const inMenu = (await p.locator(`aside nav a[href='/admin/${path}']`).count()) > 0;
         if (there !== wanted || inMenu !== wanted) wrong.push(path);
@@ -340,7 +342,7 @@ await step("news", async () => {
 
 /* Large files, in pieces */
 await step("media", async () => {
-  const picture = await sharp(Buffer.from(Array.from({ length: 2400 * 1700 * 3 }, () => (Math.random() * 256) | 0)), { raw: { width: 2400, height: 1700, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
+  const picture = await sharp(Buffer.from(Array.from({ length: 2600 * 1800 * 3 }, () => (Math.random() * 256) | 0)), { raw: { width: 2600, height: 1800, channels: 3 } }).png({ compressionLevel: 0 }).toBuffer();
   const film = Buffer.concat([readFileSync(new URL("../public/brands/baic.mp4", import.meta.url)), Buffer.alloc(35 * 1024 * 1024)]).subarray(0, 35 * 1024 * 1024);
   writeFileSync(`${SHOTS}big.png`, picture);
   writeFileSync(`${SHOTS}big.mp4`, film);
@@ -412,7 +414,13 @@ for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }
   for (const theme of ["light", "dark"]) {
     await step(`${size} ${theme}`, async () => {
       const u = await person({ ...options, storageState: state });
-      await u.context.addInitScript((t) => localStorage.setItem("theme", t), theme);
+      await u.context.addInitScript((t) => {
+        try {
+          localStorage.setItem("theme", t);
+        } catch {
+          // The email preview is sandboxed.
+        }
+      }, theme);
       const wide = [];
       for (const path of screens) {
         await u.page.goto(`${SITE}/admin${path}`);

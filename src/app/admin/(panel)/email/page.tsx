@@ -19,7 +19,7 @@ export default async function Email() {
       <h1>Email (SMTP)</h1>
       <p>The mail account the website sends from. Messages to visitors and to your teams go through it.</p>
 
-      <ActionForm key={JSON.stringify([mail?.host, mail?.port, mail?.user, mail?.from])} action={saveMail} submit="Save" guard>
+      <ActionForm action={saveMail} submit="Save" guard>
         <div className="row">
           <label>Mail server (SMTP)<input name="host" defaultValue={mail?.host} placeholder="smtp.example.com" required /></label>
           <label>Port<input name="port" type="number" defaultValue={mail?.port ?? 587} required /></label>

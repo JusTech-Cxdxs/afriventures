@@ -79,7 +79,7 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
         </div>
       </div>
 
-      <ActionForm key={`${e.status} ${e.assignee} ${e.stage} ${history.length}`} action={updateEnquiry} submit="Save" guard>
+      <ActionForm action={updateEnquiry} submit="Save" guard>
         <input type="hidden" name="id" value={id} />
         <div className="row">
           <label>Status
@@ -101,14 +101,14 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
             </label>
           ) : null}
         </div>
-        <label>Add a note (only your colleagues see it)<textarea name="note" maxLength={4000} /></label>
+        <label>Add a note (only your colleagues see it)<textarea key={history.length} name="note" maxLength={4000} /></label>
       </ActionForm>
 
-      <ActionForm key={`reply ${history.length}`} action={replyEnquiry} submit="Send reply" guard>
+      <ActionForm action={replyEnquiry} submit="Send reply" guard>
         <input type="hidden" name="id" value={id} />
         <h2>Reply to {e.name}</h2>
         <label>Subject<input name="subject" defaultValue={`Your message to Afri Ventures (${id})`} maxLength={200} required /></label>
-        <label>Message<textarea name="reply" maxLength={8000} rows={7} required /></label>
+        <label>Message<textarea key={history.length} name="reply" maxLength={8000} rows={7} required /></label>
         <p className="muted">Sent from the website’s mail server. Their answer comes to {user.email}.</p>
       </ActionForm>
 
