@@ -11,7 +11,11 @@ const plain = (v: unknown): v is Plain => typeof v === "object" && v !== null &&
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
 /** Companies are told apart only by name, which staff may change: only those listed here are ever added. */
-const NEW_COMPANIES = ["Afcott Cameroon Sarl (Auto)"];
+const NEW_COMPANIES = [
+  "Afcott Cameroon Sarl (Auto)",
+  "KC Agro Limited", "KC Realty Limited", "Evershine Ventures Limited", "Afri Investments Limited",
+  "KC Investments Limited", "Afri Foods Limited", "Afri Auto Limited", "Afri Fisheries Limited",
+];
 const identity = (v: unknown) => (plain(v) ? String(v.id ?? v.slug ?? v.code ?? (v.email ? (v.name ?? "") : "")) : "");
 const mayAdd = (v: unknown) => plain(v) && (v.id ?? v.slug ?? v.code) !== undefined ? true : NEW_COMPANIES.includes((v as Plain).name as string);
 
