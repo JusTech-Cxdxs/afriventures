@@ -3,7 +3,13 @@ import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from
 import { marked, plainly, rank } from "@/lib/finder";
 import styles from "./Combo.module.css";
 
-export type Choice = { value: string; label: string; also?: string[] };
+export type Choice = {
+  value: string;
+  label: string;
+  also?: string[];
+  /** Stays under every other match: "Niger" typed on the way to "Nigeria" must not put it first. */
+  last?: boolean;
+};
 
 type Props = {
   options: Choice[];
@@ -48,7 +54,7 @@ export function Combo({ options, label: title, name, value, defaultValue, onChan
   // The empty choice of a required field is only its placeholder.
   const offered = required ? options.filter((o) => o.value !== "") : options;
   const found = query
-    ? offered.map((o, i) => ({ o, i, r: rank(query, o.label, o.also) })).filter((x) => x.r !== null).sort((a, b) => a.r! - b.r! || a.i - b.i).map((x) => x.o)
+    ? offered.map((o, i) => ({ o, i, r: rank(query, o.label, o.also) })).filter((x) => x.r !== null).sort((a, b) => Number(a.o.last ?? false) - Number(b.o.last ?? false) || a.r! - b.r! || a.i - b.i).map((x) => x.o)
     : offered;
   const picked = current && !(required && current.value === "") ? current.label : free ? chosen : "";
 

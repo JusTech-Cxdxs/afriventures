@@ -13,7 +13,7 @@ type Props = {
   offices: Office[];
   /** The country of the connection when the page was asked for. */
   guess: string;
-  /** Every country of the world, those with a company first. */
+  /** The countries with a company, and one row for everywhere else. */
   countries: Choice[];
   words: { title: string; country: string; all: string; email: string; call: string; noMatch: string; clear: string };
   styles: Record<string, string>;

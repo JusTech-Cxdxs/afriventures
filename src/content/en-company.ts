@@ -259,6 +259,7 @@ export const contactPage: SiteContent["contactPage"] = {
     country: "Country (optional)",
     countryRequired: "Country",
     noMatch: "No match",
+    elsewhere: "Another country",
     clear: "Clear",
     part: "Which part of Other Ventures?",
     cv: "Your CV (PDF or Word, up to 5 MB)",

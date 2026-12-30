@@ -23,7 +23,7 @@ const CASES = [
   ["AE", "United Arab Emirates", "Afri Ventures FZE", "dubai@afriventures.com"],
   ["GH", "Ghana", "Afcott Ghana Ltd", "ghana@afcott.com"],
   ["CI", "Côte d’Ivoire", "Afcott CI Sarl", "ivc@afcott.com"],
-  ["DE", "Germany", "Afri Ventures", "africa@afriventures.com"],
+  ["DE", "Another country", "Afri Ventures", "africa@afriventures.com"],
   ["", "", "Afri Ventures", "africa@afriventures.com"],
 ];
 

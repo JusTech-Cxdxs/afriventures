@@ -66,7 +66,7 @@ Compared with afriventures.com/contact-us, entry by entry. Every company name an
 Every dropdown on the website and in the admin can be searched by typing, as in EJO 100. Today they are plain select boxes: "Your nearest office" (hero of Contact), the contact form (what it is about, business, part, country), and in the admin enquiries, people, email designs, media library, editor and mail server.
 - [x] One component, written new and clean for this project, used everywhere. A field that opens a list; typing filters it at once; the text typed is marked in the results; "No match" when there is none; a cross to clear where empty is allowed.
 - [x] Search forgives accents, capitals and other names: "cote", "ivory coast" and "CI" find Cote d'Ivoire; "uae", "emirates" and "dubai" find United Arab Emirates.
-- [x] Country in the form: all countries of the world, those where the group has a company first. No more "Another country".
+- [x] Country in the form and at the top of the page: only the countries where the group has a company, then "Another country". Typing the name of any other country finds that last row. (Changed by the owner on 30 December, 14:17; before, all countries of the world.)
 - [x] Phone: the text in the field is at least 16 px, so that the iPhone does not zoom; the list stays above the keyboard, scrolls by itself, and closes on a tap outside; rows at least 44 px high.
 - [x] Keyboard and screen reader: arrows, Enter, Escape, Tab; role combobox and listbox. The form still sends the same values, required fields still stop it with a clear message, and the country guess still fills in.
 - [x] It is never cut off by a card or the edge of the screen, and opens upwards when there is no room. Light and dark.

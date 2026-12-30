@@ -210,6 +210,7 @@ export type SiteContent = {
       company: string;
       country: string;
       noMatch: string;
+      elsewhere: string;
       clear: string;
       /** Asked when Other Ventures is chosen */
       part: string;

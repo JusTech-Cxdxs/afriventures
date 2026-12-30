@@ -6,7 +6,7 @@ import { NearestOffice } from "@/components/page/NearestOffice";
 import { OfficeList } from "@/components/page/OfficeList";
 import type { SiteContent } from "@/content/types";
 import { PARTS } from "@/lib/kinds";
-import { countryName, worldChoices } from "@/lib/countries";
+import { countryChoices } from "@/lib/countries";
 import { countryOf, general, officeOf } from "@/lib/office";
 import { connectionCountry } from "@/server/place";
 import { Icon } from "@/components/Icon";
@@ -50,8 +50,8 @@ export default async function Contact({ params }: Props) {
   const { contactPage, company, header, offices, businessPages } = content;
   // The office of the country the connection comes from, if any; the visitor can change it.
   const code = connectionCountry(await headers());
-  const guess = countryOf(content, code)?.name ?? countryName(code.length === 2 ? code : "");
-  const countries = worldChoices(offices.countries);
+  const guess = countryOf(content, code)?.name ?? (code.length === 2 ? contactPage.form.elsewhere : "");
+  const countries = countryChoices(offices.countries, contactPage.form.elsewhere);
   const parts = businessPages.find((p) => p.slug === "other-ventures")?.sections ?? [];
   // A phone number and address are shown for a team once they are entered in the admin.
   const details = await publicContacts();

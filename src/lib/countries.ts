@@ -35,17 +35,12 @@ export function countryName(code: string) {
 }
 
 /**
- * Every country, those where the group has a company first and under the names the site uses for them.
- * The value sent is the name, as before. Made on the server, so that the page and the browser agree.
+ * The countries where the group has a company, then one row for everywhere else. That row is also found by the
+ * name of any other country, so that typing "Germany" does not end in nothing. The value sent is the name.
  */
-export function worldChoices(own: { code: string; name: string }[]): Choice[] {
+export function countryChoices(own: { code: string; name: string }[], elsewhere: string): Choice[] {
   const also = (code: string) => [code, ...(ALSO[code] ?? [])];
-  const first = own.map((c) => ({ value: c.name, label: c.name, also: also(c.code) }));
   const has = new Set(own.map((c) => c.code));
-  const rest = CODES.split(" ")
-    .filter((code) => !has.has(code))
-    .map((code) => ({ code, name: countryName(code) }))
-    .sort((a, b) => a.name.localeCompare(b.name, "en"))
-    .map((c) => ({ value: c.name, label: c.name, also: also(c.code) }));
-  return [...first, ...rest];
+  const others = CODES.split(" ").filter((code) => !has.has(code)).flatMap((code) => [countryName(code), ...(ALSO[code] ?? [])]);
+  return [...own.map((c) => ({ value: c.name, label: c.name, also: also(c.code) })), { value: elsewhere, label: elsewhere, also: others, last: true }];
 }
