@@ -14,8 +14,8 @@ export function Mark({ name, src, href }: { name: string; src: string; href?: st
   );
 }
 
-/** The named entries that are still shown, in the order they are named. */
-const shown = <T extends Logo | Certification>(names: string[], all: T[]) => names.flatMap((n) => all.filter((e) => e.name === n && !e.hidden));
+/** The entries pointed to that are still shown, in that order. */
+const shown = <T extends Logo | Certification>(names: string[], all: T[]) => names.flatMap((n) => all.filter((e) => (e.id ?? e.name) === n && !e.hidden));
 
 /** The logos that belong beside a topic. */
 export function Marks({ names, logos, label }: { names?: string[]; logos: SiteContent["logos"]; label: string }) {

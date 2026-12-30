@@ -2,13 +2,13 @@
 import { startTransition, useActionState, useEffect, useState } from "react";
 import { type Changed, changePart } from "@/app/admin/(panel)/pages/actions";
 import { Icon } from "@/components/Icon";
-import { Field } from "./Editor";
+import { Field, type Names, NamesContext } from "./Editor";
 import { setDirty } from "./Unsaved";
 
-type Props = { page: string; index: number; title: string; note?: string; picture: string; path: string; samples: unknown[]; value: unknown; draft: boolean; changed: boolean; history: number; single: boolean };
+type Props = { page: string; index: number; title: string; note?: string; picture: string; path: string; samples: unknown[]; value: unknown; draft: boolean; changed: boolean; history: number; single: boolean; names: Names };
 
 /** One part of a page: closed until opened, with its own Publish. */
-export function Part({ page, index, title, note, picture, path, samples, single, ...initial }: Props) {
+export function Part({ page, index, title, note, picture, path, samples, single, names, ...initial }: Props) {
   const [open, setOpen] = useState(single);
   const [value, setValue] = useState(initial.value);
   const [state, setState] = useState({ draft: initial.draft, changed: initial.changed, history: initial.history });
@@ -45,6 +45,7 @@ export function Part({ page, index, title, note, picture, path, samples, single,
         <div className="editor">
           {note ? <p className="muted">{note}</p> : null}
           {state.draft ? <p className="note">You are looking at a draft that visitors do not see yet.</p> : null}
+          <NamesContext.Provider value={names}>
           <Field
             value={value}
             samples={samples}
@@ -55,6 +56,7 @@ export function Part({ page, index, title, note, picture, path, samples, single,
               setUnsaved(true);
             }}
           />
+          </NamesContext.Provider>
           <div className="bar">
             {result?.error ? <p className="note bad" role="alert">{result.error}</p> : null}
             {result?.ok ? (

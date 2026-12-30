@@ -49,7 +49,8 @@ export function problem(value: unknown, samples: unknown[], name = "content", li
   }
   if (isPlain(value)) {
     const { all, required } = keysOf(samples);
-    const missing = required.find((k) => !(k in value));
+    // Logos saved before they had an id are still known by their name.
+    const missing = required.find((k) => !(k in value) && !(k === "id" && "hidden" in value));
     if (missing) return `${name} needs ${missing}.`;
     if (value.src && "alt" in value && !String(value.alt).trim()) return "Every picture needs a description. One is missing.";
     for (const [key, v] of Object.entries(value)) {
@@ -70,3 +71,6 @@ export function problem(value: unknown, samples: unknown[], name = "content", li
   if (name === "slug" && !/^[a-z0-9-]+$/.test(value)) return "An address (slug) uses small letters, numbers and hyphens only.";
   return null;
 }
+
+/** Fields the design does not show anywhere, so the editor does not offer them. */
+export const UNUSED = ["company.website", "home.businesses.cards.picture.caption", "home.companies.cards.picture.caption", "home.impact.picture.caption", "home.join.picture.caption"];

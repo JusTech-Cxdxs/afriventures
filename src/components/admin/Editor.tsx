@@ -1,5 +1,6 @@
 "use client";
-import { CHOICES, entries, FIXED, isMedia, isPlain, keysOf, MOVABLE, type Plain, under } from "@/content/shape";
+import { createContext, useContext } from "react";
+import { CHOICES, entries, FIXED, isMedia, isPlain, keysOf, MOVABLE, type Plain, under, UNUSED } from "@/content/shape";
 import { MediaField } from "./MediaField";
 
 type Props = { value: unknown; samples: unknown[]; name: string; path: string; optional?: boolean; change: (value: unknown) => void };
@@ -43,7 +44,12 @@ const pictureOf = (item: unknown): string => {
   return "";
 };
 
+/** The logos and certifications a page can point to. */
+export type Names = Record<"logos" | "certificates", { id: string; name: string }[]>;
+export const NamesContext = createContext<Names>({ logos: [], certificates: [] });
+
 export function Field({ value, samples, name, path, optional, change }: Props) {
+  const names = useContext(NamesContext);
   if (value === undefined) {
     const example = samples[0];
     if (typeof example === "object") return <button type="button" className="button quiet" onClick={() => change(structuredClone(example))}>Add {words(name).toLowerCase()}</button>;
@@ -106,7 +112,11 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
           );
         })}
         {fixed ? null : (
-          <button type="button" className="button quiet" onClick={() => change([...list, structuredClone(list.at(-1) ?? items[0])])}>
+          <button type="button" className="button quiet" onClick={() => {
+            const copy = structuredClone(list.at(-1) ?? items[0]);
+            if (isPlain(copy) && "hidden" in copy && "id" in copy) copy.id = `new-${Date.now().toString(36)}`;
+            change([...list, copy]);
+          }}>
             {list.length ? "Add another (copies the last one)" : "Add"}
           </button>
         )}
@@ -119,7 +129,7 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
     const object = value;
     // Home blocks are only moved and hidden; their words are changed in their own parts.
     if (path === "home.layout") return <p className="muted">Use the buttons to move this block or to take it off the homepage.</p>;
-    const fields = all.filter((key) => key !== "hidden" || required.includes(key)).map((key) => {
+    const fields = all.filter((key) => (key !== "hidden" || required.includes(key)) && !(key === "id" && "hidden" in object) && !UNUSED.includes(`${path}.${key}`)).map((key) => {
       const set = (v: unknown) => {
         const next = { ...object, [key]: v };
         if (!required.includes(key) && (v === "" || v === false || v === undefined)) delete next[key];
@@ -151,6 +161,16 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
     const film = samples.some((s) => String(s).endsWith(".mp4"));
     return <MediaField value={text} label={words(name)} film={film} advice={film ? "MP4, at most 60 MB, or the web address of a larger film." : advice(path)} change={change} />;
   }
+  const pointed = /Pages\..*\b(logos|certificates)$/.exec(path)?.[1] as keyof Names | undefined;
+  if (pointed)
+    return (
+      <label>
+        {pointed === "logos" ? "Logo" : "Certification"}
+        <select value={text} onChange={(e) => change(e.target.value)}>
+          {names[pointed].map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
+        </select>
+      </label>
+    );
   if (CHOICES.includes(name))
     return (
       <label>

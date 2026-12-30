@@ -139,9 +139,10 @@ export type Slide = {
   film?: Film;
 };
 
-export type Logo = { name: string; src: string; href: string; hidden: boolean };
+/** `id` is what pages point to, so that a logo can be renamed. */
+export type Logo = { id?: string; name: string; src: string; href: string; hidden: boolean };
 /** mark is empty where the body does not let companies use its logo. */
-export type Certification = { name: string; note: string; mark: string; href: string; hidden: boolean };
+export type Certification = { id?: string; name: string; note: string; mark: string; href: string; hidden: boolean };
 
 export type SiteContent = {
   welcome: { show: boolean; seconds: string };

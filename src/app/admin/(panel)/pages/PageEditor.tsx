@@ -1,4 +1,5 @@
 import { builtIn } from "@/content";
+import type { SiteContent } from "@/content/types";
 import { entries, samplesFor, under } from "@/content/shape";
 import type { Path } from "@/lib/at";
 import { Part } from "@/components/admin/Part";
@@ -14,6 +15,9 @@ function samplesAt(section: SectionName, base: unknown, path: Path) {
 /** The parts of one page, each closed until it is opened. */
 export async function PageEditor({ id, page }: { id: string; page: Page }) {
   await requireUser(page.area);
+  const logos = (await readSection("logos")).value as SiteContent["logos"];
+  const named = (list: { id?: string; name: string }[]) => list.map((l) => ({ id: l.id ?? l.name, name: l.name }));
+  const names = { logos: named([...logos.partners, ...logos.community]), certificates: named(logos.certifications) };
   const parts = await Promise.all(
     page.parts.map(async (p, index) => {
       const [now, { base }, picture] = await Promise.all([readPart(p.section, p.path, p.pick), readSection(p.section), thumbnail(p)]);
@@ -31,7 +35,7 @@ export async function PageEditor({ id, page }: { id: string; page: Page }) {
       {page.note ? <p className="muted">{page.note}</p> : null}
       <div className="editor">
         {parts.map((p) => (
-          <Part key={`${id} ${p.index}`} page={id} single={parts.length === 1} {...p} />
+          <Part key={`${id} ${p.index}`} page={id} single={parts.length === 1} names={names} {...p} />
         ))}
       </div>
     </>
