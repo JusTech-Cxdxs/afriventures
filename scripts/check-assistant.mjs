@@ -92,7 +92,7 @@ await step("window", async () => {
   ok("four suggestions", (await win(v).locator("[class*=ideas] button").count()) === 4);
   await win(v).getByRole("tab", { name: "Contact" }).click();
   const contact = await win(v).innerText();
-  ok("Contact tab: WhatsApp, email, address and hours", /WhatsApp/.test(contact) && /africa@afriventures\.com/.test(contact) && /Oshodi/.test(contact) && /Monday/.test(contact));
+  ok("Contact tab, country unknown: the general email, no street address and no number", /africa@afriventures\.com/.test(contact) && !/Oshodi|WhatsApp|456 7890/.test(contact) && /All our offices/.test(contact), contact);
   await win(v).getByRole("tab", { name: "Chat" }).click();
 });
 await step("answering", async () => {

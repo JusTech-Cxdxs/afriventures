@@ -121,7 +121,9 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
   }
   if (has("email", "mail")) return say(`The email of ${here.company}${where} is ${here.email}. For a particular team, use the [Contact page](/contact).`);
   if (has("hours", "opening", "open", "close", "time", "weekend", "saturday", "sunday"))
-    return say(here.hours ? `Our hours${where} are ${here.hours}. You can write at any time through the [Contact page](/contact).` : `Opening hours are not published for that office. You can write at any time to ${here.email}.`);
+    return say(here.hours ? `Our hours${where} are ${here.hours}. You can write at any time through the [Contact page](/contact).` : here.country ? `Opening hours are not published for that office. You can write at any time to ${here.email}.` : `Which country are you in? Opening hours differ from office to office. You can write at any time to ${here.email}.`);
+  if (named && /\b(are you|do you (have|operate)|you (dey|get))\b/.test(q))
+    return say(`Yes. In ${here.country} you can write to ${here.company} at ${here.email}.${here.address ? ` The office is at ${addressLine(here)}.` : ""}`);
   if (has("your office", "head office", "address", "located", "location", "visit") || Boolean(named && has("office", "offices", "where", "contact", "reach")) || (has("where") && !has("countries", "africa"))) {
     if (here.address) return say(`${here.company} is at ${addressLine(here)}.${here.hours ? ` Hours: ${here.hours}.` : ""} We also have offices and companies in ${others}.`);
     if (here.country) return say(`In ${here.country} you can write to ${here.company} at ${here.email}; no street address is published there. See the [Contact page](/contact).`);
