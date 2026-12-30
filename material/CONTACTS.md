@@ -22,7 +22,7 @@ Source: the company's own present website, afriventures.com/contact-us, read on 
 | Nigeria | Koncept Autocentre Ltd | contactus@konceptautos.com |
 | Nigeria | Chanrai Healthcare Limited | contactus@chanraihealthcare.com |
 | Nigeria | Afcott Nigeria Limited | contactus@afcott.com |
-| Cameroon | Afcott Cameroon Sarl | cameroon@afcott.com |
+| Cameroon | Afcott Cameroon Sarl; Afcott Cameroon Sarl (Auto) | cameroon@afcott.com |
 | Côte d'Ivoire | Afcott CI Sarl | ivc@afcott.com |
 | Ghana | Afcott Ghana Ltd; Fish and Feeds Limited | ghana@afcott.com; ghana@fishnfeeds.com |
 | Kenya | Afri Ventures (K) Ltd | kenya@afriventures.com |
@@ -30,7 +30,7 @@ Source: the company's own present website, afriventures.com/contact-us, read on 
 | Malawi | Afriventures BLT Ltd | malawi@afriventures.com |
 | Mozambique | Afcott Mozambique Lda | mozambique@afcott.com |
 | South Africa | Chanrai South Africa Pty Ltd | southafrica@chanrai.com |
-| United Arab Emirates | Afri Ventures FZE; Mega Brands FZE; Trinity Ventures FZE (JAFZA View 19, Office 1003, Dubai); KC Agro Limited; KC Realty Limited; Evershine Ventures Limited; Afri Investments Limited; KC Investments Limited; Afri Foods Limited; Afri Auto Limited; Afri Fisheries Limited | dubai@afriventures.com; dubai@megabrands.com |
+| United Arab Emirates | Afri Ventures FZE (no address given); Mega Brands FZE and Trinity Ventures FZE (both JAFZA View 19, Office 1003); KC Agro Limited; KC Realty Limited; Evershine Ventures Limited; Afri Investments Limited; KC Investments Limited; Afri Foods Limited; Afri Auto Limited; Afri Fisheries Limited | dubai@afriventures.com; dubai@megabrands.com |
 | India | Afri Ventures (India) Pvt Ltd, Citi Point, 204/A Wing, JB Nagar, Andheri-Kurla Road, Andheri East, Mumbai 400059, telephone 022 45094900 | india@afriventures.com |
 
 China, Vietnam and the Isle of Man are not on that page: use the general address.

@@ -47,7 +47,15 @@ Most came from the corporate video, so they are soft. The client may send better
 - [ ] A page already saved in the live admin does not get new sections by itself. Check every page, not only About and ESG, and add what is missing without touching what staff wrote.
 - [ ] Enquiries on a laptop: the filters and the Show button in one line, or filter at once without the button.
 
-## 7. Before the push
+## 7. Contacts compared with the present website (30 December, 10:25)
+Compared with afriventures.com/contact-us, entry by entry. Every company name and email agrees, except these:
+- [ ] Missing: "Afcott Cameroon Sarl (Auto)", cameroon@afcott.com. Add it under Cameroon.
+- [ ] JAFZA View 19, Office 1003 belongs there to Mega Brands FZE and Trinity Ventures FZE only. No address is given for Afri Ventures FZE. Let a company have its own address, show it beside those two, and leave the street address out of "Your nearest office", the emails and the assistant for the United Arab Emirates until the client confirms it. Correct design 1d in material/email in the same way (build.py, AE).
+- [ ] Nigeria: the old site gives no street address, telephone or hours. What we show (Isolo, the placeholder number, Monday to Friday 8:00 to 17:00) stays for now, marked "to confirm" in the admin. It must not go live on afriventures.com unconfirmed: put it first in the launch list.
+- [ ] Sunseed Nigeria: the old site has contactsus@sunseet.net, which looks misspelt. Keep africa@afriventures.com until the client gives the right one.
+- [ ] Do not change any other name or email. A test compares src/content/en-offices.ts with material/CONTACTS.md.
+
+## 8. Before the push
 - [ ] Every page at 390, 768, 1366 and 1920, light and dark. Look at each picture yourself before ticking.
 - [ ] The old phone number nowhere. Hidden from Google. No key in the code. The database and the administrator account untouched.
 - [ ] One push to main. Then the report: done, not done, not tested.
