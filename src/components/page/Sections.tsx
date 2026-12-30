@@ -89,7 +89,17 @@ export function ContentSection({ section, flip, context }: { section: Section; f
               </div>
             ) : (
               <div data-reveal>
-                <Words section={section} />
+                <Words section={{ ...section, list: undefined }} />
+                {section.list ? (
+                  <>
+                    <h3>{section.list.title}</h3>
+                    <ul className={styles.supported}>
+                      {section.list.items.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
                 <Marks names={section.logos} logos={context.logos} label={title} />
               </div>
             )}
@@ -223,11 +233,11 @@ export function ContentSection({ section, flip, context }: { section: Section; f
             <div className="wrap" data-reveal>
               <h2>{title}</h2>
               <Words section={section} />
-              <ul className={styles.values}>
+              <ul className={styles.values} data-count={section.items.length}>
                 {section.items.map((i) => (
                   <li key={i.id}>
                     <h3>{i.title}</h3>
-                    <p>{i.text}</p>
+                    {i.text ? <p>{i.text}</p> : null}
                   </li>
                 ))}
               </ul>

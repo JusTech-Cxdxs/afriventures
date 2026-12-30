@@ -2,7 +2,7 @@
 .figures li { padding: 1rem 1.1rem; border: 1px solid var(--glass-line); border-top: 2px solid var(--mark); border-radius: var(--radius); background: var(--glass); backdrop-filter: blur(16px) saturate(1.4); box-shadow: var(--shadow); font-size: 0.85rem; line-height: 1.35; }
 .number { font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(2.1rem, 1.2rem + 3.4vw, 3.75rem); line-height: 1.1; color: var(--ink); font-variant-numeric: tabular-nums lining-nums; }
 
-.band { padding-block: clamp(3.5rem, 7vw, 7.5rem); }
+.band { padding-block: clamp(2.625rem, 5.25vw, 5.625rem); }
 .head { max-width: calc(var(--measure) + 2 * var(--gutter)); margin-bottom: clamp(1.5rem, 3vw, 2.75rem); }
 .head h2 { max-width: 20ch; }
 .head > p:not(:global(.eyebrow)) { max-width: 34rem; margin-top: 0.75rem; }
@@ -41,7 +41,7 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .centre :global(.eyebrow) { margin-bottom: 0.75rem; }
 .centre :global(.more) { display: flex; width: fit-content; margin-inline: auto; }
 
-.impact { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(4rem, 9vw, 9rem); color: #fff; }
+.impact { position: relative; isolation: isolate; overflow: hidden; padding-block: clamp(3rem, 6.75vw, 6.75rem); color: #fff; }
 .impactPicture { position: absolute; inset: -8% 0; z-index: -2; }
 .impact::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 16 10 / 0.92), rgb(4 16 10 / 0.7) 55%, rgb(4 16 10 / 0.45)); }
 @supports (animation-timeline: view()) {

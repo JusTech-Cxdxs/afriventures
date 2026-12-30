@@ -56,10 +56,16 @@
 
 /* Edge-to-edge pictures keep square corners. */
 .wide .frame { border-radius: 0; }
-@media (min-width: 60rem) { .wide .slide { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); } .wide .frame { border-radius: var(--radius); } }
+/* On a wide screen the picture stands in from the edges: its caption starts where the picture does. */
+@media (min-width: 60rem) {
+  .wide .slide { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); }
+  .wide .slide figcaption { padding-inline: 0; }
+  .wide .controls { padding-inline: max(var(--gutter), calc((100vw - var(--measure)) / 2)); }
+  .wide .frame { border-radius: var(--radius); }
+}
 
-/* No empty line under a picture without a caption, except in a row of cards, where titles must stay level. */
+/* No empty line under a picture without a caption. */
 .slide figcaption:empty { display: none; }
-.card > .track > .slide > figcaption:empty { display: block; }
-.card > .track > .slide > figcaption:empty::before { content: "\a0"; }
-.card > .track > .slide > figcaption { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+/* In a row of cards the title names the picture: the captions are kept for screen readers only, so that
+   every title stands at the same height and no line is cut short. */
+.card > .track > .slide > figcaption { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

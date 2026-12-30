@@ -1,3 +1,4 @@
+import { Combo } from "@/components/Combo";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Empty } from "@/components/admin/Empty";
 import Link from "next/link";
@@ -51,12 +52,7 @@ export default async function Email({ searchParams }: { searchParams: Promise<{ 
         <div className="row">
           <label>Mail server (SMTP)<input name="host" defaultValue={mail?.host} placeholder="smtp.example.com" required /></label>
           <label>Port<input name="port" type="number" defaultValue={mail?.port ?? 587} required /></label>
-          <label>Security
-            <select name="security" defaultValue={mail?.secure ? "ssl" : "starttls"}>
-              <option value="starttls">STARTTLS (usually port 587)</option>
-              <option value="ssl">SSL / TLS (usually port 465)</option>
-            </select>
-          </label>
+          <Combo label="Security" name="security" fixed defaultValue={mail?.secure ? "ssl" : "starttls"} options={[{ value: "starttls", label: "STARTTLS (usually port 587)" }, { value: "ssl", label: "SSL / TLS (usually port 465)" }]} />
           <label>User name<input name="user" autoComplete="off" defaultValue={mail?.user} /></label>
           <label>Password<input name="password" type="password" autoComplete="new-password" placeholder={mail?.password ? "Saved. Leave empty to keep it." : ""} /></label>
           <label>Sender name<input name="sender" defaultValue={sender.trim()} placeholder="Afri Ventures" /></label>

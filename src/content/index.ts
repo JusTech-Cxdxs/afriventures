@@ -20,6 +20,8 @@ async function saved(locale: string, preview: boolean): Promise<SiteContent> {
   const base = builtIn(locale);
   if (!hasDatabase()) return base;
   try {
+    // Loaded here, so that the pages of this file need no database to be built.
+    await (await import("@/server/top-up")).upToDate();
     const rows = await query<{ section: string; value: unknown }>(`select section, ${preview ? "coalesce(draft, live)" : "live"} as value from content`);
     const content = rows.reduce((all, { section, value }) => (section in all ? { ...all, [section]: merge(all[section as keyof SiteContent], value) } : all), base);
     // Articles have their own store.

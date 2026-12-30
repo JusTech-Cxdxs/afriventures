@@ -6,13 +6,13 @@ import { sendEnquiry } from "./send-enquiry";
 import { CV_DIRECT, CV_MOST, CV_PIECE } from "@/lib/cv";
 import { fromTeam, type Kind, KINDS } from "@/lib/kinds";
 import { CHOSEN } from "./NearestOffice";
-import { ELSEWHERE } from "@/lib/office";
+import { Combo, type Choice } from "@/components/Combo";
 import styles from "./ContactForm.module.css";
 
 type Props = {
   teams: SiteContent["contactPage"]["teams"];
   labels: SiteContent["contactPage"]["form"];
-  countries: string[];
+  countries: Choice[];
   /** The country of the connection, to begin with. */
   guess: string;
   /** The parts of Other Ventures. */
@@ -21,6 +21,7 @@ type Props = {
 };
 
 export function ContactForm({ teams, labels, countries, guess, parts, businesses }: Props) {
+  const words = { none: labels.noMatch, clear: labels.clear, open: labels.choose };
   const [result, send, busy] = useActionState(sendEnquiry, null);
   const [kind, setKind] = useState<Kind | "">("");
   const [business, setBusiness] = useState("");
@@ -94,32 +95,10 @@ export function ContactForm({ teams, labels, countries, guess, parts, businesses
       id="write"
     >
       <h2>{labels.title}</h2>
-      <label>
-        {labels.kind}
-        <select name="kind" required value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
-          <option value="">{labels.choose}</option>
-          {KINDS.map((k) => (
-            <option key={k} value={k}>{labels.kinds[k]}</option>
-          ))}
-        </select>
-      </label>
-      <label>
-        {labels.business}
-        <select name="business" value={business} onChange={(e) => setBusiness(e.target.value)}>
-          <option value="">{labels.anyBusiness}</option>
-          {businesses.map((b) => (
-            <option key={b.id} value={b.id}>{b.name}</option>
-          ))}
-        </select>
-      </label>
+      <Combo label={labels.kind} name="kind" required value={kind} onChange={(v) => setKind(v as Kind)} options={[{ value: "", label: labels.choose }, ...KINDS.map((k) => ({ value: k, label: labels.kinds[k] }))]} words={words} />
+      <Combo label={labels.business} name="business" value={business} onChange={setBusiness} options={[{ value: "", label: labels.anyBusiness }, ...businesses.map((b) => ({ value: b.id, label: b.name }))]} words={words} />
       {business === "other-ventures" && parts.length ? (
-        <label>
-          {labels.part}
-          <select name="part" defaultValue="">
-            <option value="">{labels.anyBusiness}</option>
-            {parts.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
-          </select>
-        </label>
+        <Combo label={labels.part} name="part" options={[{ value: "", label: labels.anyBusiness }, ...parts.map((x) => ({ value: x.id, label: x.name }))]} words={words} />
       ) : null}
       <div className={styles.two}>
         <label>{labels.name}<input name="name" autoComplete="name" required maxLength={120} /></label>
@@ -129,14 +108,7 @@ export function ContactForm({ teams, labels, countries, guess, parts, businesses
           <label>{kind === "partnership" ? labels.companyRequired : labels.company}<input name="company" autoComplete="organization" maxLength={160} required={kind === "partnership"} /></label>
         )}
         {kind === "press" ? <label>{labels.company}<input name="company" autoComplete="organization" maxLength={160} /></label> : null}
-        <label>
-          {kind === "partnership" ? labels.countryRequired : labels.country}
-          <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} required={kind === "partnership"}>
-            <option value="">–</option>
-            {countries.map((c) => <option key={c}>{c}</option>)}
-            <option value={ELSEWHERE}>{labels.otherCountry}</option>
-          </select>
-        </label>
+        <Combo label={kind === "partnership" ? labels.countryRequired : labels.country} name="country" value={country} onChange={setCountry} required={kind === "partnership"} options={countries} placeholder="–" words={words} />
       </div>
       {kind === "cv" ? (
         <>

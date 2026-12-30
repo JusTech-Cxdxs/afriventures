@@ -5,7 +5,10 @@ import type { SiteContent } from "./types";
 // shown is decided in one place, src/lib/office.ts. The Nigerian numbers are placeholders (src/lib/phone.ts).
 export const offices: SiteContent["offices"] = {
   title: "Our offices by country",
-  text: "Write to the company nearest to you. Our regional headquarters is in Dubai, with sales offices in Mumbai, Dubai, Singapore, Ho Chi Minh City and Qingdao.",
+  text: "Write to the company nearest to you. Our regional headquarters is in Dubai. We also have sales offices in Mumbai, Singapore, Ho Chi Minh City and Qingdao.",
+  find: "Search a country or company",
+  nothing: "Nothing found. Write to Afri Ventures, and we will send your message to the right company.",
+  write: "Go to the form",
   countries: [
     {
       code: "NG",
@@ -25,7 +28,8 @@ export const offices: SiteContent["offices"] = {
         { name: "Asahi Brands Limited", email: "contactus@asahibrands.com" },
         { name: "Tanzanite Limited", email: "contactus@tanzaniteltd.com" },
         { name: "Kewalram Nigeria Limited (Auto)", email: "contactus@kewalramnigeria.com" },
-        { name: "Koncept Autocentre Ltd", email: "contactus@konceptautos.com" },
+        // Its own public business line, from its current adverts. It is shown under this company only.
+        { name: "Koncept Autocentre Ltd", email: "contact@konceptautos.com", phone: "0701 655 5555", whatsapp: "+234 701 655 5555", website: "www.isuzu-nigeria.com", address: "" },
         { name: "Chanrai Healthcare Limited", email: "contactus@chanraihealthcare.com" },
         { name: "Afcott Nigeria Limited", email: "contactus@afcott.com" },
       ],
@@ -42,6 +46,7 @@ export const offices: SiteContent["offices"] = {
       enquiries: false,
       companies: [
         { name: "Afcott Cameroon Sarl", email: "cameroon@afcott.com" },
+        { name: "Afcott Cameroon Sarl (Auto)", email: "cameroon@afcott.com" },
       ],
     },
     {
@@ -146,7 +151,8 @@ export const offices: SiteContent["offices"] = {
     {
       code: "AE",
       name: "United Arab Emirates",
-      address: "JAFZA View 19, Office 1003, Dubai",
+      // The old site gives the JAFZA office for two companies below, not for Afri Ventures FZE.
+      address: "",
       phone: "",
       whatsapp: "",
       email: "",
@@ -155,8 +161,8 @@ export const offices: SiteContent["offices"] = {
       enquiries: false,
       companies: [
         { name: "Afri Ventures FZE", email: "dubai@afriventures.com" },
-        { name: "Mega Brands FZE", email: "dubai@megabrands.com" },
-        { name: "Trinity Ventures FZE", email: "dubai@afriventures.com" },
+        { name: "Mega Brands FZE", email: "dubai@megabrands.com", address: "JAFZA View 19, Office 1003, Dubai" },
+        { name: "Trinity Ventures FZE", email: "dubai@afriventures.com", address: "JAFZA View 19, Office 1003, Dubai" },
         { name: "KC Agro Limited", email: "dubai@afriventures.com" },
         { name: "KC Realty Limited", email: "dubai@afriventures.com" },
         { name: "Evershine Ventures Limited", email: "dubai@afriventures.com" },

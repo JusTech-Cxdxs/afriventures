@@ -1,3 +1,4 @@
+import { Combo } from "@/components/Combo";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { ROLES } from "@/lib/roles";
 import { requireUser } from "@/server/auth";
@@ -11,8 +12,8 @@ export default async function People() {
   const me = await requireUser("people");
   const people = await query<{ id: number; name: string; email: string; role: string; team: string; last_sign_in: Date | null; totp_on: boolean }>("select id, name, email, role, team, last_sign_in, totp_on from users order by lower(name)");
   const all = await teams();
-  const roles = Object.entries(ROLES).map(([id, label]) => <option key={id} value={id}>{label}</option>);
-  const teamChoices = [<option key="" value="">No team</option>, ...all.map((t) => <option key={t.id} value={t.id}>{t.who}</option>)];
+  const roles = Object.entries(ROLES).map(([value, label]) => ({ value, label: String(label) }));
+  const teamChoices = [{ value: "", label: "No team" }, ...all.map((t) => ({ value: String(t.id), label: t.who }))];
   return (
     <>
       <h1>People</h1>
@@ -30,8 +31,8 @@ export default async function People() {
                 <td>
                   <ActionForm action={savePerson} submit="Save" className="actions" quiet>
                     <input type="hidden" name="id" value={p.id} />
-                    <select name="role" defaultValue={p.role} aria-label={`Role of ${p.name}`} style={{ width: "auto", flex: "1 1 9rem" }}>{roles}</select>
-                    <select name="team" defaultValue={p.team} aria-label={`Team of ${p.name}`} style={{ width: "auto", flex: "1 1 8rem" }}>{teamChoices}</select>
+                    <span style={{ flex: "1 1 11rem" }}><Combo name="role" fixed defaultValue={p.role} aria-label={`Role of ${p.name}`} options={roles} /></span>
+                    <span style={{ flex: "1 1 10rem" }}><Combo name="team" defaultValue={p.team} aria-label={`Team of ${p.name}`} options={teamChoices} /></span>
                   </ActionForm>
                   {p.id !== me.id ? (
                     <div className="actions" style={{ marginTop: "0.4rem" }}>
@@ -60,8 +61,8 @@ export default async function People() {
         <div className="row" key={people.length}>
           <label>Name<input name="name" required /></label>
           <label>Email<input name="email" type="email" autoComplete="off" required /></label>
-          <label>Role<select name="role" defaultValue="member">{roles}</select></label>
-          <label>Team<select name="team" defaultValue="">{teamChoices}</select></label>
+          <Combo label="Role" name="role" fixed defaultValue="member" options={roles} />
+          <Combo label="Team" name="team" defaultValue="" options={teamChoices} />
         </div>
         <p className="muted">An editor changes the website and news. A team member sees the team’s enquiries and those given to them. Human resources sees CVs and job openings.</p>
       </ActionForm>

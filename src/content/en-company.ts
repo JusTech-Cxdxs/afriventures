@@ -18,7 +18,7 @@ export const companyPages: ContentPage[] = [
         title: "Our heritage",
         steps: [
           { title: "165+ years", text: "The legacy of the Kewalram Chanrai Group, our parent company." },
-          { title: "1920 to 2025", text: "The century our corporate video counts through: what started then has created strong footprints across Africa." },
+          { title: "1920 to 2025", text: "A century of growth, with strong footprints across Africa." },
           { title: "Seventh generation", text: "The group is now led by its seventh generation." },
           { title: "Today", text: "Agriculture, mobility and other ventures, serving Africa and international markets." },
         ],
@@ -30,7 +30,7 @@ export const companyPages: ContentPage[] = [
         text: [
           "Afri Ventures is a wholly owned subsidiary of the Kewalram Chanrai Group, a global conglomerate.",
           "The group's businesses include Afri Ventures, Kewalram Indonesia and Easyaccess Financial Services.",
-          "Our regional headquarters is in Dubai, with sales offices in Mumbai, Dubai, Singapore, Ho Chi Minh City and Qingdao.",
+          "Our regional headquarters is in Dubai. We also have sales offices in Mumbai, Singapore, Ho Chi Minh City and Qingdao.",
         ],
         pictures: [p.boardroom, p.reception],
       },
@@ -52,8 +52,8 @@ export const companyPages: ContentPage[] = [
         layout: "quiet",
         title: "What we do",
         text: [
-          "A diversified multinational group with a presence across Africa and international markets, bringing together complementary businesses in agriculture, mobility solutions and strategic ventures. Built on enduring partnerships, operational excellence and a commitment to creating sustainable value and quality products across the markets we serve.",
-          "Agriculture offers end-to-end farm solutions spanning the entire value chain, from sourcing quality farm inputs and cultivating high-quality produce to sourcing, processing and exporting agricultural commodities to global markets.",
+          "A diversified multinational group across Africa and international markets, in agriculture, mobility solutions and strategic ventures. Enduring partnerships and operational excellence help us create sustainable value and quality products.",
+          "In agriculture we cover the whole value chain, from quality farm inputs and produce to processing and exporting commodities worldwide.",
         ],
       },
       {
@@ -61,7 +61,7 @@ export const companyPages: ContentPage[] = [
         layout: "cards",
         title: "Our companies",
         items: [
-          { id: "afcott-grains", title: "Afcott Grains", pictures: [p.grainsSign] },
+          { id: "afcott-grains", title: "Afcott Grains", text: "Part of our agriculture business.", pictures: [p.grainsSign] },
           { id: "sunseed", title: "Sunseed", text: "Soya and vegetable oil.", pictures: [p.sunseed] },
           { id: "springfield", title: "Springfield Agro", text: "Crop protection.", pictures: [p.springfield] },
           { id: "insurance", title: "Afri Ventures Insurance", text: "Captive insurance in the Isle of Man.", pictures: [p.insurance] },
@@ -135,7 +135,13 @@ export const companyPages: ContentPage[] = [
         id: "education",
         layout: "quiet",
         title: "Education",
-        text: ["At Dakace village school we provided a science laboratory, a computer laboratory, a library and classroom furniture."],
+        text: ["What we provided at Dakace village school."],
+        items: [
+          { id: "science-laboratory", title: "Science laboratory" },
+          { id: "computer-laboratory", title: "Computer laboratory" },
+          { id: "library", title: "Library" },
+          { id: "classroom-furniture", title: "Classroom furniture" },
+        ],
       },
       // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
       {
@@ -252,7 +258,8 @@ export const contactPage: SiteContent["contactPage"] = {
     position: "Position you are looking for",
     country: "Country (optional)",
     countryRequired: "Country",
-    otherCountry: "Another country",
+    noMatch: "No match",
+    clear: "Clear",
     part: "Which part of Other Ventures?",
     cv: "Your CV (PDF or Word, up to 5 MB)",
     offline: "The form is not switched on yet. Please email us and say which team your message is for:",

@@ -160,8 +160,11 @@ export type OfficeCountry = {
   confirmed: boolean;
   /** Enquiries from this country go to this office too, once the site is launched */
   enquiries: boolean;
-  companies: { name: string; email: string }[];
+  companies: OfficeCompany[];
 };
+
+/** A company may have its own contacts. They belong to it alone, never to the group or the country. */
+export type OfficeCompany = { name: string; email: string; phone?: string; whatsapp?: string; website?: string; address?: string };
 
 export type SiteContent = {
   welcome: { show: boolean; seconds: string };
@@ -206,7 +209,8 @@ export type SiteContent = {
       phone: string;
       company: string;
       country: string;
-      otherCountry: string;
+      noMatch: string;
+      clear: string;
       /** Asked when Other Ventures is chosen */
       part: string;
       cv: string;
@@ -226,6 +230,10 @@ export type SiteContent = {
   offices: {
     title: string;
     text: string;
+    /** The search box above the list, and what is said when it finds nothing. */
+    find: string;
+    nothing: string;
+    write: string;
     countries: OfficeCountry[];
   };
   /** Openings shown on the Careers page until their closing date. */

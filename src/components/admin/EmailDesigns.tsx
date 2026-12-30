@@ -1,4 +1,5 @@
 "use client";
+import { Combo } from "@/components/Combo";
 import { useState } from "react";
 import { saveTemplate, sendSample } from "@/app/admin/(panel)/actions";
 import { build, type Company, EMAILS, type EmailKind, LOGOS, REASONS, type Strip, stripOf, stripsFor, type Words } from "@/lib/email";
@@ -89,12 +90,7 @@ export function EmailDesign({ kind, words, strips, company, me }: { kind: EmailK
           ))}
         </div>
         {own.length > 1 ? (
-          <label>
-            Show the email about
-            <select value={about} onChange={(e) => setAbout(e.target.value)}>
-              {own.map((s) => <option key={s.id} value={s.id}>{s.title}</option>)}
-            </select>
-          </label>
+          <Combo label="Show the email about" fixed value={about} onChange={setAbout} options={own.map((s) => ({ value: s.id, label: s.title }))} />
         ) : null}
         <p className="muted">Subject: {mail.subject}</p>
         <iframe className={styles.frame} data-view={view} title={`Preview of ${email.title}`} sandbox="" srcDoc={mail.html} />

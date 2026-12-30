@@ -31,7 +31,7 @@
   --header: 4.25rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
   --measure: 80rem;
-  --space: clamp(4rem, 9vw, 8.5rem);
+  --space: clamp(3rem, 6.75vw, 6.4rem);
 }
 
 :root[data-theme="dark"] {

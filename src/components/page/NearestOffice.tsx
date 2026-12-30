@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/Icon";
-import { addressLine, ELSEWHERE, type Office } from "@/lib/office";
+import { Combo, type Choice } from "@/components/Combo";
+import { addressLine, type Office } from "@/lib/office";
 import { realNumber } from "@/lib/phone";
 
 /** Where the country a visitor picks is kept, for this visit only, so the form and the assistant follow it. */
@@ -12,11 +13,13 @@ type Props = {
   offices: Office[];
   /** The country of the connection when the page was asked for. */
   guess: string;
-  words: { title: string; country: string; other: string; all: string; email: string; call: string };
+  /** Every country of the world, those with a company first. */
+  countries: Choice[];
+  words: { title: string; country: string; all: string; email: string; call: string; noMatch: string; clear: string };
   styles: Record<string, string>;
 };
 
-export function NearestOffice({ offices, guess, words, styles }: Props) {
+export function NearestOffice({ offices, countries, guess, words, styles }: Props) {
   const [country, setCountry] = useState(guess);
   // A country chosen earlier in this visit comes back.
   useEffect(() => {
@@ -34,14 +37,9 @@ export function NearestOffice({ offices, guess, words, styles }: Props) {
     <div className={styles.nearest} id="office">
       <div className={styles.which}>
         <h2>{words.title}</h2>
-        <label>
-          <span>{words.country}</span>
-          <select value={office.country || (country ? ELSEWHERE : "")} onChange={(e) => pick(e.target.value)}>
-            <option value="">–</option>
-            {offices.filter((o) => o.country).map((o) => <option key={o.code}>{o.country}</option>)}
-            <option value={ELSEWHERE}>{words.other}</option>
-          </select>
-        </label>
+        <div className={styles.country}>
+          <Combo aria-label={words.country} value={country} onChange={pick} options={countries} placeholder={words.country} words={{ none: words.noMatch, clear: words.clear, open: words.country }} />
+        </div>
       </div>
       <p className={styles.company}>{office.company}</p>
       <ul className={styles.reach} data-opening>

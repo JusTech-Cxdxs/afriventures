@@ -1,0 +1,10 @@
+.frame { position: relative; }
+.frame > ul[data-on] { mask-image: linear-gradient(90deg, #000 calc(100% - 5rem), transparent calc(100% - 2rem)); }
+.frame > ul[data-back] { mask-image: linear-gradient(90deg, transparent 2rem, #000 5rem); }
+.frame > ul[data-back][data-on] { mask-image: linear-gradient(90deg, transparent 2rem, #000 5rem, #000 calc(100% - 5rem), transparent calc(100% - 2rem)); }
+.arrow { position: absolute; top: 50%; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; translate: 0 -50%; border: 1px solid var(--rule-strong); border-radius: 50%; background: var(--card); color: var(--ink); }
+.arrow::before { content: ""; width: 0.55rem; height: 0.55rem; border: solid currentColor; border-width: 2px 2px 0 0; }
+.back { left: calc(var(--gutter) - 0.75rem); }
+.back::before { margin-left: 0.2rem; rotate: -135deg; }
+.on { right: calc(var(--gutter) - 0.75rem); }
+.on::before { margin-right: 0.2rem; rotate: 45deg; }

@@ -1,3 +1,4 @@
+import { Combo } from "@/components/Combo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/admin/ActionForm";
@@ -85,23 +86,10 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
       <ActionForm action={updateEnquiry} submit="Save" guard>
         <input type="hidden" name="id" value={id} />
         <div className="row">
-          <label>Status
-            <select name="status" defaultValue={e.status}>
-              {STATUSES.map((s) => <option key={s}>{s}</option>)}
-            </select>
-          </label>
-          <label>Person in charge
-            <select name="assignee" defaultValue={e.assignee ?? ""}>
-              <option value="">Nobody</option>
-              {(await people()).map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-            </select>
-          </label>
+          <Combo label="Status" name="status" fixed defaultValue={e.status} options={STATUSES.map((s) => ({ value: s, label: s }))} />
+          <Combo label="Person in charge" name="assignee" defaultValue={String(e.assignee ?? "")} options={[{ value: "", label: "Nobody" }, ...(await people()).map((p) => ({ value: String(p.id), label: p.name }))]} />
           {e.kind === "cv" ? (
-            <label>Stage
-              <select name="stage" defaultValue={e.stage}>
-                {Object.entries(STAGES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </label>
+            <Combo label="Stage" name="stage" fixed defaultValue={e.stage} options={Object.entries(STAGES).map(([value, label]) => ({ value, label }))} />
           ) : null}
         </div>
         <label>Add a note (only your colleagues see it)<textarea key={history.length} name="note" maxLength={4000} /></label>

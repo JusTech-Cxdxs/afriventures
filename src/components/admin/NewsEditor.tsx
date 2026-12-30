@@ -1,4 +1,5 @@
 "use client";
+import { Combo } from "@/components/Combo";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { autosave, previewArticle, publishArticle, type Saved, unpublishArticle } from "@/app/admin/(panel)/news/actions";
@@ -175,8 +176,7 @@ export function NewsEditor({ id, initial, published, scheduled, address, changed
         <div className="card">
           <MediaField value={a.picture.src} label="Main picture" film={false} advice="Best: wide, at least 2400 × 1350 px." change={(src) => set("picture", { ...a.picture, src })} />
           <label>Description of the main picture (required)<input value={a.picture.alt} onChange={(e) => set("picture", { ...a.picture, alt: e.target.value })} /></label>
-          <label>Category<input list="categories" value={a.category} maxLength={60} onChange={(e) => set("category", e.target.value)} /></label>
-          <datalist id="categories">{categories.map((c) => <option key={c} value={c} />)}</datalist>
+          <Combo label="Category" free value={a.category} maxLength={60} onChange={(v) => set("category", v)} options={categories.map((c) => ({ value: c, label: c }))} />
           <label>Author<input value={a.author} maxLength={100} onChange={(e) => set("author", e.target.value)} /></label>
           <label>Date shown on the article<input type="date" value={a.date} onChange={(e) => set("date", e.target.value)} /></label>
           <label>When to publish (empty: now)<input type="datetime-local" value={when} onChange={(e) => setWhen(e.target.value)} /></label>

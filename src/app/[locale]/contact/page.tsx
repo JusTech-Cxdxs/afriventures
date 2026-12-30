@@ -3,9 +3,11 @@ import { Breadcrumb } from "@/components/Breadcrumb";
 import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { NearestOffice } from "@/components/page/NearestOffice";
+import { OfficeList } from "@/components/page/OfficeList";
 import type { SiteContent } from "@/content/types";
 import { PARTS } from "@/lib/kinds";
-import { countryOf, ELSEWHERE, general, officeOf } from "@/lib/office";
+import { countryName, worldChoices } from "@/lib/countries";
+import { countryOf, general, officeOf } from "@/lib/office";
 import { connectionCountry } from "@/server/place";
 import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/page/ContactForm";
@@ -48,7 +50,8 @@ export default async function Contact({ params }: Props) {
   const { contactPage, company, header, offices, businessPages } = content;
   // The office of the country the connection comes from, if any; the visitor can change it.
   const code = connectionCountry(await headers());
-  const guess = countryOf(content, code)?.name ?? (code ? ELSEWHERE : "");
+  const guess = countryOf(content, code)?.name ?? countryName(code.length === 2 ? code : "");
+  const countries = worldChoices(offices.countries);
   const parts = businessPages.find((p) => p.slug === "other-ventures")?.sections ?? [];
   // A phone number and address are shown for a team once they are entered in the admin.
   const details = await publicContacts();
@@ -60,8 +63,9 @@ export default async function Contact({ params }: Props) {
         <p className="lead">{contactPage.intro}</p>
         <NearestOffice
           offices={[general(content), ...offices.countries.map((c) => officeOf(content, c))]}
+          countries={countries}
           guess={guess}
-          words={{ ...contactPage.nearest, other: contactPage.form.otherCountry, email: contactPage.emailAction, call: contactPage.callAction }}
+          words={{ ...contactPage.nearest, email: contactPage.emailAction, call: contactPage.callAction, noMatch: contactPage.form.noMatch, clear: contactPage.form.clear }}
           styles={styles}
         />
       </PageHero>
@@ -71,7 +75,7 @@ export default async function Contact({ params }: Props) {
           <ContactForm
             teams={contactPage.teams}
             labels={contactPage.form}
-            countries={offices.countries.map((c) => c.name)}
+            countries={countries}
             guess={guess}
             parts={PARTS.map((id) => ({ id, name: parts.find((s) => s.id === id)?.title ?? "" })).filter((x) => x.name)}
             businesses={businessPages.map((p) => ({ id: p.slug === "mobility-solutions" ? "mobility" : p.slug, name: p.title }))}
@@ -102,31 +106,13 @@ export default async function Contact({ params }: Props) {
         <div className="wrap">
           <h2>{offices.title}</h2>
           <p className="lead">{offices.text}</p>
-          {/* One closed row for each country, so that the list is short however many companies there are. */}
-          <div className={styles.countries}>
-            {offices.countries.map((c) => {
-              const office = officeOf(content, c);
-              return (
-                <details key={c.code} name="office" open={c.name === guess}>
-                  <summary>
-                    <h3>{c.name}</h3>
-                    <span>{c.companies.length}</span>
-                  </summary>
-                  <ul>
-                    {c.companies.map((x) => (
-                      <li key={x.name}>
-                        <strong>{x.name}</strong>
-                        <a href={`mailto:${x.email}`}>{x.email}</a>
-                      </li>
-                    ))}
-                  </ul>
-                  {office.address ? <p>{office.address}</p> : null}
-                  {realNumber(office.phone) ? <p><a href={`tel:${office.phone.replace(/[^+\d]/g, "")}`}>{office.phone}</a></p> : office.phone ? <p>{office.phone}</p> : null}
-                  {office.hours ? <p>{office.hours}</p> : null}
-                </details>
-              );
-            })}
-          </div>
+          <OfficeList
+            offices={offices.countries.map((c) => ({ ...officeOf(content, c), companies: c.companies, also: countries.find((x) => x.value === c.name)?.also ?? [] }))}
+            open={guess}
+            words={{ find: offices.find, nothing: offices.nothing, write: offices.write, call: contactPage.callAction, clear: contactPage.form.clear }}
+            email={company.email}
+            styles={styles}
+          />
         </div>
       </section>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: organisation(content) }} />

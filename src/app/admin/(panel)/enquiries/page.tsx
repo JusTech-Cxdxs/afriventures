@@ -1,3 +1,4 @@
+import { Combo } from "@/components/Combo";
 import { reference } from "@/lib/reference";
 import Link from "next/link";
 import { Bulk } from "@/components/admin/Bulk";
@@ -11,6 +12,14 @@ import { saveCvMonths } from "../actions";
 export const metadata = { title: "Enquiries" };
 
 type Props = { searchParams: Promise<Filters & { page?: string }> };
+
+const SORTS = [
+  { value: "newest", label: "Newest first" },
+  { value: "oldest", label: "Oldest first" },
+  { value: "name", label: "Name" },
+  { value: "status", label: "Status" },
+  { value: "country", label: "Country" },
+];
 
 export default async function Enquiries({ searchParams }: Props) {
   const { page, ...f } = await searchParams;
@@ -45,29 +54,11 @@ export default async function Enquiries({ searchParams }: Props) {
       <form className="filters" action="/admin/enquiries" key={JSON.stringify(f)}>
         {f.kind ? <input type="hidden" name="kind" value={f.kind} /> : null}
         <label>Search<input type="search" name="q" defaultValue={f.q} placeholder="Name, email, words…" /></label>
-        <label>Status
-          <select name="status" defaultValue={f.status ?? ""}>
-            <option value="">All but spam</option>
-            {STATUSES.map((s) => <option key={s}>{s}</option>)}
-          </select>
-        </label>
-        <label>Business
-          <select name="business" defaultValue={f.business ?? ""}>
-            <option value="">All</option>
-            {Object.entries(BUSINESS_NAMES).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
-          </select>
-        </label>
+        <Combo label="Status" name="status" defaultValue={f.status ?? ""} options={[{ value: "", label: "All but spam" }, ...STATUSES.map((s) => ({ value: s, label: s }))]} />
+        <Combo label="Business" name="business" defaultValue={f.business ?? ""} options={[{ value: "", label: "All" }, ...Object.entries(BUSINESS_NAMES).map(([value, label]) => ({ value, label }))]} />
         <label>From<input type="date" name="from" defaultValue={f.from} /></label>
         <label>To<input type="date" name="to" defaultValue={f.to} /></label>
-        <label>Sort
-          <select name="sort" defaultValue={f.sort ?? "newest"}>
-            <option value="newest">Newest first</option>
-            <option value="oldest">Oldest first</option>
-            <option value="name">Name</option>
-            <option value="status">Status</option>
-            <option value="country">Country</option>
-          </select>
-        </label>
+        <Combo label="Sort" name="sort" fixed defaultValue={f.sort ?? "newest"} options={SORTS} />
         <div className="actions">
           <button type="submit" className="button">Show</button>
           {narrowed ? <Link href={f.kind ? `/admin/enquiries?kind=${f.kind}` : "/admin/enquiries"}>Clear</Link> : null}

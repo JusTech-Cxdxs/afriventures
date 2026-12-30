@@ -1,4 +1,5 @@
 "use client";
+import { Combo } from "@/components/Combo";
 import { useRouter } from "next/navigation";
 import { useRef, useState, useTransition } from "react";
 import { deleteFile, describeFile, replaceFile } from "@/app/admin/(panel)/media/actions";
@@ -78,11 +79,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
 
       <div className="filters">
         <label>Search<input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Name, description or page" /></label>
-        <label>Show
-          <select value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
-            {FILTERS.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
-          </select>
-        </label>
+        <Combo label="Show" fixed value={filter} onChange={(v) => setFilter(v as typeof filter)} options={FILTERS.map(([id, label]) => ({ value: id, label }))} />
       </div>
       <p className="muted">{shown.length} of {files.length} files</p>
 

@@ -5,6 +5,7 @@ import { FIXED, problem, samplesFor } from "@/content/shape";
 import { getAt, type Path, setAt } from "@/lib/at";
 import type { SiteContent } from "@/content/types";
 import { query } from "./db";
+import { upToDate } from "./top-up";
 
 export type SectionName = keyof SiteContent;
 
@@ -48,6 +49,7 @@ export const isSection = (name: string): name is SectionName => name in SECTIONS
 /** A section as visitors see it, and as the admin is changing it. */
 export async function readSection(name: SectionName) {
   const base = editable(name);
+  await upToDate();
   const [row] = await query<{ draft: unknown; live: unknown }>("select draft, live from content where section = $1", [name]);
   const [{ count }] = await query<{ count: string }>("select count(*) from content_history where section = $1", [name]);
   const live = merge<unknown>(base, row?.live);

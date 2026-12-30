@@ -1,0 +1,18 @@
+.field { display: grid; gap: 0.3rem; align-content: start; min-width: 0; }
+.combo { position: relative; display: block; min-width: 0; font-weight: 400; }
+/* 16px at the least, or an iPhone zooms in on the field. */
+span.combo input.input { width: 100%; min-height: 2.9rem; padding: 0.55rem 2.6rem 0.55rem 0.85rem; border: 1px solid var(--rule-strong); border-radius: 0.6rem; background: var(--card); color: var(--ink); font: inherit; font-size: max(16px, 0.98rem); line-height: 1.4; text-overflow: ellipsis; cursor: pointer; }
+span.combo[data-open] input.input { cursor: text; }
+span.combo[data-clear] input.input { padding-right: 4.6rem; }
+span.combo input.input::placeholder { color: var(--muted); opacity: 1; }
+span.combo input.input:disabled { opacity: 0.6; cursor: default; }
+.arrow { position: absolute; top: 50%; right: 1.05rem; width: 0.45rem; height: 0.45rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); translate: 0 -75%; rotate: 45deg; pointer-events: none; }
+.combo[data-open] .arrow { rotate: -135deg; translate: 0 -25%; }
+.clear { position: absolute; top: 50%; right: 2rem; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; translate: 0 -50%; font-size: 1.3rem; line-height: 1; color: var(--muted); }
+
+.list { position: fixed; z-index: 1000; inset: auto; margin: 0; padding: 0.3rem; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--rule-strong); border-radius: 0.75rem; background: var(--card); color: var(--ink); box-shadow: var(--shadow, 0 18px 40px -12px rgb(7 20 13 / 0.35)); list-style: none; text-align: left; font-size: max(16px, 0.98rem); font-weight: 400; letter-spacing: normal; text-transform: none; }
+.list li { display: block; min-height: 2.75rem; margin: 0; padding: 0.6rem 0.7rem; border: 0; border-radius: 0.5rem; line-height: 1.4; cursor: pointer; overflow-wrap: anywhere; }
+.list li[data-active] { background: var(--pale); }
+.list li[aria-selected="true"] { font-weight: 700; color: var(--accent); }
+.list mark { background: color-mix(in srgb, var(--accent) 24%, transparent); color: inherit; border-radius: 0.2rem; }
+.list li.none { color: var(--muted); cursor: default; }

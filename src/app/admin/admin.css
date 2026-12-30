@@ -3,7 +3,7 @@ body.admin { background: var(--pale); font-size: 0.95rem; line-height: 1.5; }
 .admin h2 { font-size: 1.15rem; }
 .admin h3 { font-size: 1rem; font-family: var(--font-text), sans-serif; font-weight: 700; letter-spacing: 0; }
 .admin a { color: var(--accent); }
-.admin label { display: grid; gap: 0.3rem; align-content: start; min-width: 0; font-weight: 600; font-size: 0.88rem; }
+.admin label, .admin [data-field] { display: grid; gap: 0.3rem; align-content: start; min-width: 0; font-weight: 600; font-size: 0.88rem; }
 .admin input:not([type="checkbox"], [type="radio"]), .admin select, .admin textarea, .admin .rich { width: 100%; min-height: 2.75rem; padding: 0.55rem 0.8rem; border: 1px solid var(--rule-strong); border-radius: 0.6rem; background: var(--paper); color: var(--text); font: inherit; font-weight: 400; font-size: 0.95rem; }
 .admin textarea { min-height: 6rem; line-height: 1.5; }
 .admin input[type="checkbox"], .admin input[type="radio"] { width: 1.2rem; height: 1.2rem; accent-color: var(--accent); }

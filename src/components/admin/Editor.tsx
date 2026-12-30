@@ -1,4 +1,5 @@
 "use client";
+import { Combo } from "@/components/Combo";
 import { createContext, useContext } from "react";
 import { CHOICES, entries, FIXED, isMedia, isPlain, keysOf, MOVABLE, type Plain, under, UNUSED } from "@/content/shape";
 import { MediaField } from "./MediaField";
@@ -173,23 +174,16 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
   }
   const pointed = /Pages\..*\b(logos|certificates)$/.exec(path)?.[1] as keyof Names | undefined;
   if (pointed)
-    return (
-      <label>
-        {pointed === "logos" ? "Logo" : "Certification"}
-        <select value={text} onChange={(e) => change(e.target.value)}>
-          {names[pointed].map((o) => <option key={o.id} value={o.id}>{o.name}</option>)}
-        </select>
-      </label>
-    );
+    return <Combo label={pointed === "logos" ? "Logo" : "Certification"} fixed value={text} onChange={change} options={names[pointed].map((o) => ({ value: o.id, label: o.name }))} />;
   if (CHOICES.includes(name))
     return (
-      <label>
-        {words(name)}
-        <select value={text} onChange={(e) => change(e.target.value)}>
-          {optional ? <option value="">Usual</option> : null}
-          {[...new Set(samples as string[])].map((s) => <option key={s}>{s}</option>)}
-        </select>
-      </label>
+      <Combo
+        label={words(name)}
+        fixed
+        value={text}
+        onChange={change}
+        options={[...(optional ? [{ value: "", label: "Usual" }] : []), ...[...new Set(samples as string[])].map((s) => ({ value: s, label: s }))]}
+      />
     );
   // The addresses of the site's own pages and teams are what links and saved enquiries point to.
   const readOnly = (name === "slug" || name === "id") && FIXED.includes(path.slice(0, -name.length - 1));

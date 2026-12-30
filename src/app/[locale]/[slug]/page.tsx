@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { JumpRow } from "@/components/page/JumpRow";
 import { Jobs } from "@/components/page/Jobs";
 import { LegalArticle } from "@/components/page/LegalArticle";
 import { PageHero } from "@/components/page/PageHero";
@@ -81,13 +82,13 @@ export default async function Page(props: Props) {
       </PageHero>
 
       <nav className={styles.jump} aria-label={labels.onThisPage}>
-        <ul className="wrap">
+        <JumpRow className={styles.row}>
           {places(page).map((s) => (
             <li key={s.id}>
               <a href={`#${s.id}`}>{s.title}</a>
             </li>
           ))}
-        </ul>
+        </JumpRow>
       </nav>
 
       {page.sections.map((s) => (

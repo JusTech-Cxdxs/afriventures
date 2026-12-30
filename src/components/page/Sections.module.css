@@ -1,4 +1,4 @@
-.section { padding-block: clamp(3.25rem, 6.5vw, 6rem); scroll-margin-top: 4.25rem; }
+.section { padding-block: clamp(2.5rem, 4.875vw, 4.5rem); scroll-margin-top: 4.25rem; }
 .section h2 { margin-bottom: 1.25rem; }
 .section p + p { margin-top: 0.75rem; }
 .section h3 + ul { margin-top: 0.5rem; }
@@ -29,10 +29,11 @@
 
 /* figure */
 .figure { margin-bottom: 1.25rem; }
-.figure strong { display: block; font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(4rem, 2.5rem + 6vw, 7rem); line-height: 1; color: transparent; background: var(--figure-ink); background-clip: text; -webkit-background-clip: text; padding-bottom: 0.1em; }
+.figure strong { display: block; font-family: var(--font-display), serif; font-weight: 500; font-size: clamp(4rem, 2.5rem + 6vw, 7rem); line-height: 0.95; color: transparent; background: var(--figure-ink); background-clip: text; -webkit-background-clip: text; padding-bottom: 0.04em; }
+.figure { line-height: 1.5; }
 
 /* wide */
-.wide { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.wide { padding-bottom: clamp(1.5rem, 3vw, 2.25rem); }
 /* Heading, then its sentence below it on the same left line, then the picture. */
 .wideWords { margin-bottom: 1.75rem; }
 .wideWords h2 { margin-bottom: 0.75rem; }
@@ -66,9 +67,11 @@
 .quiet { max-width: 56rem; text-align: center; }
 .quiet > p { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.6; }
 .quiet .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2rem; border: 0; text-align: left; }
-.quiet .certificates { margin-top: 2rem; }
-/* Governance: what we stand on, then the certifications, well apart. */
-.standing { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.quiet ul[aria-label] { margin-top: 2rem; }
+@media (max-width: 39.99rem) { .quiet { text-align: left; } }
+/* Governance: the heading and what we stand on belong together; the certifications stand apart. */
+.standing > * + * { margin-top: clamp(1.875rem, 3.75vw, 3rem); }
+.standing > :first-child + * { margin-top: 0; }
 .standing h3 { margin-bottom: 1.25rem; }
 .stand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; list-style: none; }
 .stand li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.25rem 1.1rem; border-radius: var(--radius); background: var(--pale); color: var(--ink); font-weight: 600; line-height: 1.4; }
@@ -113,8 +116,29 @@
 @media (min-width: 40rem) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } .values li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 64rem) { .values { grid-template-columns: repeat(5, minmax(0, 1fr)); } .values li:last-child:nth-child(odd) { grid-column: auto; } }
 
+.values[data-count="4"] li:last-child { grid-column: auto; }
+@media (min-width: 64rem) { .values[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* A figure with no picture: the number and its words on one side, those we support as cards on the other. */
+.supported { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; margin-top: 0.75rem; list-style: none; }
+.supported li { display: flex; align-items: center; padding: 1rem; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); color: var(--ink); font-weight: 600; line-height: 1.4; }
+@media (min-width: 60rem) { .figureRowPlain { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; } }
+
+/* Logos in a card stand in one row however narrow the card. */
+.card ul[aria-label] { flex-wrap: nowrap; width: 100%; }
+.card ul[aria-label] li { flex: 0 1 7rem; min-width: 0; padding-inline: 0.5rem; }
+.card ul[aria-label] img { width: 100%; }
+/* Vehicle brands: all in one row on a laptop, four and three on a phone. */
+.deep ul[aria-label]:not([data-row]) li { flex: 0 1 calc((100% - 1.8rem) / 4); min-width: 0; padding-inline: 0.4rem; }
+.deep ul[aria-label]:not([data-row]) img { width: 100%; }
+@media (min-width: 60rem) {
+  .deep ul[aria-label]:not([data-row]) { flex-wrap: nowrap; }
+  .deep ul[aria-label]:not([data-row]) li { flex: 1 1 0; max-width: 10rem; }
+}
+
 /* Items that open one at a time, so that a lot can be said without a long page. */
-.rows { display: grid; gap: 0.6rem; max-width: 56rem; margin-top: 1.75rem; }
+.rows { display: grid; gap: 0.6rem; margin-top: 1.75rem; }
+@media (min-width: 60rem) { .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1rem; align-items: start; } }
 .rows details { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); scroll-margin-top: 6rem; }
 .rows summary { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0.75rem 1.25rem; cursor: pointer; list-style: none; }
 .rows summary::-webkit-details-marker { display: none; }
@@ -122,3 +146,5 @@
 .rows summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); rotate: 45deg; transition: rotate 0.2s; }
 .rows details[open] summary::after { rotate: -135deg; }
 .rows p { padding: 0 1.25rem 1.25rem; }
+.figureRowPlain .figure strong { font-size: clamp(3.5rem, 2rem + 4vw, 5.5rem); white-space: nowrap; }
+.figureRowPlain h3 { margin-top: 1.5rem; font-family: var(--font-text), sans-serif; font-size: 0.95rem; font-weight: 600; letter-spacing: 0; }

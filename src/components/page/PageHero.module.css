@@ -31,7 +31,7 @@
 .round:hover { background: #fff; color: #07140d; }
 .hero :focus-visible { outline-color: #fff; }
 @media (max-width: 47.99rem) {
-  .words .controls .caption { display: none; }
+  .words .controls .caption, .words > .caption { display: none; }
   .round:first-of-type { margin-left: auto; }
 }
 

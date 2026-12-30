@@ -1,4 +1,5 @@
 "use client";
+import { Combo } from "@/components/Combo";
 import { startTransition, useActionState, useRef, useState } from "react";
 import { bulkEnquiries } from "@/app/admin/(panel)/actions";
 
@@ -28,15 +29,12 @@ export function Bulk({ people, statuses, children }: { people: { id: number; nam
       {picked.length ? (
         <div className="card actions" style={{ display: "flex" }}>
           <strong>{picked.length} selected</strong>
-          <select aria-label="Change status" value="" disabled={busy} onChange={(e) => act("status", e.target.value)} style={{ width: "auto" }}>
-            <option value="" disabled>Change status…</option>
-            {statuses.map((s) => <option key={s}>{s}</option>)}
-          </select>
-          <select aria-label="Give to" value="" disabled={busy} onChange={(e) => act("assignee", e.target.value)} style={{ width: "auto" }}>
-            <option value="" disabled>Give to…</option>
-            <option value="0">Nobody</option>
-            {people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
-          </select>
+          <span style={{ flex: "0 1 13rem" }}>
+            <Combo aria-label="Change status" acts fixed value="" placeholder="Change status…" disabled={busy} onChange={(v) => act("status", v)} options={statuses.map((s) => ({ value: s, label: s }))} />
+          </span>
+          <span style={{ flex: "0 1 13rem" }}>
+            <Combo aria-label="Give to" acts fixed value="" placeholder="Give to…" disabled={busy} onChange={(v) => act("assignee", v)} options={[{ value: "0", label: "Nobody" }, ...people.map((p) => ({ value: String(p.id), label: p.name }))]} />
+          </span>
           <a className="button quiet" href={`/admin/export?ids=${picked.join(",")}`}>Download selected</a>
         </div>
       ) : null}
