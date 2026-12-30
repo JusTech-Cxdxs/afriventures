@@ -33,7 +33,14 @@ The test showed that the Claude account has no credit, so every visitor got the 
 ## 5. Emails
 Now they are plain text in a box. The design is ready in material/email: open the .html files, build.py shows how each is made. Same structure as chanrainigeria (src/lib/email-templates.ts): header with logo, status label, heading, body, details, button, brand logos, company footer.
 - [ ] One template for each purpose: enquiry received, partnership received, CV received, new enquiry for the team, reply to a visitor, invitation, new password, daily reminder, and the test email.
-- [ ] Brand logos in the foot of emails to visitors: vehicle and tyre brands for Mobility, "Brands and partners we work with" for the others. None in staff emails. Logos from material/email/logos, on white, full web addresses. In the admin: the heading of the strip and which logos show, for each kind of email. Never "authorised dealer" unless the client confirms it.
+- [ ] The strip in the foot follows the business the email is about, and never mixes them:
+  - Mobility Solutions: vehicle and tyre brands.
+  - Agro Inputs: Mahindra, Ecocert, USDA Organic. Agro Processing and Agro Commodities: BRCGS, Halal, Sedex.
+  - Other Ventures: by the part chosen. Healthcare has no brand logos yet, so words only; joint ventures CFAO and Mitsubishi; insurance Marsh; chemicals words only. If no part is known: neutral.
+  - General enquiry, partnership, careers, or "not sure": neutral, with the names of the five businesses and no brand logo.
+  - A reply takes the strip of the enquiry it answers. Staff, invitation and password emails: no strip.
+  - When Other Ventures is chosen, the contact form asks which part.
+  - The designs are 1, 1b, 1c, 1d and 1e in material/email. This replaces what was said before. Logos from material/email/logos, on white, full web addresses. In the admin: the heading of the strip and which logos show, for each kind of email. Never "authorised dealer" unless the client confirms it.
 - [ ] They hold in Gmail, Outlook on Windows, Apple Mail and phones, in light and dark, with a plain-text part. Whatever a visitor typed is made safe. The EJO 100 brand never appears in them.
 - [ ] A clear reference such as AV-2026-0148 in place of a bare number, in the emails, the admin and the assistant.
 - [ ] In the admin under Email: a page with every template as a true preview (desktop, phone, dark), the words can be changed, and "Send me a test".
@@ -56,3 +63,8 @@ Now they are plain text in a box. The design is ready in material/email: open th
 - [ ] Keep it so everywhere: emails, assistant, footer, contact page, search data for Google, tests and screenshots. Show the WhatsApp link in emails only when realNumber() gives one.
 - [ ] Contact page: the companies by country with their emails (from the company's own website) are easy to miss at the bottom. Add a clear link to them near the top and make them neat: countries as tabs or closed rows on phones, each company with its email.
 - [ ] In the admin, mark every contact detail that the client has not confirmed.
+
+## 9. Nothing lost from the present website
+- [ ] Read material/OLD-WEBSITE.md. Build part A into the right pages (vision and core values, offices, both hospitals, eye care, education, foods, tyres). Put part B in the admin switched off, marked "to confirm". Do part C, the redirects, and test each one.
+- [ ] Keep the pages calm: use tabs, sliders or closed rows, not long text. Own pictures only.
+- [ ] The assistant knows part A, never part B.

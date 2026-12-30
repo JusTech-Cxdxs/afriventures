@@ -8,7 +8,7 @@ Sources, in order: (1) Mr Bhushan's draft, https://cozy-truffle-db6e9a.netlify.a
 - "20+ countries" in the draft; the video map shows 13: Nigeria, Ghana, Cameroon, Ivory Coast, Kenya, Tanzania, Malawi, Mozambique, South Africa, plus markets in UAE, India, China, Vietnam. Do not list countries beside the "20+" figure until confirmed.
 - The film's "Global Network" map labels its countries in two groups. **Origins:** Nigeria, Ghana, Cameroon, Ivory Coast, Kenya, Tanzania, Malawi, Mozambique, South Africa. **Markets:** UAE, India, China, Vietnam. Where nothing more is known about a country, show only that label (Origin or Market) and nothing else.
 - 21+ products, 2,600+ customers
-- Head office address and phone number: leave out until supplied. Never print a placeholder on the page.
+- Head office address and phone number: see CONTACTS.md. The owner asked for a visible placeholder phone number until the client gives the real one.
 - BAIC and Arcfox: now included on JusTech's instruction. The film does not name them, so the client still confirms.
 - Certificates shown in the film: are they still valid? Show them in the admin as items with an on/off switch and a year.
 
