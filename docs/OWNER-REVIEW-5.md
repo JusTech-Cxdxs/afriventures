@@ -83,3 +83,9 @@ A visitor in India must not be given the Lagos address. The offices are in src/c
 - [ ] Google data: the general contact, and each office with its own address.
 - [ ] Nothing about the visitor's connection is kept except the country, as now. Say so in the privacy notice.
 - [ ] Test Nigeria, India, United Arab Emirates, Ghana, Cote d'Ivoire, Germany and unknown on the page, in the assistant and in the emails.
+
+## 11. Vercel storage
+The free account reached 10 GB of stored deployments. Each deployment carries the films and pictures again.
+- [x] A push that changes only docs or material makes no deployment (ignoreCommand in vercel.json).
+- [ ] One push to main for the whole list. No preview deployments.
+- [ ] Films: keep one good format for each size where phones and browsers allow it, remove files that no page uses, with no loss that the eye can see. Report the size of public/ before (83 MB) and after.

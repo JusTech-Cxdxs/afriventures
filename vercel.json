@@ -1,10 +1,18 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "regions": ["fra1"],
-  "crons": [{ "path": "/api/reminders", "schedule": "0 7 * * *" }],
+  "regions": [
+    "fra1"
+  ],
+  "crons": [
+    {
+      "path": "/api/reminders",
+      "schedule": "0 7 * * *"
+    }
+  ],
   "git": {
     "deploymentEnabled": {
       "claude/**": false
     }
-  }
+  },
+  "ignoreCommand": "git diff --quiet \"$VERCEL_GIT_PREVIOUS_SHA\" HEAD -- . ':!docs' ':!material' || exit 1"
 }
