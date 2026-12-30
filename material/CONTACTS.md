@@ -19,7 +19,7 @@ Source: the company's own present website, afriventures.com/contact-us, read on 
 | Nigeria | Asahi Brands Limited | contactus@asahibrands.com |
 | Nigeria | Tanzanite Limited | contactus@tanzaniteltd.com |
 | Nigeria | Kewalram Nigeria Limited (Auto) | contactus@kewalramnigeria.com |
-| Nigeria | Koncept Autocentre Ltd | contactus@konceptautos.com |
+| Nigeria | Koncept Autocentre Ltd (Isuzu): telephone and WhatsApp 0701 655 5555, www.isuzu-nigeria.com, from the company's current adverts | contact@konceptautos.com |
 | Nigeria | Chanrai Healthcare Limited | contactus@chanraihealthcare.com |
 | Nigeria | Afcott Nigeria Limited | contactus@afcott.com |
 | Cameroon | Afcott Cameroon Sarl; Afcott Cameroon Sarl (Auto) | cameroon@afcott.com |

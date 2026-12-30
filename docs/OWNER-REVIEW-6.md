@@ -53,9 +53,22 @@ Compared with afriventures.com/contact-us, entry by entry. Every company name an
 - [ ] JAFZA View 19, Office 1003 belongs there to Mega Brands FZE and Trinity Ventures FZE only. No address is given for Afri Ventures FZE. Let a company have its own address, show it beside those two, and leave the street address out of "Your nearest office", the emails and the assistant for the United Arab Emirates until the client confirms it. Correct design 1d in material/email in the same way (build.py, AE).
 - [ ] Nigeria: the old site gives no street address, telephone or hours. What we show (Isolo, the placeholder number, Monday to Friday 8:00 to 17:00) stays for now, marked "to confirm" in the admin. It must not go live on afriventures.com unconfirmed: put it first in the launch list.
 - [ ] Sunseed Nigeria: the old site has contactsus@sunseet.net, which looks misspelt. Keep africa@afriventures.com until the client gives the right one.
+- [ ] Koncept Autocentre: the old site has contactus@konceptautos.com, but the company's own current adverts carry **contact@konceptautos.com**, WhatsApp and telephone **0701 655 5555** and **www.isuzu-nigeria.com**. Use the adverts. It is the company's public business line, so here it is a real link (tel:+2347016555555, https://wa.me/2347016555555).
+- [ ] For this a company can have its own phone, WhatsApp, website and address beside its email. All can be empty and are edited in the admin. They show under that company only, never as the contact of Afri Ventures or of Nigeria.
+- [ ] The assistant gives Koncept Autocentre's contacts to a visitor who asks about Isuzu.
 - [ ] Do not change any other name or email. A test compares src/content/en-offices.ts with material/CONTACTS.md.
 
-## 8. Before the push
+## 8. Searchable dropdowns
+Every dropdown on the website and in the admin can be searched by typing, as in EJO 100. Today they are plain select boxes: "Your nearest office" (hero of Contact), the contact form (what it is about, business, part, country), and in the admin enquiries, people, email designs, media library, editor and mail server.
+- [ ] One component, written new and clean for this project, used everywhere. A field that opens a list; typing filters it at once; the text typed is marked in the results; "No match" when there is none; a cross to clear where empty is allowed.
+- [ ] Search forgives accents, capitals and other names: "cote", "ivory coast" and "CI" find Cote d'Ivoire; "uae", "emirates" and "dubai" find United Arab Emirates.
+- [ ] Country in the form: all countries of the world, those where the group has a company first. No more "Another country".
+- [ ] Phone: the text in the field is at least 16 px, so that the iPhone does not zoom; the list stays above the keyboard, scrolls by itself, and closes on a tap outside; rows at least 44 px high.
+- [ ] Keyboard and screen reader: arrows, Enter, Escape, Tab; role combobox and listbox. The form still sends the same values, required fields still stop it with a clear message, and the country guess still fills in.
+- [ ] It is never cut off by a card or the edge of the screen, and opens upwards when there is no room. Light and dark.
+- [ ] "Our offices by country": a search box above the list, "Search a country or company". It searches country, company and email. The matches open by themselves; the others hide. Empty again: all rows return as before. Nothing found: the general contact and a button to the form.
+
+## 9. Before the push
 - [ ] Every page at 390, 768, 1366 and 1920, light and dark. Look at each picture yourself before ticking.
 - [ ] The old phone number nowhere. Hidden from Google. No key in the code. The database and the administrator account untouched.
 - [ ] One push to main. Then the report: done, not done, not tested.
