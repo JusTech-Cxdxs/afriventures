@@ -7,10 +7,11 @@ import { sendFile } from "@/lib/upload";
 import { ActionForm, type Result } from "./ActionForm";
 import { type Item, MediaField } from "./MediaField";
 
-type File_ = Item & { size: number; where: string[] };
+type File_ = Item & { size: number; where: string[]; pixels: number; needs: number };
+const low = (f: File_) => f.pixels > 0 && f.pixels < f.needs;
 type Sending = { name: string; done: number; error?: string };
 
-const FILTERS = [["all", "All"], ["pictures", "Pictures"], ["films", "Films"], ["uploaded", "Uploaded"], ["unused", "Not used"]] as const;
+const FILTERS = [["all", "All"], ["pictures", "Pictures"], ["films", "Films"], ["uploaded", "Uploaded"], ["unused", "Not used"], ["low", "Low quality"]] as const;
 const size = (n: number) => (n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.ceil(n / 1024)} KB`);
 
 /** All pictures and films in one grid. */
@@ -45,7 +46,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
     });
   const shown = files.filter(
     (f) =>
-      (filter === "all" || (filter === "pictures" && !f.film) || (filter === "films" && f.film) || (filter === "uploaded" && f.uploaded) || (filter === "unused" && !f.where.length)) &&
+      (filter === "all" || (filter === "pictures" && !f.film) || (filter === "films" && f.film) || (filter === "uploaded" && f.uploaded) || (filter === "unused" && !f.where.length) || (filter === "low" && low(f))) &&
       `${f.name} ${f.alt} ${f.where.join(" ")}`.toLowerCase().includes(search.toLowerCase()),
   );
 
@@ -89,6 +90,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
             <button type="button" className="tile" data-src={f.src} onClick={() => { setChosen(f.src); setResult(null); dialog.current!.showModal(); }}>
               {f.film ? <video src={`${f.src}#t=1.5`} muted playsInline preload="metadata" /> : <img src={f.src} alt={f.alt} loading="lazy" />}
               <span>{f.name}</span>
+              {low(f) ? <span className="tag">Low quality</span> : null}
               <span className="muted">{f.where.length ? `Used in ${f.where.length}` : "Not used"}{f.size ? ` · ${size(f.size)}` : ""}</span>
             </button>
           </li>
@@ -105,6 +107,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
             <div className="media">
               {file.film ? <video src={`${file.src}#t=1.5`} controls preload="metadata" /> : <img src={file.src} alt={file.alt} />}
             </div>
+            {low(file) ? <p className="note bad">Low quality: this picture is {file.pixels} px wide and is shown up to {file.needs} px wide. Choose a larger one below to replace it everywhere.</p> : null}
             {result?.error ? <p className="note bad" role="alert">{result.error}</p> : null}
             {file.uploaded ? (
               <ActionForm action={describeFile} submit="Save description">

@@ -1,5 +1,7 @@
 import "server-only";
+import sharp from "sharp";
 import { builtIn } from "@/content";
+import sizes from "@/content/picture-sizes.json";
 import { store } from "./storage";
 
 export type LibraryItem = { src: string; name: string; alt: string; film: boolean; uploaded: boolean; size: number };
@@ -22,4 +24,18 @@ export async function library(): Promise<LibraryItem[]> {
     ...uploads.map((u) => ({ src: `/uploads/${u.id}`, name: u.name, alt: u.alt, film: u.type.startsWith("video/"), uploaded: true, size: u.size })),
     ...[...found].sort().map(([src, alt]) => ({ src, name: src.split("/").pop()!, alt, film: src.endsWith(".mp4"), uploaded: false, size: 0 })),
   ];
+}
+
+/** How wide a picture is, in pixels; 0 when it is not a picture or cannot be told. */
+export async function pixels(item: LibraryItem): Promise<number> {
+  if (item.film || item.src.endsWith(".svg")) return 0;
+  if (!item.uploaded) return (sizes as Record<string, number>)[item.src] ?? 0;
+  try {
+    // The size stands at the start of the file.
+    const head = await store.read(item.src.split("/").pop()!, 0, Math.min(item.size, 512 * 1024) - 1);
+    const meta = await sharp(head).metadata();
+    return (meta.orientation ?? 1) > 4 ? meta.height : meta.width;
+  } catch {
+    return 0;
+  }
 }

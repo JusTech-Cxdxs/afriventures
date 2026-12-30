@@ -50,6 +50,31 @@ export async function usage(list: string[]): Promise<Map<string, string[]>> {
   return out;
 }
 
+// The widest a picture is shown on a large screen, in pixels, by where it sits.
+const FULL = 1920, COLUMN = 660, UPRIGHT = 780, ARTICLE = 1240;
+
+function widest(value: unknown, src: string, place: number): number {
+  if (value === src) return place;
+  if (!value || typeof value !== "object") return 0;
+  const layout = (value as { layout?: unknown }).layout;
+  if (typeof layout === "string") place = layout === "wide" ? FULL : COLUMN;
+  // The small animations that stand in for a film on a phone are not pictures to replace.
+  return Math.max(0, ...Object.entries(value).filter(([key]) => key !== "moving").map(([key, v]) => widest(v, src, key === "phone" ? UPRIGHT : /^(slides|hero|impact|contactPage)$/.test(key) ? FULL : place)));
+}
+
+/** For every picture that is used: the width its largest place asks for. */
+export async function needed(list: string[]): Promise<Map<string, number>> {
+  const { sections, articles } = await everything();
+  const out = new Map<string, number>();
+  for (const src of list) {
+    // Logos and marks are shown small, whatever their place.
+    if (/^\/(logos|brand|email)\//.test(src)) continue;
+    const found = Math.max(0, ...sections.filter((s) => s.name !== "logos").map((s) => widest(s.live, src, COLUMN)), ...articles.map((a) => widest(a.live ?? a.draft, src, ARTICLE)));
+    if (found) out.set(src, found);
+  }
+  return out;
+}
+
 /** Changes a file everywhere it is used. Each page part can be undone from its editor. */
 export async function replace(from: string, to: (builtInValue: unknown) => string, userId: number) {
   const { sections, articles } = await everything();
