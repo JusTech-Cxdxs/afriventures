@@ -1,7 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import { draftMode } from "next/headers";
+import { AssistantButton } from "@/components/assistant/AssistantButton";
 import { CookieNotice } from "@/components/Cookies";
+import { assistant } from "@/server/assistant/settings";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Reveal } from "@/components/Reveal";
@@ -38,6 +40,7 @@ export default async function Layout({ children, params }: Props & { children: R
   const { locale } = await params;
   if (!locales.some((l) => l === locale)) notFound();
   const content = await getContent(locale);
+  const helper = await assistant();
   return (
     <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
@@ -61,6 +64,20 @@ export default async function Layout({ children, params }: Props & { children: R
         <main id="main">{children}</main>
         <Footer company={content.company} footer={content.footer} cookieLabel={content.cookies.settings} />
         <CookieNotice cookies={content.cookies} />
+        {helper.on && process.env.DATABASE_URL ? (
+          <AssistantButton
+            name={helper.name}
+            greeting={helper.greeting.replaceAll("{name}", helper.name)}
+            suggestions={helper.suggestions}
+            // Company pages are named as the menu names them; their headings are whole sentences.
+            pages={{
+              ...Object.fromEntries(content.businessPages.map((p) => [`/${p.slug}`, p.title])),
+              ...Object.fromEntries([content.header.about, content.header.esg, content.header.careers].map((l) => [l.href, l.label])),
+            }}
+            words={content.chat}
+            company={{ email: content.company.email, whatsapp: content.company.whatsapp, address: content.company.address, hours: content.company.hours }}
+          />
+        ) : null}
         <Reveal />
         {process.env.DATABASE_URL ? <VisitCount /> : null}
         {(await draftMode()).isEnabled ? (

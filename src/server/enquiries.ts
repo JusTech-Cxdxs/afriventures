@@ -4,7 +4,7 @@ import { fill, letter } from "@/lib/letter";
 import { siteUrl } from "@/lib/site-url";
 import { query } from "./db";
 import { send } from "./mail";
-import { teamAddress, teams, template } from "./settings";
+import { assistantName, teamAddress, teams, template } from "./settings";
 
 export type Enquiry = { team: string; kind: string; business: string; position: string; chat?: string; name: string; email: string; phone: string; company: string; country: string; message: string };
 export type Cv = { name: string; bytes: Buffer } | null;
@@ -25,7 +25,7 @@ export async function receive(e: Enquiry, cv: Cv): Promise<number> {
   );
   const site = siteUrl().toString().replace(/\/$/, "");
   const who = (await teams()).find((t) => t.id === e.team)?.who ?? e.team;
-  const details = [["Name", e.name], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country], ["Position", e.position]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n");
+  const details = [["Name", e.name], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country], ["Position", e.position]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + (e.chat ? `\nSent through: ${await assistantName()}, the AI assistant on the website` : "");
   const values = { name: e.name, team: who, number: String(id), details, message: e.message, link: `${site}/admin/enquiries/${id}` };
   const mail = async (name: "notice" | "reply", to: string, extra: object) => {
     const t = await template(name);

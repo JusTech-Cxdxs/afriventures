@@ -51,6 +51,14 @@ All pictures and films. Drop files on the box to upload (pictures up to 15 MB, f
 
 Each has its own screen in the menu and works like a page. A job opening disappears from the website after its closing date.
 
+## The assistant
+
+The assistant on the website is an AI, and says so. It answers only from what the website publishes, and can take an enquiry, which then appears under **Enquiries** with the conversation.
+
+Under **Assistant** (administrators): switch it on or off; set its name, greeting, suggestions and tone; add facts it may tell visitors; limit how much it is used; **Test connection**; read, search and delete conversations; and see the questions it could not answer. Add those answers to a page.
+
+The round button in the admin is your own helper. It explains how to do things, drafts replies and articles for you to check, and looks things up. It cannot send or publish anything.
+
 ## For administrators
 
 - **Teams and addresses**: who receives each kind of enquiry. Several addresses are separated by commas. Until you tick **The site has launched**, all team mail goes to the test address.

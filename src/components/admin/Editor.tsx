@@ -16,7 +16,7 @@ const NAMES: Record<string, string> = {
   layout: "Design of this section", id: "Short name in the address", slug: "Address of the page", code: "Country on the map", role: "Colour on the map",
   facts: "Facts", cards: "Cards", pillars: "Points", routes: "Choices", openings: "Openings", closes: "Closing date", url: "Web address of the film",
   poster: "Picture shown before the film plays", playLabel: "Play button", closeLabel: "Close button", more: "Link below", link: "Link", kinds: "Kinds of enquiry",
-  mark: "Logo", hidden: "Hidden", socials: "Social links", social: "Social links", whatsapp: "WhatsApp number", groupLine: "Line about the group",
+  mark: "Logo", hidden: "Hidden", socials: "Social links", social: "Social links", whatsapp: "WhatsApp number", whatsappWord: "WhatsApp, the heading", groupLine: "Line about the group",
 };
 const words = (key: string) => NAMES[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()).replace("Cta", "Main button");
 

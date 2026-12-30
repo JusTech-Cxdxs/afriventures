@@ -146,6 +146,15 @@ export type Certification = { id?: string; name: string; note: string; mark: str
 
 export type SiteContent = {
   welcome: { show: boolean; seconds: string };
+  /** The words of the assistant's window. Its name and greeting are set under Assistant in the admin. */
+  chat: {
+    ai: string; open: string; close: string; talk: string; contact: string;
+    notice: string; privacy: string; start: string;
+    write: string; send: string; thinking: string;
+    pageGreeting: string; pageQuestions: string[];
+    leave: string; yourName: string; yourEmail: string; yourMessage: string; sendMessage: string; cancel: string;
+    whatsappWord: string; email: string; address: string; hours: string;
+  };
   logos: { partners: Logo[]; certifications: Certification[]; community: Logo[] };
   brands: Brand[];
   businessPages: ContentPage[];

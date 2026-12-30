@@ -12,6 +12,7 @@ export type SectionName = keyof SiteContent;
 export const SECTIONS: Record<SectionName, [title: string, path: string]> = {
   home: ["Homepage", "/"],
   welcome: ["Welcome screen", "/"],
+  chat: ["The assistant's words", "/"],
   businessPages: ["Business pages", "/agro-inputs"],
   companyPages: ["About, ESG and Careers", "/about"],
   news: ["News", "/news"],

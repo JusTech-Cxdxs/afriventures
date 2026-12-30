@@ -117,6 +117,17 @@ export const en: SiteContent = {
   },
   // The leaf, name and tagline shown while a page arrives.
   welcome: { show: true, seconds: "3" },
+  // The assistant's window. {name} is the assistant's name, {page} the page being read.
+  chat: {
+    ai: "AI assistant", open: "Ask {name}", close: "Close", talk: "Chat", contact: "Contact",
+    notice: "{name} is an AI assistant, not a person. What you write here is kept for a while so that we can answer you.",
+    privacy: "Privacy notice", start: "Start chatting",
+    write: "Write your message", send: "Send", thinking: "Looking into it",
+    pageGreeting: "You are reading {page}. Ask me about it, or anything else.",
+    pageQuestions: ["What does {page} cover?", "How do I buy or distribute?", "I want to supply or partner with you", "Who do I contact about {page}?"],
+    leave: "Leave a message", yourName: "Your name", yourEmail: "Your email address", yourMessage: "Your message", sendMessage: "Send message", cancel: "Cancel",
+    whatsappWord: "WhatsApp", email: "Email", address: "Address", hours: "Opening hours",
+  },
   header: {
     start: { label: "Home", href: "/" },
     about: { label: "About", href: "/about" },

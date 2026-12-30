@@ -2,10 +2,12 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import { AdminShell, type Group } from "@/components/admin/AdminShell";
 import { NavProgress } from "@/components/ejo/NavProgress";
+import { Helper } from "@/components/admin/Helper";
 import { Unsaved } from "@/components/admin/Unsaved";
 import { type Area, can, ROLES } from "@/lib/roles";
 import { seen } from "@/server/access";
 import { requireUser } from "@/server/auth";
+import { assistantName } from "@/server/settings";
 import { hasDatabase, query } from "@/server/db";
 import { platform } from "@/server/platform";
 import { leave } from "./actions";
@@ -31,6 +33,7 @@ const MENU: { title: string; links: Link[] }[] = [
       { area: "logos", href: "/admin/logos", label: "Logos and certifications", icon: "badge" },
       { area: "companies", href: "/admin/companies", label: "Companies and offices", icon: "building" },
       { area: "menus", href: "/admin/menus", label: "Menus and footer", icon: "menu" },
+      { area: "assistant", href: "/admin/assistant", label: "Assistant", icon: "screen" },
     ],
   },
   {
@@ -60,6 +63,7 @@ export default async function Layout({ children }: { children: React.ReactNode }
       </Suspense>
       <Unsaved />
       {children}
+      <Helper name={await assistantName()} />
     </AdminShell>
   );
 }

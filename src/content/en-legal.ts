@@ -19,6 +19,7 @@ export const legalPages: LegalPage[] = [
         ],
       },
       { title: "When you write to us", text: ["If you email us or use the contact form, we receive your email address and whatever you choose to tell us. We use it to answer you and to pass your message to the right team. Messages sent with the form, and a CV if you attach one, are stored privately on our website’s server and seen only by the team that handles them and the site’s administrators. A CV is deleted {months} months after it is sent."] },
+      { title: "The assistant on this website", text: ["{assistant} is an AI assistant, not a person. What you write to it is processed by a service provider on our behalf to answer you, and the conversation is kept for {days} days, then deleted. If you ask it to send an enquiry, the enquiry and the conversation go to the team that handles it. Please do not write anything private that is not needed."] },
       { title: "Videos and other websites", text: ["Our corporate video is fetched from a separate server only when you press play. Links to our brand websites take you to sites with their own privacy terms."] },
       { title: "Your choices", text: ["You may ask what we hold about you, ask us to correct it or ask us to delete it. Write to africa@afriventures.com."] },
     ],

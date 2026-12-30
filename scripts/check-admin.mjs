@@ -206,9 +206,9 @@ for (const [role, name, team] of staff) {
   });
 }
 const allowed = {
-  editor: { yes: ["enquiries", "news", "jobs", "pages", "media", "logos", "companies", "menus"], no: ["teams", "email", "people", "activity"] },
-  member: { yes: ["enquiries"], no: ["news", "jobs", "pages", "media", "logos", "companies", "menus", "teams", "email", "people", "activity"] },
-  hr: { yes: ["enquiries", "jobs"], no: ["news", "pages", "media", "logos", "companies", "menus", "teams", "email", "people", "activity"] },
+  editor: { yes: ["enquiries", "news", "jobs", "pages", "media", "logos", "companies", "menus"], no: ["assistant", "teams", "email", "people", "activity"] },
+  member: { yes: ["enquiries"], no: ["assistant", "news", "jobs", "pages", "media", "logos", "companies", "menus", "teams", "email", "people", "activity"] },
+  hr: { yes: ["enquiries", "jobs"], no: ["assistant", "news", "pages", "media", "logos", "companies", "menus", "teams", "email", "people", "activity"] },
 };
 for (const [role, { yes, no }] of Object.entries(allowed)) {
   await step(`${role} sees only what it should`, async () => {
@@ -499,7 +499,7 @@ await step("200 rows", async () => {
   ok("200 rows come in pages of 25", (await a.locator("tbody tr").count()) === 25 && /of 9/.test(await a.locator(".pager").innerText()));
   await a.screenshot({ path: `${SHOTS}enquiries-desk.png` });
 });
-const screens = ["", "/enquiries", "/news", "/jobs", "/pages", "/pages/home", "/media", "/logos", "/companies", "/menus", "/teams", "/email", "/people", "/activity", "/account", "/visitors"];
+const screens = ["", "/assistant", "/assistant?tab=conversations", "/enquiries", "/news", "/jobs", "/pages", "/pages/home", "/media", "/logos", "/companies", "/menus", "/teams", "/email", "/people", "/activity", "/account", "/visitors"];
 const state = await admin.context.storageState();
 for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ["tablet", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["desk", { viewport: { width: 1440, height: 900 } }]])
   for (const theme of ["light", "dark"]) {
@@ -521,7 +521,7 @@ for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }
           return Math.max(document.documentElement.scrollWidth - innerWidth, main.scrollWidth - main.clientWidth);
         });
         if (over > 1) wide.push(`${path || "/"} by ${over}`);
-        await u.page.screenshot({ path: `${SHOTS}${size}-${theme}${(path || "/dashboard").replaceAll("/", "-")}.png` });
+        await u.page.screenshot({ path: `${SHOTS}${size}-${theme}${(path || "/dashboard").replace(/[?=]/g, "-").replaceAll("/", "-")}.png` });
       }
       ok(`no screen scrolls sideways on ${size}, ${theme}`, !wide.length, wide.join(", "));
       await u.context.close();

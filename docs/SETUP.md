@@ -45,6 +45,10 @@ Keep the `.env` file with the backups, stored securely. The code and the picture
 3. Run `pg_restore --no-owner --dbname "$DATABASE_URL" website-YYYY-MM-DD.backup`.
 4. Start the website and check `/api/health`, then sign in.
 
+## The assistant
+
+Add `ENYO_LLM_API_KEY` (a key from the Claude Console, with credit on the account) to the server settings and deploy. `ENYO_LLM_MODEL` and `ENYO_LLM_FAST_MODEL` are optional. Then open **Assistant** in the admin and press **Test connection**. Without a key the assistant works in its basic mode. Set a monthly spending limit on the account as well as the monthly answer limit in the admin.
+
 ## Settings for the platform credit
 
 `PLATFORM_NAME`, `PLATFORM_POWERED_BY`, `PLATFORM_MAKER`, `PLATFORM_URL`, `PLATFORM_SUPPORT_EMAIL` and `PLATFORM_SUPPORT_PHONE` set the "Powered by" mark of the staff pages. All are optional.
@@ -59,6 +63,7 @@ On a local copy with an empty local database (never the live one):
 
     node scripts/check-admin.mjs     # every admin screen and each role
     node scripts/check-fields.mjs    # every field: change, publish, find, undo
+    node scripts/check-assistant.mjs # the assistant, against the stand-in in scripts/fake-claude.mjs
 
 The first lines of each file say which settings they need.
 
