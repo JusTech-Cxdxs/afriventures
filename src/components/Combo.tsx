@@ -236,7 +236,7 @@ export function Combo({ options, label: title, name, value, defaultValue, onChan
           {found.map((o, i) => {
             const [a, b, c] = marked(query ?? "", o.label);
             return (
-              <li key={o.value} id={`${id}${i}`} role="option" aria-selected={o.value === chosen} data-active={i === active || undefined} onPointerMove={() => setActive(i)} onClick={() => take(o)}>
+              <li key={o.value} data-value={o.value} id={`${id}${i}`} role="option" aria-selected={o.value === chosen} data-active={i === active || undefined} onPointerMove={() => setActive(i)} onClick={() => take(o)}>
                 {a}
                 {b ? <mark>{b}</mark> : null}
                 {c}

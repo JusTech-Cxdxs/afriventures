@@ -5,6 +5,7 @@ import { createHmac } from "node:crypto";
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import pg from "pg";
+import { pick } from "./pick.mjs";
 import sharp from "sharp";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
@@ -94,13 +95,13 @@ for (const [kind, business] of kinds) {
     const p = v.page;
     await p.goto(`${SITE}/contact`);
     await p.keyboard.press("Escape");
-    await p.locator("select[name=kind]").selectOption(kind);
-    await p.locator("select[name=business]").selectOption(business);
+    await pick(p, "kind", kind);
+    await pick(p, "business", business);
     await p.fill("#write [name=name]", `Visitor ${kind}`);
     await p.fill("#write [name=email]", `${kind}@example.com`);
     if (kind === "partnership") {
       await p.fill("#write [name=company]", "Partner Ltd");
-      await p.locator("#write select[name=country]").selectOption({ index: 1 });
+      await pick(p.locator("#write"), "country", { index: 1 });
     }
     if (kind === "cv") {
       await p.fill("#write [name=position]", "Field officer");
@@ -141,9 +142,9 @@ await step("cv", async () => {
   ok("CV can be viewed", got.headers()["content-type"] === "application/pdf" && (await got.body()).toString().startsWith("%PDF"));
   const [download] = await Promise.all([a.waitForEvent("download"), a.click("a:has-text('Download CV')")]);
   ok("CV downloads", download.suggestedFilename() === "cv.pdf");
-  await a.locator("[name=status]").selectOption("in progress");
-  await a.locator("[name=stage]").selectOption("shortlisted");
-  await a.locator("[name=assignee]").selectOption({ label: "Ada Admin" });
+  await pick(a, "status", "in progress");
+  await pick(a, "stage", "shortlisted");
+  await pick(a, "assignee", { label: "Ada Admin" });
   await a.fill("[name=note]", "Call on Monday");
   await a.click("button:has-text('Save')");
   await said(a, "Saved");
@@ -163,7 +164,7 @@ await step("export and bulk", async () => {
   ok("export holds every enquiry", csv.split("\r\n").length >= 7 && csv.includes("buy@example.com"));
   await a.locator("tbody input[type=checkbox]").nth(0).check();
   await a.locator("tbody input[type=checkbox]").nth(1).check();
-  await a.locator("[aria-label='Change status']").selectOption("closed");
+  await pick(a, a.getByRole("combobox", { name: "Change status" }), "closed");
   await said(a, "Changed 2 of 2");
   ok("several changed at once", (await sql("select count(*)::int as n from enquiries where status = 'closed'"))[0].n === 2);
   await a.goto(`${SITE}/admin/enquiries?kind=press`);
@@ -192,8 +193,8 @@ for (const [role, name, team] of staff) {
     const form = a.locator("form", { hasText: "Send invitation" }).last();
     await form.locator("[name=name]").fill(name);
     await form.locator("[name=email]").fill(`${role}@example.com`);
-    await form.locator("[name=role]").selectOption(role);
-    await form.locator("[name=team]").selectOption(team);
+    await pick(form, "role", role);
+    await pick(form, "team", team);
     await form.locator("button[type=submit]").click();
     await said(a, "Invitation sent");
     const u = await person();
@@ -236,7 +237,7 @@ await step("member's enquiries", async () => {
   const csv = await (await people.member.context.request.get(`${SITE}/admin/export`)).text();
   ok("team member's export holds only those", csv.includes("other@example.com") && !csv.includes("buy@example.com"));
   await p.click("tbody th a");
-  await p.locator("[name=status]").selectOption("answered");
+  await pick(p, "status", "answered");
   await p.click("button:has-text('Save')");
   await said(p, "Saved");
   await p.fill("[name=reply]", "We can help with that.");
@@ -250,7 +251,7 @@ await step("hr's enquiries", async () => {
   const rows = await p.locator("tbody tr").allInnerTexts();
   ok("human resources sees CVs only", rows.length === 1 && rows[0].includes("Visitor cv"), rows.join(" | "));
   await p.click("tbody th a");
-  await p.locator("[name=stage]").selectOption("interview");
+  await pick(p, "stage", "interview");
   await p.click("button:has-text('Save')");
   await said(p, "Saved");
   ok("human resources sets the stage", (await sql("select stage from enquiries where kind = 'cv'"))[0].stage === "interview");
@@ -302,7 +303,8 @@ await step("news", async () => {
   await a.keyboard.type("Bold words.");
   await a.click("button:has-text('+ Heading')");
   await a.fill("[data-block=heading] input[aria-label=Heading]", "A heading");
-  await a.locator("[list=categories]").fill("Company");
+  await a.getByRole("combobox", { name: "Category" }).fill("Company");
+  await a.keyboard.press("Tab");
   const main = a.locator(".media", { hasText: "Main picture" }).first();
   await main.locator("[data-choose]").click();
   await main.locator("dialog [data-src='/images/boardroom.jpg']").click();
@@ -328,12 +330,14 @@ await step("news", async () => {
   ok("a scheduled article waits", (await visitor.context.request.get(address)).status() === 404);
   await a.goto(`${SITE}/admin/news`);
   ok("the list says Scheduled", (await a.locator("tbody tr", { hasText: "Test article" }).innerText()).includes("Scheduled"));
-  await a.locator("tbody tr", { hasText: "Test article" }).getByRole("button", { name: "Duplicate" }).click();
+  await a.locator("tbody tr", { hasText: "Test article" }).getByRole("button", { name: /^More for/ }).click();
+  await a.getByRole("button", { name: "Duplicate" }).locator("visible=true").click();
   await a.waitForURL(/news\/\d+$/);
   await a.goto(`${SITE}/admin/news`);
   ok("duplicate makes a copy", (await a.locator("tbody tr", { hasText: "(copy)" }).count()) === 1);
   for (const title of ["(copy)", "Test article from the check"]) {
-    await a.locator("tbody tr", { hasText: title }).first().getByRole("button", { name: "Delete" }).click();
+    await a.locator("tbody tr", { hasText: title }).first().getByRole("button", { name: /^More for/ }).click();
+    await a.getByRole("button", { name: "Delete" }).locator("visible=true").click();
     await a.waitForTimeout(1200);
     await a.goto(`${SITE}/admin/news`);
   }

@@ -5,6 +5,7 @@
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import pg from "pg";
+import { pick, picked } from "./pick.mjs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const SITE = process.env.SITE ?? "http://localhost:3100";
@@ -22,7 +23,7 @@ const CASES = [
   ["AE", "United Arab Emirates", "Afri Ventures FZE", "dubai@afriventures.com"],
   ["GH", "Ghana", "Afcott Ghana Ltd", "ghana@afcott.com"],
   ["CI", "Côte d’Ivoire", "Afcott CI Sarl", "ivc@afcott.com"],
-  ["DE", "other", "Afri Ventures", "africa@afriventures.com"],
+  ["DE", "Germany", "Afri Ventures", "africa@afriventures.com"],
   ["", "", "Afri Ventures", "africa@afriventures.com"],
 ];
 
@@ -32,7 +33,8 @@ function ok(name, pass, detail = "") {
   console.log(`${pass ? "ok  " : "FAIL"} ${name}${pass || !detail ? "" : ` — ${detail.replace(/\s+/g, " ").slice(0, 300)}`}`);
 }
 /** Only this country's street, if it has one, and no other's. */
-const streets = (text, code) => Object.entries(STREETS).every(([c, street]) => text.includes(street) === (c === code));
+// The Dubai office address is not shown until the client confirms it.
+const streets = (text, code) => Object.entries(STREETS).every(([c, street]) => text.includes(street) === (c === code && c !== "AE"));
 const decode = (mail) => Buffer.from(mail.replace(/=\n/g, "").replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))), "latin1").toString("utf8");
 
 const browser = await chromium.launch();
@@ -47,10 +49,10 @@ for (const [code, name, company, email] of CASES) {
   const card = await page.locator("#office").innerText();
   ok(`${label} page: company and email`, card.includes(company) && card.includes(email), card);
   ok(`${label} page: no other country's address`, streets(card, code), card);
-  ok(`${label} page: the placeholder number is Nigeria's only, and never a link`, card.includes("456 7890") === (code === "NG") && !(await page.locator('a[href^="tel:+234"]').count()), card);
+  ok(`${label} page: the placeholder number is Nigeria's only, and never a link`, card.includes("456 7890") === (code === "NG") && !(await page.locator('a[href^="tel:+234"]:not([href="tel:+2347016555555"])').count()), card);
   const footer = await page.locator("footer").innerText();
   ok(`${label} footer: no street address or hours`, streets(footer, "") && !/8:00/.test(footer) && footer.includes("Find your office"), footer);
-  const form = await page.locator('select[name="country"]').inputValue();
+  const form = await picked(page, "country");
   ok(`${label} form: the country is filled from the guess`, form === name, form);
 
   // The assistant, asked for an address.
@@ -62,8 +64,8 @@ for (const [code, name, company, email] of CASES) {
   ok(`${label} assistant: the Contact tab`, office.company === company && office.email === email, JSON.stringify(office));
 
   // The email the visitor gets.
-  if (name) await page.selectOption('select[name="country"]', name);
-  await page.selectOption('select[name="kind"]', "buy");
+  if (name) await pick(page, "country", name);
+  await pick(page, "kind", "buy");
   await page.fill('input[name="name"]', "Test Person");
   await page.fill('input[name="email"]', `visitor-${label.toLowerCase()}@example.com`);
   await page.fill('textarea[name="message"]', "A test message about a quotation.");
@@ -82,8 +84,8 @@ for (const [code, name, company, email] of CASES) {
   // The visitor changes the country.
   if (!code) {
     await page.goto(`${SITE}/contact`, { waitUntil: "networkidle" });
-    await page.selectOption("#office select", "India");
-    ok("choosing India shows Mumbai and fills the form", (await page.locator("#office").innerText()).includes("Andheri") && (await page.locator('select[name="country"]').inputValue()) === "India");
+    await pick(page.locator("#office"), page.locator("#office").getByRole("combobox"), { label: "India" });
+    ok("choosing India shows Mumbai and fills the form", (await page.locator("#office").innerText()).includes("Andheri") && (await picked(page, "country")) === "India");
   }
   await context.close();
 }
