@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { Icon } from "@/components/Icon";
+import { Combo, type Choice } from "@/components/Combo";
 import { CHOSEN } from "@/components/page/NearestOffice";
 import { addressLine, type Office } from "@/lib/office";
 import { realNumber } from "@/lib/phone";
@@ -39,6 +40,8 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
   const [input, setInput] = useState("");
   // The office for this visitor, by the same rule as the contact page.
   const [office, setOffice] = useState<Office | null>(null);
+  // The country it belongs to, guessed from the connection until the visitor picks another.
+  const [place, setPlace] = useState<{ chosen: string; choices: Choice[]; words: { country: string; none: string; clear: string; open: string } } | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
 
@@ -71,13 +74,24 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
     return () => removeEventListener("keydown", key);
   }, [open]);
 
-  useEffect(() => {
-    if (!open || tab !== "contact") return;
-    fetch(`/api/office?country=${encodeURIComponent(sessionStorage.getItem(CHOSEN) ?? "")}`)
+  const find = (country: string) =>
+    fetch(`/api/office?country=${encodeURIComponent(country)}`)
       .then((r) => r.json())
-      .then(setOffice)
+      .then(({ office, ...rest }) => {
+        setOffice(office);
+        setPlace(rest);
+      })
       .catch(() => {});
+  useEffect(() => {
+    if (open && tab === "contact") find(sessionStorage.getItem(CHOSEN) ?? "");
   }, [open, tab]);
+  /** The contact page and its form follow a country chosen here, as this follows one chosen there. */
+  const choose = (country: string) => {
+    if (country) sessionStorage.setItem(CHOSEN, country);
+    else sessionStorage.removeItem(CHOSEN);
+    dispatchEvent(new Event(CHOSEN));
+    find(country);
+  };
 
   const post = (body: object) => fetch("/api/assistant", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, page: path, country: sessionStorage.getItem(CHOSEN) ?? "" }) });
   const sorry = `[${words.contact}](/contact)`;
@@ -178,6 +192,12 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
       </div>
 
       {tab === "contact" ? (
+        <>
+        {place ? (
+          <div className={styles.place}>
+            <Combo label={place.words.country} value={place.chosen} onChange={choose} options={place.choices} fixed words={place.words} />
+          </div>
+        ) : null}
         <ul className={styles.contact}>
           <li className={styles.office}>{here.country ? `${here.company}, ${here.country}` : here.company}</li>
           {realNumber(here.whatsapp) ? <li><a href={`https://wa.me/${here.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><strong>{words.whatsappWord}</strong>{here.whatsapp}</span></a></li> : null}
@@ -187,6 +207,7 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
           {here.hours ? <li><div><Icon name="clock" /><span><strong>{words.hours}</strong>{here.hours}</span></div></li> : null}
           <li><a href="/contact#offices" onClick={follow}><Icon name="pin" /><span><strong>{words.offices}</strong></span></a></li>
         </ul>
+        </>
       ) : !started ? (
         <div className={styles.start}>
           <EnyoAvatar mood="wave" size={112} />

@@ -29,6 +29,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { company } = await getContent((await params).locale);
   return {
     metadataBase: new URL(siteUrl()),
+    // An iPhone must not make a link of the placeholder number by itself; real numbers are links already.
+    formatDetection: { telephone: false },
     title: { default: `${company.name}: ${company.tagline}`, template: `%s | ${company.name}` },
     description: company.description,
     openGraph: { siteName: company.name, type: "website", images: [{ url: "/brand/share.jpg", width: 1200, height: 630, alt: company.name }] },

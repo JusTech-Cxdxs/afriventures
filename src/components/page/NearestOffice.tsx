@@ -23,9 +23,12 @@ export function NearestOffice({ offices, countries, guess, words, styles }: Prop
   const [country, setCountry] = useState(guess);
   // A country chosen earlier in this visit comes back.
   useEffect(() => {
-    const kept = sessionStorage.getItem(CHOSEN);
-    if (kept) setCountry(kept);
-  }, []);
+    const follow = () => setCountry(sessionStorage.getItem(CHOSEN) ?? guess);
+    follow();
+    // Chosen in the assistant while this page is open.
+    addEventListener(CHOSEN, follow);
+    return () => removeEventListener(CHOSEN, follow);
+  }, [guess]);
   const office = offices.find((o) => o.country === country) ?? offices.find((o) => !o.country)!;
   const pick = (value: string) => {
     setCountry(value);

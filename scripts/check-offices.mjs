@@ -60,7 +60,7 @@ for (const [code, name, company, email] of CASES) {
   const said = JSON.parse(reply.trim().split("\n").at(-1)).reply ?? "";
   console.log(`     assistant (${label}): ${said.replace(/\s+/g, " ")}`);
   ok(`${label} assistant: the right office and no other address`, streets(said, code) && (code && code !== "DE" ? said.includes(company) : /which country/i.test(said) && said.includes(email)), said);
-  const office = await (await fetch(`${SITE}/api/office`, { headers })).json();
+  const { office } = await (await fetch(`${SITE}/api/office`, { headers })).json();
   ok(`${label} assistant: the Contact tab`, office.company === company && office.email === email, JSON.stringify(office));
 
   // The email the visitor gets.
