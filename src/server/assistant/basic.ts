@@ -1,5 +1,5 @@
 import type { SiteContent } from "@/content/types";
-import { find, openJobs, vehicleBrands } from "./knowledge";
+import { companyLine, countriesNamed, find, openJobs, ownContacts, vehicleBrands } from "./knowledge";
 import { addressLine, officeFor } from "@/lib/office";
 import { realNumber } from "@/lib/phone";
 import type { Turn } from "./llm";
@@ -66,6 +66,27 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
   // What staff have taught comes before everything that follows.
   if (taught[0]?.score >= 0.6) return say(taught[0].answer);
 
+  // Which companies are in a country: all of them, each with its email.
+  const countries = countriesNamed(content, q);
+  if (countries.length && has("company", "companies", "subsidiary", "subsidiaries", "firms", "entities"))
+    return say(countries.map((c) => `In ${c.name}: ${c.companies.map(companyLine).join("; ")}.`).join(" "));
+
+  // A brand asked for by name is answered about that brand first.
+  const sold = brandTexts(content);
+  const brand = [...sold.keys()].find((b) => ` ${q} `.includes(` ${plain(b)} `));
+  if (brand && !has("price", "prices", "cost", "quote", "quotation", "how much", "job", "partner", "partnership", "dealer", "distributor")) {
+    const yes = /^(do|does|are|is|can|have|you)\b|\b(do you|una) (sell|have|get|stock|carry|supply)\b/.test(q) ? "Yes. " : "";
+    const own = ownContacts(content).find((o) => o.brand === brand);
+    const contact = own ? ` You can reach ${own.company.name} on ${[own.company.phone, own.company.email, own.company.website].filter(Boolean).join(", ")}${own.company.whatsapp ? `, or on WhatsApp at ${own.company.whatsapp}` : ""}.` : "";
+    const { text, href } = sold.get(brand)!;
+    const others = brands.filter((b) => b !== brand);
+    return say(`${yes}${text.includes(brand) ? "" : `${brand}: `}${text}${contact} ${brands.includes(brand) ? `We also have ${others.join(", ")}. ` : ""}[See more](${href}).`);
+  }
+  if (has("insurance", "insurer", "insure")) {
+    const section = businessPages.find((p) => p.slug === "other-ventures")?.sections.find((s) => s.id === "captive-insurance");
+    if (section?.text?.[0]) return say(`${section.text[0]} [Read more](/other-ventures#captive-insurance).`);
+  }
+
   const page = (slug: string) => businessPages.find((p) => p.slug === slug)!;
   const about = (slug: string, next: string) => {
     const p = page(slug);
@@ -109,8 +130,7 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
   if (has("esg", "community", "sustainability", "environment", "social", "governance", "charity", "certificate", "certificates", "certification", "certifications", "certified"))
     return say(pick("Our environmental, social and governance work and certifications are on the [ESG page](/esg). Anything in particular?", "You can read about that on the [ESG page](/esg)."));
   // A country or city named in the question; otherwise the visitor's own.
-  const places: Record<string, string> = { lagos: "NG", nigeria: "NG", dubai: "AE", uae: "AE", emirates: "AE", mumbai: "IN", india: "IN", accra: "GH", abidjan: "CI", nairobi: "KE" };
-  const named = offices.countries.find((c) => q.includes(plain(c.name)))?.code ?? words().map((w) => places[w]).find(Boolean);
+  const named = countries[0]?.code;
   const here = officeFor(content, named ?? "", country);
   const where = here.country ? ` in ${here.country}` : "";
   const others = offices.countries.filter((c) => c.code !== here.code).map((c) => c.name).join(", ");
@@ -122,8 +142,11 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
   if (has("email", "mail")) return say(`The email of ${here.company}${where} is ${here.email}. For a particular team, use the [Contact page](/contact).`);
   if (has("hours", "opening", "open", "close", "time", "weekend", "saturday", "sunday"))
     return say(here.hours ? `Our hours${where} are ${here.hours}. You can write at any time through the [Contact page](/contact).` : here.country ? `Opening hours are not published for that office. You can write at any time to ${here.email}.` : `Which country are you in? Opening hours differ from office to office. You can write at any time to ${here.email}.`);
-  if (named && /\b(are you|do you (have|operate)|you (dey|get))\b/.test(q))
-    return say(`Yes. In ${here.country} you can write to ${here.company} at ${here.email}.${here.address ? ` The office is at ${addressLine(here)}.` : ""}`);
+  if (named && /\b(are you|do you (have|operate)|you (dey|get))\b/.test(q)) {
+    // "Yes" only answers a question that asks for it.
+    const yes = /^(are|do|does|is|una|you)\b/.test(q) ? "Yes. " : "";
+    return say(`${yes}In ${countries[0].name}: ${countries[0].companies.map(companyLine).join("; ")}.${here.address ? ` Our office is at ${addressLine(here)}.` : ""}`);
+  }
   if (has("your office", "head office", "address", "located", "location", "visit") || Boolean(named && has("office", "offices", "where", "contact", "reach")) || (has("where") && !has("countries", "africa"))) {
     if (here.address) return say(`${here.company} is at ${addressLine(here)}.${here.hours ? ` Hours: ${here.hours}.` : ""} We also have offices and companies in ${others}.`);
     if (here.country) return say(`In ${here.country} you can write to ${here.company} at ${here.email}; no street address is published there. See the [Contact page](/contact).`);
@@ -147,4 +170,17 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
     ),
     true,
   );
+}
+
+/** What the site says of each brand it names: its own words where it has them, else those beside its logo. */
+function brandTexts(content: SiteContent) {
+  const out = new Map<string, { text: string; href: string }>(content.brands.map((b) => [b.name, { text: b.text, href: `/mobility-solutions#${b.id}` }]));
+  const logos = new Set(content.logos.partners.filter((l) => !l.hidden).map((l) => l.name));
+  for (const p of content.businessPages)
+    for (const section of p.sections.filter((s) => !s.hidden))
+      for (const at of [...(section.items ?? []), section]) {
+        const text = Array.isArray(at.text) ? at.text[0] : at.text;
+        if (text) for (const name of at.logos ?? []) if (logos.has(name) && !out.has(name) && (p.slug === "mobility-solutions" || p.slug === "agro-inputs")) out.set(name, { text, href: `/${p.slug}#${at.id}` });
+      }
+  return out;
 }

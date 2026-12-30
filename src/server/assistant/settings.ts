@@ -57,17 +57,18 @@ export async function forgetOldChats() {
 }
 
 /** What each model was asked today, so that the admin can see how near a limit is. */
-export async function countModel(model: string, use: { requests: number; input: number; output: number; limited?: number }) {
+export async function countModel(model: string, use: { requests: number; input: number; output: number; limited?: number; until?: Date }) {
   await query(
-    `insert into ai_models (day, model, requests, input, output, limited) values (current_date, $1, $2, $3, $4, $5)
-     on conflict (day, model) do update set requests = ai_models.requests + $2, input = ai_models.input + $3, output = ai_models.output + $4, limited = ai_models.limited + $5`,
-    [model.slice(0, 100), use.requests, use.input, use.output, use.limited ?? 0],
+    `insert into ai_models (day, model, requests, input, output, limited, until) values (current_date, $1, $2, $3, $4, $5, $6)
+     on conflict (day, model) do update set requests = ai_models.requests + $2, input = ai_models.input + $3, output = ai_models.output + $4, limited = ai_models.limited + $5, until = $6`,
+    [model.slice(0, 100), use.requests, use.input, use.output, use.limited ?? 0, use.until ?? null],
   ).catch(() => {});
 }
 
 export const modelUse = () =>
-  query<{ model: string; today: number; month: number; tokens: string; limited: number }>(
+  query<{ model: string; today: number; month: number; tokens: string; limited: number; until: Date | null }>(
     `select model, coalesce(sum(requests) filter (where day = current_date), 0)::int as today, sum(requests)::int as month,
-       coalesce(sum(input + output) filter (where day = current_date), 0) as tokens, coalesce(sum(limited) filter (where day = current_date), 0)::int as limited
+       coalesce(sum(input + output) filter (where day = current_date), 0) as tokens, coalesce(sum(limited) filter (where day = current_date), 0)::int as limited,
+       max(until) filter (where until > now()) as until
      from ai_models where day >= date_trunc('month', current_date) group by model order by model`,
   );

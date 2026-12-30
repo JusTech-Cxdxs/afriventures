@@ -99,8 +99,10 @@ export async function converse(ask: Ask): Promise<{ text: string; input: number;
       if (text.trim()) return { text: text.trim(), input, output, model };
     } catch (error) {
       const busy = error instanceof Refused ? error.status === 429 : error instanceof Anthropic.RateLimitError;
-      if (busy) resting.set(model, Date.now() + Math.min(Math.max((error instanceof Refused && error.wait) || 30_000, 5_000), 900_000));
-      await countModel(model, { requests, input, output, limited: busy ? 1 : 0 });
+      // How long the service asks to be left alone. It is asked again within a quarter of an hour whatever it says.
+      const wait = Math.max(error instanceof Refused ? error.wait : error instanceof Anthropic.APIError ? Number(error.headers?.get("retry-after")) * 1000 || 0 : 0, 5_000);
+      if (busy) resting.set(model, Date.now() + Math.min(wait === 5_000 ? 30_000 : wait, 900_000));
+      await countModel(model, { requests, input, output, limited: busy ? 1 : 0, until: busy && wait > 60_000 ? new Date(Date.now() + wait) : undefined });
       console.error(`Assistant: ${model} could not answer:`, error instanceof Anthropic.APIError ? `${error.status} ${error.type ?? ""}` : (error as Error).message.slice(0, 200));
     }
     if (text) ask.onReset?.();

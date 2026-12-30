@@ -195,6 +195,7 @@ create table if not exists ai_usage (
 );
 
 -- What each model was asked, day by day.
+-- ai_models.until is added below: when a model that reached its limit can be asked again.
 create table if not exists ai_models (
   day date not null,
   model text not null,
@@ -204,6 +205,7 @@ create table if not exists ai_models (
   limited integer not null default 0,
   primary key (day, model)
 );
+alter table ai_models add column if not exists until timestamptz;
 
 -- Answers that staff teach the assistant.
 create table if not exists knowledge (

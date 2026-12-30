@@ -37,6 +37,8 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
   );
 }
 
+const time = (at: Date) => at.toLocaleString("en-GB", { timeZone: "Africa/Lagos", hour: "2-digit", minute: "2-digit", day: "numeric", month: "short" });
+
 async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
   const used = await usage();
   const service = config();
@@ -55,6 +57,9 @@ async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
         <p>
           This month: <strong>{used.answers}</strong> of {s.perMonth} answers used ({(used.input + used.output).toLocaleString("en-GB")} units of text).
         </p>
+        {models.some((m) => m.until) ? (
+          <p className="note" role="status">The daily limit of the service is reached. Visitors are answered in basic mode, without any error. The service returns about {time(new Date(Math.min(...models.flatMap((m) => (m.until ? [+m.until] : [])))))} (Lagos time).</p>
+        ) : null}
         {models.length ? (
           <div className="table">
             <table>
@@ -65,7 +70,7 @@ async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
                     <th scope="row">{m.model}</th>
                     <td data-label="Requests today">{m.today}</td>
                     <td data-label="Units of text today">{Number(m.tokens).toLocaleString("en-GB")}</td>
-                    <td data-label="Limit reached today">{m.limited ? `${m.limited} times` : "no"}</td>
+                    <td data-label="Limit reached today">{m.limited ? `${m.limited} times` : "no"}{m.until ? `, back about ${time(m.until)}` : ""}</td>
                     <td data-label="Requests this month">{m.month}</td>
                   </tr>
                 ))}

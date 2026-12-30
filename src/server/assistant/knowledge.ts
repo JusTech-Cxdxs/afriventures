@@ -3,7 +3,7 @@ import { addressLine, type Office, officeFor, officeOf } from "@/lib/office";
 import { realNumber } from "@/lib/phone";
 import type { SiteContent } from "@/content/types";
 import { type SearchEntry, searchEntries } from "@/lib/search";
-import { near, wordsOf } from "./words";
+import { near, plain, wordsOf } from "./words";
 
 /** Only what is published on the site: the assistant knows nothing else. */
 
@@ -46,12 +46,14 @@ export const written = (entries: SearchEntry[]) => entries.map((e) => `## ${e.ti
 const first = (text: string) => text.split(/(?<=[.!?])\s/)[0].slice(0, 160);
 
 /** The short facts sent with every question: little enough for a service with tight limits. */
-export function core(content: SiteContent, country = "") {
+export function core(content: SiteContent, country = "", asked = "") {
   const { company, contactPage, businessPages, offices, brands } = content;
   const jobs = open(content);
   return [
     `${company.name}: ${company.tagline}. ${company.groupLine}.`,
     ...contactFacts(content, country),
+    // Asked about one country, or writing from it, every company there is named with its address for email.
+    ...companiesIn(content, country, asked),
     `Businesses:\n${businessPages.map((p) => `- ${p.title} (/${p.slug}): ${first(p.intro)}`).join("\n")}`,
     `Vehicle brands, of all kinds: ${vehicleBrands(content).join(", ")} (/mobility-solutions)`,
     ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.filter((x) => x.id === "commercial-vehicles" || x.id === "passenger-vehicles") ?? []).map((x) => `${x.title}: ${x.text?.[0] ?? ""}`),
@@ -59,6 +61,8 @@ export function core(content: SiteContent, country = "") {
       .filter((x) => x.logos?.length && x.title)
       .map((x) => `${x.title} (/mobility-solutions): ${x.logos!.join(", ")}`),
     `Certifications (/esg): ${content.logos.certifications.filter((c) => !c.hidden).map((c) => c.name).join(", ")}`,
+    ...ownContacts(content).map((o) => `${o.brand ? `For ${o.brand}, ` : ""}${companyLine(o.company)}. These are ${o.company.name}'s own contacts: give them when asked about ${o.brand ?? "that company"}, never as those of ${company.name} or of ${o.country}.`),
+    `The captive insurance company in the Isle of Man is the group's own and runs the group's insurance programme. It is not for partners, customers or the public: never say it covers them.`,
     // Every country is named with its companies, so that none is ever denied. A long list is only counted.
     `Offices and companies, by country (/contact): ${offices.countries.map((c) => `${c.name}: ${c.companies.length > 2 ? `${c.companies.length} companies` : c.companies.map((x) => `${x.name} ${x.email}`).join(" and ")}`).join("; ")}. This is not a list of where it buys or sells.`,
     ...(businessPages.find((p) => p.slug === "agro-commodities")?.sections.filter((x) => x.id === "what-we-export") ?? []).map((x) => `${x.title} (/agro-commodities): ${x.items?.map((i) => i.title).join(", ")}`),
@@ -69,8 +73,36 @@ export function core(content: SiteContent, country = "") {
 
 export const openJobs = open;
 
+const host = (address: string) => address.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase();
+
+/** A company's own contacts, as published under its name. */
+export const companyLine = (c: SiteContent["offices"]["countries"][number]["companies"][number]) =>
+  [c.name, c.email, c.phone ? `phone ${c.phone}` : "", c.whatsapp ? `WhatsApp ${c.whatsapp}` : "", c.website ?? "", c.address ?? ""].filter(Boolean).join(", ");
+
+/** The companies with a telephone or website of their own, and the vehicle brand each one's website is for. */
+export function ownContacts(content: SiteContent) {
+  return content.offices.countries.flatMap((c) =>
+    c.companies.filter((x) => x.phone || x.whatsapp || x.website).map((x) => ({ company: x, country: c.name, brand: x.website ? content.brands.find((b) => host(b.link.href) === host(x.website!))?.name : undefined })),
+  );
+}
+
 const described = (o: Office) =>
   [o.company, o.email, o.address ? addressLine(o) : "no street address published", realNumber(o.phone) ? `phone ${o.phone}` : "no phone number published", realNumber(o.whatsapp) ? `WhatsApp ${o.whatsapp}` : "", o.hours ? `open ${o.hours}` : ""].filter(Boolean).join(", ");
+
+/** Other words people use for a country or one of its cities. */
+export const PLACES: Record<string, string> = { lagos: "NG", nigerian: "NG", douala: "CM", "ivory coast": "CI", abidjan: "CI", accra: "GH", nairobi: "KE", kenyan: "KE", blantyre: "MW", dubai: "AE", uae: "AE", emirates: "AE", mumbai: "IN", ghanaian: "GH", maputo: "MZ" };
+
+/** The countries a sentence names, by their own name or another word for them. */
+export function countriesNamed(content: SiteContent, text: string) {
+  const q = ` ${plain(text)} `;
+  return content.offices.countries.filter((c) => q.includes(` ${plain(c.name)} `) || Object.entries(PLACES).some(([word, code]) => code === c.code && q.includes(` ${word} `)));
+}
+
+function companiesIn(content: SiteContent, country: string, asked: string) {
+  const named = countriesNamed(content, asked);
+  const wanted = named.length ? named.slice(0, 2) : countriesNamed(content, country);
+  return wanted.map((c) => `All our companies in ${c.name}: ${c.companies.map(companyLine).join("; ")}. Asked which companies are there, name every one with its email.`);
+}
 
 /** The visitor's own office, and the other published addresses, each with its country. */
 function contactFacts(content: SiteContent, country: string) {

@@ -143,6 +143,8 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
     setBusy(false);
   }
 
+  // A name and email are asked only of someone who wants the team to answer, or after three answers.
+  const offer = basic && (messages.filter((m) => m.role === "assistant").length >= 3 || /\b(team|someone|person|human|contact|write|message|call|email|quote|price|buy|order|partner|supply|complain)/i.test([...messages].reverse().find((m) => m.role === "user")?.text ?? ""));
   const mood: EnyoMood = busy ? (writing ? "speaking" : "thinking") : input ? "listening" : messages.at(-1)?.role === "assistant" ? "happy" : "idle";
   // On a phone the sheet covers the page, so following a link closes it.
   const follow = () => matchMedia("(max-width: 40rem)").matches && setOpen(false);
@@ -227,10 +229,10 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
             ) : null}
           </div>
           <div className={styles.foot}>
-            {!messages.length || (basic && !leaving) ? (
+            {!messages.length || (offer && !leaving) ? (
               <div className={styles.ideas}>
                 {messages.length ? null : ideas.map((q) => <button key={q} type="button" onClick={() => send(q)}>{q}</button>)}
-                {basic ? <button type="button" onClick={() => setLeaving(true)}>{words.leave}</button> : null}
+                {offer ? <button type="button" onClick={() => setLeaving(true)}>{words.leave}</button> : null}
               </div>
             ) : null}
             <form
