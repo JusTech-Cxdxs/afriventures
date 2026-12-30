@@ -12,8 +12,20 @@
 .card p { margin-top: 0.5rem; line-height: 1.55; color: var(--text); }
 .card > :global(.more) { margin-top: auto; padding-block: 0.9rem 1.1rem; }
 @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .dots { display: none; }
+/* Copies belong to the phone's row only. */
+@media (min-width: 40rem) { .cards li[data-copy] { display: none; } }
+/* However many there are, the last line is full: no empty place on the right. */
+@media (min-width: 40rem) and (max-width: 63.99rem) { .cards[data-odd] li:last-child { grid-column: 1 / -1; } }
+@media (min-width: 64rem) {
+  .cards { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .cards li { grid-column: span 2; }
+  .cards[data-rest="2"] li:nth-last-child(-n + 2), .cards[data-rest="1"] li:nth-last-child(-n + 4) { grid-column: span 3; }
+  .cards li:only-child { grid-column: 1 / -1; }
+}
+@media (min-width: 40rem) {
+  .cards li:only-child .picture { width: 100%; aspect-ratio: 21 / 9; }
+}
 @media (max-width: 39.99rem) {
   /* One row to the edges of the screen; a whole card stands at the page's left line. */
   .row { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 84%; gap: 0.9rem; margin-inline: calc(var(--gutter) * -1); padding: 0.25rem var(--gutter) 0.5rem; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter); scrollbar-width: none; }

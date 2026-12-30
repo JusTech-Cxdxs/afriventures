@@ -149,6 +149,8 @@ export type SiteContent = {
   /** The words of the assistant's window. Its name and greeting are set under Assistant in the admin. */
   chat: {
     ai: string; open: string; close: string; talk: string; contact: string;
+    hide: string;
+    show: string;
     notice: string; privacy: string; start: string;
     write: string; send: string; thinking: string;
     pageGreeting: string; pageQuestions: string[];
@@ -193,6 +195,7 @@ export type SiteContent = {
       send: string;
       sending: string;
       sent: string;
+      reference: string;
       errors: { check: string; cv: string; busy: string; failed: string };
     };
   };

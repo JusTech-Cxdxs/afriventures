@@ -5,6 +5,7 @@ import { log, pendingUser, signIn, signOut } from "@/server/auth";
 import { query } from "@/server/db";
 import { allow, visitor } from "@/server/limit";
 import { send } from "@/server/mail";
+import { letter, site } from "@/server/emails";
 import { fingerprint, hashPassword, newToken, samePassword, unseal } from "@/server/secret";
 import { fits } from "@/server/totp";
 
@@ -67,7 +68,7 @@ export async function forgot(_: Result, data: FormData): Promise<Result> {
   await query("insert into resets (token, user_id, expires_at) values ($1, $2, now() + interval '1 hour')", [fingerprint(token), user.id]);
   try {
     // The link is built from the site's own set address, never from what the request claims.
-    await send({ to: email, subject: "Choose a new password", text: `Open this link within one hour to choose a new password:\n\n${process.env.SITE_URL}/admin/reset?key=${token}\n\nIf you did not ask for it, ignore this email.` }, undefined, true);
+    await send({ to: email, ...(await letter("password", { values: {}, side: "Staff", tone: "notice", link: `${site()}/admin/reset?key=${token}` })) }, undefined, true);
   } catch (error) {
     console.error("The password email was not sent:", (error as Error).message);
   }

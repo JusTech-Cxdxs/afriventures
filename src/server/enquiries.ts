@@ -1,10 +1,12 @@
 import "server-only";
 import { CV_MOST } from "@/lib/cv";
-import { fill, letter } from "@/lib/letter";
-import { siteUrl } from "@/lib/site-url";
+import { getContent } from "@/content";
+import type { Kind } from "@/lib/kinds";
+import { reference } from "@/lib/reference";
 import { query } from "./db";
+import { letter, site } from "./emails";
 import { send } from "./mail";
-import { assistantName, teamAddress, teams, template } from "./settings";
+import { assistantName, teamAddress, teams } from "./settings";
 
 export type Enquiry = { team: string; kind: string; business: string; position: string; chat?: string; name: string; email: string; phone: string; company: string; country: string; message: string };
 export type Cv = { name: string; bytes: Buffer } | null;
@@ -23,23 +25,43 @@ export async function receive(e: Enquiry, cv: Cv): Promise<number> {
     "insert into enquiries (team, name, email, phone, company, country, message, cv, cv_name, kind, business, position, chat) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13) returning id",
     [e.team, e.name, e.email, e.phone, e.company, e.country, e.message, cv?.bytes ?? null, cv?.name ?? "", e.kind, e.business, e.position, e.chat ?? ""],
   );
-  const site = siteUrl().toString().replace(/\/$/, "");
+  const content = await getContent("en");
   const who = (await teams()).find((t) => t.id === e.team)?.who ?? e.team;
-  const details = [["Name", e.name], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country], ["Position", e.position]].filter(([, v]) => v).map(([k, v]) => `${k}: ${v}`).join("\n") + (e.chat ? `\nSent through: ${await assistantName()}, the AI assistant on the website` : "");
-  const values = { name: e.name, team: who, number: String(id), details, message: e.message, link: `${site}/admin/enquiries/${id}` };
-  const mail = async (name: "notice" | "reply", to: string, extra: object) => {
-    const t = await template(name);
-    const text = fill(t.text, values);
-    await send({ to, subject: fill(t.subject, values).replace(/[\r\n]+/g, " "), text, html: letter(text, site), ...extra }, id);
-  };
+  const business = content.businessPages.find((p) => p.slug === (e.business === "mobility" ? "mobility-solutions" : e.business))?.title ?? "";
+  const ref = reference(id);
+  const values = { name: e.name, team: who, reference: ref };
+  const side = e.kind === "partnership" ? "Partnerships" : e.kind === "cv" ? "Careers" : business;
+  const about = content.contactPage.form.kinds[e.kind as Kind] ?? "";
   try {
-    await mail("notice", await teamAddress(e.team), { replyTo: e.email, attachments: cv ? [{ filename: cv.name, content: cv.bytes }] : undefined });
+    const notice = await letter("notice", {
+      values,
+      side: side || who,
+      tone: "notice",
+      details: [["Kind", about], ["Business", business], ["Email", e.email], ["Phone", e.phone], ["Company", e.company], ["Country", e.country], ["Position", e.position], ["Sent through", e.chat ? `${await assistantName()}, the AI assistant` : ""], ["Reference", ref]],
+      quote: e.message,
+      link: `${site()}/admin/enquiries/${id}`,
+    });
+    await send({ to: await teamAddress(e.team), ...notice, replyTo: e.email, attachments: cv ? [{ filename: cv.name, content: cv.bytes }] : undefined }, id);
     await query("update enquiries set delivered = true where id = $1", [id]);
   } catch (error) {
     console.error(`Enquiry ${id} is saved but was not emailed:`, (error as Error).message);
   }
   try {
-    await mail("reply", e.email, {});
+    const kind = e.kind === "cv" ? "cv" : e.kind === "partnership" ? "partnership" : "received";
+    const answer = await letter(kind, {
+      values,
+      side,
+      business: e.business,
+      reference: ref,
+      details:
+        kind === "cv"
+          ? [["Position", e.position], ["File", cv?.name ?? ""], ["Received", new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "Africa/Lagos" }).format(new Date())]]
+          : kind === "partnership"
+            ? [["Company", e.company], ["Country", e.country], ["Business", business]]
+            : [["About", about], ["Business", business], ["Your message", e.message]],
+      link: kind === "cv" ? `${site()}/careers` : kind === "partnership" ? `${site()}/about` : `${site()}${e.business && business ? `/${e.business === "mobility" ? "mobility-solutions" : e.business}` : ""}`,
+    });
+    await send({ to: e.email, ...answer }, id);
   } catch {
     // The visitor still sees that the message was received.
   }

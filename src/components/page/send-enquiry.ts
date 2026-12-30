@@ -3,8 +3,9 @@ import { query } from "@/server/db";
 import { allow, visitor } from "@/server/limit";
 import { checkCv, receive } from "@/server/enquiries";
 import { BUSINESSES, KINDS, teamFor } from "@/lib/kinds";
+import { reference } from "@/lib/reference";
 
-export type Sent = { ok?: true; error?: "check" | "cv" | "busy" | "failed" } | null;
+export type Sent = { ok?: true; reference?: string; error?: "check" | "cv" | "busy" | "failed" } | null;
 
 
 export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
@@ -37,8 +38,7 @@ export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
       if (!checkCv(name, sent.bytes)) return { error: "cv" };
       cv = { name, bytes: sent.bytes };
     }
-    await receive(e, cv);
-    return { ok: true };
+    return { ok: true, reference: reference(await receive(e, cv)) };
   } catch (error) {
     console.error("An enquiry could not be saved:", (error as Error).message);
     return { error: "failed" };

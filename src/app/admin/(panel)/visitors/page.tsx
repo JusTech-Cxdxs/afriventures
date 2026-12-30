@@ -1,3 +1,4 @@
+import { Empty } from "@/components/admin/Empty";
 import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
 
@@ -17,22 +18,30 @@ export default async function Visitors() {
   return (
     <>
       <h1>Visitors</h1>
-      <p>Page views in the last 30 days by visitors who accepted counting: <strong>{all}</strong>. The real number of visitors is higher.</p>
-      <div className="row">
-        {GROUPS.map(([column, title], i) => (
-          <table key={column}>
-            <caption>{title}</caption>
-            <tbody>
-              {tables[i].map((r) => (
-                <tr key={r.name}>
-                  <th scope="row">{r.name}</th>
-                  <td>{r.total}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ))}
-      </div>
+      {all ? (
+        <>
+          <p>Page views in the last 30 days by visitors who accepted counting: <strong>{all}</strong>. The real number of visitors is higher.</p>
+          <div className="row">
+            {GROUPS.map(([column, title], i) => (
+              <div key={column} className="card">
+                <h2>{title}</h2>
+                <ul className="plain-list">
+                  {tables[i].map((r) => (
+                    <li key={r.name}>
+                      <span>{r.name}</span>
+                      <strong>{r.total}</strong>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </>
+      ) : (
+        <Empty icon="activity" title="No visits counted yet">
+          A visit is counted when a visitor accepts visit statistics on the cookie notice. In time this page shows the pages read, the countries, the devices and where people came from, for the last 30 days.
+        </Empty>
+      )}
     </>
   );
 }

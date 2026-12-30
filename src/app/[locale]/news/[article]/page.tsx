@@ -63,23 +63,30 @@ export default async function Article(props: Props) {
       <article>
         <PageHero>
           <Breadcrumb label={header.breadcrumb} trail={[header.start, { label: news.title, href: "/news" }]} current={a.title} />
-          {a.category ? <p className="eyebrow">{a.category}</p> : null}
-          <h1>{a.title}</h1>
-          <p className="lead">{a.summary}</p>
+          {/* The words and, beside them on a wide screen, the main picture. */}
+          <div className={styles.top} data-picture={a.picture.src ? "" : undefined}>
+            <div>
+              {a.category ? <p className="eyebrow">{a.category}</p> : null}
+              <h1>{a.title}</h1>
+              <p className="lead">{a.summary}</p>
+              <p className={styles.byline}>
+                {a.date ? <time dateTime={a.date}>{day(a.date)}</time> : null}
+                {a.author ? <span>{`${news.by} ${a.author}`}</span> : null}
+                <span>{`${minutes(a)} ${news.minutes}`}</span>
+              </p>
+            </div>
+            {a.picture.src ? (
+              <div className={`waits ${styles.main}`}>
+                <Image src={a.picture.src} alt={a.picture.alt} fill preload sizes="(min-width: 64rem) 36rem, 100vw" quality={90} style={{ objectPosition: a.picture.focus }} />
+              </div>
+            ) : null}
+          </div>
         </PageHero>
         <div className={`wrap ${styles.body}`}>
-          <p className={styles.byline}>
-            {a.date ? <time dateTime={a.date}>{day(a.date)}</time> : null}
-            {a.author ? <span>{`${news.by} ${a.author}`}</span> : null}
-            <span>{`${minutes(a)} ${news.minutes}`}</span>
-          </p>
-          {a.picture.src ? (
-            <div className={`waits ${styles.main}`}>
-              <Image src={a.picture.src} alt={a.picture.alt} fill preload sizes="(min-width: 60rem) 58rem, 100vw" quality={90} style={{ objectPosition: a.picture.focus }} />
-            </div>
-          ) : null}
           <div className={styles.measure}>
             <Blocks blocks={a.blocks} title={a.title} labels={slider} />
+          </div>
+          <aside className={styles.aside}>
             <Share title={a.title} url={url} labels={news} />
             <nav className={styles.around}>
               {newer ? (
@@ -95,7 +102,7 @@ export default async function Article(props: Props) {
                 </Link>
               ) : null}
             </nav>
-          </div>
+          </aside>
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, "\\u003c") }} />
       </article>

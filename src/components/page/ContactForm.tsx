@@ -61,7 +61,13 @@ export function ContactForm({ teams, labels, countries, businesses }: Props) {
     return () => window.removeEventListener("hashchange", ask);
   }, [teams]);
 
-  if (result?.ok) return <p className={styles.done} role="status">{labels.sent}</p>;
+  if (result?.ok)
+    return (
+      <p className={styles.done} role="status">
+        {labels.sent}
+        {result.reference ? <> <strong>{labels.reference.replace("{reference}", result.reference)}</strong></> : null}
+      </p>
+    );
   return (
     // Sent by hand, so that a message is never blanked when something goes wrong.
     <form

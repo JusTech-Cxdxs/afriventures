@@ -209,6 +209,7 @@ export const contactPage: SiteContent["contactPage"] = {
     send: "Send message",
     sending: "Sending…",
     sent: "Thank you. Your message has reached us, and we will answer you by email.",
+      reference: "Your reference is {reference}.",
     errors: {
       cv: "The CV must be a PDF or Word file of 5 MB or less.",
       check: "Please check the fields: what it is about, your name, an email address and a message of at least ten characters.",

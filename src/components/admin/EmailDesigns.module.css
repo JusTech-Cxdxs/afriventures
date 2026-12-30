@@ -1,0 +1,13 @@
+.design { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+@media (min-width: 80rem) { .design { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); } }
+.show { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; min-width: 0; }
+.views { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.views button { min-height: 2.75rem; padding: 0.4rem 1rem; border: 1px solid var(--rule); border-radius: 3rem; background: var(--card); color: var(--ink); font-weight: 600; cursor: pointer; }
+.views button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.frame { width: 100%; height: 58rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #eef3ef; }
+.frame[data-view="dark"] { background: #0c1511; }
+.frame[data-view="phone"] { width: min(100%, 24.4rem); height: 52rem; justify-self: center; }
+.send { display: grid; gap: 0.4rem; }
+.band { display: grid; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--rule); border-radius: 0.6rem; min-width: 0; }
+.band legend { font-weight: 700; padding-inline: 0.35rem; }
+.logos { display: grid; grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr)); gap: 0 0.75rem; }

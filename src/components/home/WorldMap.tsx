@@ -1,5 +1,6 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { type ReactElement, type Ref, useEffect, useImperativeHandle, useRef, useState } from "react";
+import { useLoop } from "@/components/slider/useLoop";
 import type { Country, SiteContent } from "@/content/types";
 import { land, points, shapes, viewBox } from "./map-shapes";
 import styles from "./WorldMap.module.css";
@@ -16,6 +17,18 @@ function route(code: string) {
   const length = Math.hypot(x2 - x1, y2 - y1);
   const d = `M${x1} ${y1}Q${(x1 + x2) / 2} ${(y1 + y2) / 2 - length * 0.22} ${x2} ${y2}`;
   return { d, delay: (length / 700) * 1.1 };
+}
+
+/** The row of country cards. */
+function Cards({ group, first, onAt, handle, children }: { group: Country["role"]; first: number; onAt: (i: number) => void; handle: Ref<{ show: (i: number) => void }>; children: ReactElement<Record<string, unknown>>[] }) {
+  const list = useRef<HTMLUListElement>(null);
+  const { laid, show } = useLoop(list, children, { first, onAt });
+  useImperativeHandle(handle, () => ({ show }));
+  return (
+    <ul ref={list} data-row id="country-cards" role="tabpanel" aria-labelledby={`group-${group}`} className={styles.cards} data-few={children.length <= 4 || undefined}>
+      {laid}
+    </ul>
+  );
 }
 
 /** The country's own outline, small, for its card. */
@@ -58,9 +71,8 @@ export function WorldMap({ map, offices, email }: Props) {
   const [tap, setTap] = useState(0);
   const [all, setAll] = useState<Country | null>(null);
   const figure = useRef<HTMLDivElement>(null);
-  const cards = useRef<HTMLUListElement>(null);
+  const row = useRef<{ show: (i: number) => void }>(null);
   const panel = useRef<HTMLDialogElement>(null);
-  const settle = useRef(0);
   const picked = useRef(0);
   const groups = [...new Set(map.countries.map((c) => c.role))];
   const listed = map.countries.filter((c) => c.role === group);
@@ -82,40 +94,25 @@ export function WorldMap({ map, offices, email }: Props) {
     return () => watch.disconnect();
   }, []);
 
-  const bring = (code: string, smooth = true) => {
-    picked.current = Date.now();
-    const row = cards.current!;
-    const card = row.querySelector<HTMLElement>(`[data-code="${code}"]`);
-    if (card) row.scrollTo({ left: card.offsetLeft - row.offsetLeft - parseFloat(getComputedStyle(row).paddingLeft), behavior: smooth ? "smooth" : "instant" });
-  };
-
   /** Chooses a country and brings its card to the front of the row. */
   const pick = (code: string) => {
+    picked.current = Date.now();
     setChosen(code);
     setTap((n) => n + 1);
     const role = map.countries.find((c) => c.code === code)!.role;
-    if (role === group) return bring(code);
-    setGroup(role);
-    requestAnimationFrame(() => bring(code, false));
+    if (role === group) row.current?.show(map.countries.filter((c) => c.role === role).findIndex((c) => c.code === code));
+    else setGroup(role);
   };
 
   const tab = (role: Country["role"]) => {
+    picked.current = Date.now();
     setGroup(role);
     setChosen(map.countries.find((c) => c.role === role)!.code);
-    picked.current = Date.now();
-    cards.current!.scrollTo({ left: 0 });
   };
 
   /** Swiping the row lights up the country now at its front. */
-  const swiped = () => {
-    clearTimeout(settle.current);
-    settle.current = window.setTimeout(() => {
-      const row = cards.current!;
-      if (Date.now() - picked.current < 900) return;
-      const front = row.scrollLeft + row.offsetLeft + parseFloat(getComputedStyle(row).paddingLeft);
-      const near = [...row.children].reduce((a, b) => (Math.abs((b as HTMLElement).offsetLeft - front) < Math.abs((a as HTMLElement).offsetLeft - front) ? b : a));
-      setChosen(near.getAttribute("data-code")!);
-    }, 140);
+  const front = (i: number) => {
+    if (Date.now() - picked.current > 900 && listed[i]) setChosen(listed[i].code);
   };
 
   const open = (c: Country) => {
@@ -196,7 +193,7 @@ export function WorldMap({ map, offices, email }: Props) {
         ))}
       </div>
 
-      <ul ref={cards} id="country-cards" role="tabpanel" aria-labelledby={`group-${group}`} className={styles.cards} onScroll={swiped}>
+      <Cards key={group} group={group} first={Math.max(0, listed.findIndex((c) => c.code === chosen))} onAt={front} handle={row}>
         {listed.map((c) => (
           <li key={c.code} data-code={c.code} data-role={c.role} data-chosen={c.code === chosen || undefined}>
             <button type="button" className={styles.choose} aria-pressed={c.code === chosen} onClick={() => pick(c.code)}>
@@ -225,7 +222,7 @@ export function WorldMap({ map, offices, email }: Props) {
             )}
           </li>
         ))}
-      </ul>
+      </Cards>
 
       <dialog ref={panel} className={styles.panel} aria-labelledby="panel-country" onClick={(e) => e.target === panel.current && panel.current.close()}>
         {all ? (

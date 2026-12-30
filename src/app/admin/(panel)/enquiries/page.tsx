@@ -1,3 +1,4 @@
+import { reference } from "@/lib/reference";
 import Link from "next/link";
 import { Bulk } from "@/components/admin/Bulk";
 import { Empty } from "@/components/admin/Empty";
@@ -81,6 +82,7 @@ export default async function Enquiries({ searchParams }: Props) {
                 <tr>
                   <th className="pick"><input type="checkbox" data-all aria-label="Select all" /></th>
                   <th>Name</th>
+                  <th>Reference</th>
                   <th>{cv ? "Position" : "Kind"}</th>
                   <th>Business</th>
                   <th>Country</th>
@@ -97,6 +99,7 @@ export default async function Enquiries({ searchParams }: Props) {
                       <Link href={`/admin/enquiries/${r.id}`}>{r.name}</Link>
                       {!r.delivered ? <> <span className="tag" data-tone="quiet">not emailed</span></> : null}
                     </th>
+                    <td data-label="Reference" className="nowrap">{reference(r.id, r.created_at)}</td>
                     <td data-label={cv ? "Position" : "Kind"}>{cv ? r.position : KIND_NAMES[r.kind]}</td>
                     <td data-label="Business">{BUSINESS_NAMES[r.business] ?? ""}</td>
                     <td data-label="Country">{r.country}</td>

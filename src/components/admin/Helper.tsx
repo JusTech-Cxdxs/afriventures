@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { Dock } from "@/components/assistant/Dock";
 import { EnyoAvatar } from "@/components/assistant/EnyoAvatar";
 import { ReplyText } from "@/components/assistant/ReplyText";
 import { Icon } from "@/components/Icon";
@@ -40,10 +41,11 @@ export function Helper({ name }: { name: string }) {
 
   if (!open)
     return (
-      <button type="button" className={styles.launcher} onClick={() => setOpen(true)} aria-label={`Open ${name}, the staff helper`} title={`Ask ${name}`}>
+      <Dock staff tuckedOnPhones label={`Open ${name}, the staff helper`} hide={`Hide ${name}`} show={`Show ${name}`} onOpen={() => setOpen(true)}>
         <EnyoAvatar mood="idle" size={52} />
-      </button>
+      </Dock>
     );
+
   return (
     <aside className={styles.panel} role="dialog" aria-label={`${name}, the staff helper`}>
       <header>

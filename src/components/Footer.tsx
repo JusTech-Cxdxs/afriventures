@@ -54,7 +54,7 @@ export function Footer({ company, footer, cookieLabel }: Props) {
   const social = company.social.filter((s) => s.href);
 
   return (
-    <footer className={styles.footer} data-keep-clear>
+    <footer className={styles.footer}>
       <div className={styles.banner}>
         <FooterGlobe className={styles.globe} />
         <p className="wrap">

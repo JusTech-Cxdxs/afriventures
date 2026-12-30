@@ -36,7 +36,7 @@ export function MediaField({ value, label, film, advice, change }: { value: stri
   return (
     <div className="media">
       <span style={{ fontWeight: 600, fontSize: "0.88rem" }}>{label}</span>
-      {!value ? <span className="muted">Nothing chosen</span> : film ? <video src={value} muted controls preload="metadata" /> : /* a plain picture: this is only a preview */ <img src={value} alt="" loading="lazy" />}
+      {!value ? <span className="muted">Nothing chosen</span> : film ? <video src={`${value}#t=1.5`} muted controls preload="metadata" /> : /* a plain picture: this is only a preview */ <img src={value} alt="" loading="lazy" />}
       <div className="actions">
         <button type="button" className="button quiet" data-choose={value} onClick={open}>{film ? "Choose film" : "Choose picture"}</button>
         {value ? <button type="button" className="button quiet" onClick={() => change("")}>None</button> : null}
@@ -66,7 +66,7 @@ export function MediaField({ value, label, film, advice, change }: { value: stri
             {shown.slice(0, 120).map((f) => (
               <li key={f.src}>
                 <button type="button" className="tile" aria-pressed={f.src === value} data-src={f.src} onClick={() => choose(f.src)}>
-                  {f.film ? <video src={f.src} muted preload="metadata" /> : <img src={f.src} alt={f.alt} loading="lazy" />}
+                  {f.film ? <video src={`${f.src}#t=1.5`} muted playsInline preload="metadata" /> : <img src={f.src} alt={f.alt} loading="lazy" />}
                   <span>{f.name}</span>
                 </button>
               </li>

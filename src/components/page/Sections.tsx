@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Rail } from "@/components/home/Rail";
+import { Icon } from "@/components/Icon";
 import { Slider } from "@/components/slider/Slider";
 import type { Brand, Item, Section, SiteContent } from "@/content/types";
 import { Loop } from "@/components/Loop";
@@ -33,6 +35,9 @@ function Card({ item, slider, logos, sizes }: { item: Item; slider: Context["sli
     </article>
   );
 }
+
+/** An icon for each thing the company stands on, in the order they are listed. */
+const STAND = ["clock", "esg", "people", "building"] as const;
 
 const splitSizes = "(min-width: 60rem) 46rem, 100vw";
 
@@ -146,9 +151,15 @@ export function ContentSection({ section, flip, context }: { section: Section; f
         <section id={id} className={`${styles.section} ${styles.pale}`}>
           <div className="wrap" data-reveal>
             <h2>{title}</h2>
-            <Slider label={title} labels={slider} variant="cards">
-              {section.items?.map((i) => <Card key={i.id} item={i} slider={slider} logos={context.logos} sizes="40rem" />)}
-            </Slider>
+          </div>
+          <div data-reveal>
+            <Rail label={title} labels={slider}>
+              {section.items?.map((i) => (
+                <li key={i.id}>
+                  <Card item={i} slider={slider} logos={context.logos} sizes="40rem" />
+                </li>
+              ))}
+            </Rail>
           </div>
         </section>
       );
@@ -158,9 +169,12 @@ export function ContentSection({ section, flip, context }: { section: Section; f
         <section id={id} className={`${styles.section} ${styles.deep}`}>
           <div className="wrap" data-reveal>
             <h2>{title}</h2>
-            <Slider label={title} labels={slider} variant="cards">
+          </div>
+          <div data-reveal>
+            <Rail label={title} labels={slider}>
               {brands.map((b) => (
-                <article key={b.id} id={b.id} className={styles.brand}>
+                <li key={b.id}>
+                <article id={b.id} className={styles.brand}>
                   <div className={styles.media}>
                     <Image src={b.picture.src} alt={b.picture.alt} fill sizes="(min-width: 48rem) 40rem, 120vw" quality={90} />
                     {b.film ? <Loop src={b.film} fit={b.wide ? "whole" : "cover"} /> : null}
@@ -171,14 +185,45 @@ export function ContentSection({ section, flip, context }: { section: Section; f
                     {b.link.label}
                   </a>
                 </article>
+                </li>
               ))}
-            </Slider>
+            </Rail>
+          </div>
+          <div className="wrap">
             <Marks names={section.logos} logos={context.logos} label={title} />
           </div>
         </section>
       );
 
     case "quiet":
+      // With both a list and certifications, they stand as two clear groups.
+      if (section.list && section.certificates?.length)
+        return (
+          <section id={id} className={styles.section}>
+            <div className={`wrap ${styles.standing}`}>
+              <div data-reveal>
+                <h2>{title}</h2>
+                {section.text?.map((t) => <p key={t}>{t}</p>)}
+              </div>
+              <div data-reveal>
+                <h3>{section.list.title}</h3>
+                <ul className={styles.stand}>
+                  {section.list.items.map((item, i) => (
+                    <li key={item}>
+                      <Icon name={STAND[i % STAND.length]} size={28} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div data-reveal>
+                <h3>{labels.certificates}</h3>
+                <Certifications names={section.certificates} logos={context.logos} label={labels.certificates} />
+              </div>
+              <Marks names={section.logos} logos={context.logos} label={title} />
+            </div>
+          </section>
+        );
       return (
         <section id={id} className={styles.section}>
           <div className={`wrap ${styles.quiet}`} data-reveal>

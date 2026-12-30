@@ -1,20 +1,21 @@
 import Link from "next/link";
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Empty } from "@/components/admin/Empty";
-import { hasKey } from "@/server/assistant/claude";
-import { assistant, usage } from "@/server/assistant/settings";
+import { config } from "@/server/assistant/llm";
+import { assistant, modelUse, usage } from "@/server/assistant/settings";
 import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
+import { Knowledge } from "./Knowledge";
 import { saveSettings, test } from "./actions";
 
 export const metadata = { title: "Assistant" };
 
 const when = (d: Date) => new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short", timeZone: "Africa/Lagos" }).format(d);
-const TABS = [["settings", "Settings"], ["conversations", "Conversations"], ["unanswered", "Questions it could not answer"]] as const;
+const TABS = [["settings", "Settings"], ["knowledge", "Knowledge"], ["conversations", "Conversations"], ["unanswered", "Questions it could not answer"]] as const;
 
-export default async function AssistantPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string }> }) {
+export default async function AssistantPage({ searchParams }: { searchParams: Promise<{ tab?: string; q?: string; teach?: string; edit?: string }> }) {
   await requireUser("assistant");
-  const { tab: asked, q = "" } = await searchParams;
+  const { tab: asked, q = "", teach = "", edit = "" } = await searchParams;
   const tab = TABS.find(([id]) => id === asked)?.[0] ?? "settings";
   const s = await assistant();
   return (
@@ -31,21 +32,47 @@ export default async function AssistantPage({ searchParams }: { searchParams: Pr
           </Link>
         ))}
       </nav>
-      {tab === "settings" ? <Settings s={s} /> : tab === "conversations" ? <Conversations q={q.slice(0, 80)} /> : <Unanswered />}
+      {tab === "settings" ? <Settings s={s} /> : tab === "knowledge" ? <Knowledge q={q.slice(0, 80)} teach={teach.slice(0, 300)} edit={Number(edit) || 0} /> : tab === "conversations" ? <Conversations q={q.slice(0, 80)} /> : <Unanswered />}
     </>
   );
 }
 
 async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
   const used = await usage();
+  const service = config();
+  const models = await modelUse();
   return (
     <>
       <div className="card">
         <h2>Connection</h2>
-        <p>{hasKey() ? "A key is set on the server." : "No key is set on the server, so the assistant works in its basic mode: it finds the right page and takes a message."}</p>
+        <p>
+          {service.ready ? (
+            <>Answers come from <strong>{service.name}</strong>: {service.main} for harder questions, {service.fast} for usual ones{service.fallbacks.length ? `, then ${service.fallbacks.join(", ")}` : ""}. The service and its key are set on the server, never here.</>
+          ) : (
+            "No key is set on the server, so the assistant works in its basic mode: it answers from the website and what staff have taught it, and takes messages."
+          )}
+        </p>
         <p>
           This month: <strong>{used.answers}</strong> of {s.perMonth} answers used ({(used.input + used.output).toLocaleString("en-GB")} units of text).
         </p>
+        {models.length ? (
+          <div className="table">
+            <table>
+              <thead><tr><th>Model</th><th>Requests today</th><th>Units of text today</th><th>Limit reached today</th><th>Requests this month</th></tr></thead>
+              <tbody>
+                {models.map((m) => (
+                  <tr key={m.model}>
+                    <th scope="row">{m.model}</th>
+                    <td data-label="Requests today">{m.today}</td>
+                    <td data-label="Units of text today">{Number(m.tokens).toLocaleString("en-GB")}</td>
+                    <td data-label="Limit reached today">{m.limited ? `${m.limited} times` : "no"}</td>
+                    <td data-label="Requests this month">{m.month}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : null}
         <ActionForm action={test} submit="Test connection" className="" quiet />
       </div>
       <ActionForm action={saveSettings} submit="Save" guard>
@@ -59,7 +86,7 @@ async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
           {s.suggestions.map((q, i) => <label key={i}>Suggestion {i + 1}<input name={`suggestion${i}`} defaultValue={q} maxLength={90} /></label>)}
         </div>
         <p className="muted">On other pages the greeting and suggestions name the page. Their words are under Pages, Whole site, The assistant’s words.</p>
-        <label>Extra knowledge: facts the website does not say that it may tell visitors<textarea name="knowledge" rows={6} maxLength={6000} defaultValue={s.knowledge} /></label>
+        <label>A few facts to keep in mind (answers to particular questions go under Knowledge)<textarea name="knowledge" rows={6} maxLength={800} defaultValue={s.knowledge} /></label>
         <div className="row">
           <label>Messages one visitor may send in a day<input name="perVisitor" type="number" min={1} max={500} defaultValue={s.perVisitor} /></label>
           <label>Answers in a month, then basic mode<input name="perMonth" type="number" min={0} defaultValue={s.perMonth} /></label>
@@ -113,17 +140,15 @@ async function Conversations({ q }: { q: string }) {
 async function Unanswered() {
   const rows = await query<{ chat_id: string; content: string; at: Date }>("select chat_id, content, at from chat_messages where unanswered order by at desc limit 100");
   return rows.length ? (
-    <>
-      <p className="muted">Add the answer to a page, or to the extra knowledge under Settings.</p>
-      <ul className="card list">
-        {rows.map((r, i) => (
-          <li key={i}>
-            <Link href={`/admin/assistant/${r.chat_id}`}>{r.content}</Link> <span className="muted">{when(r.at)}</span>
-          </li>
-        ))}
-      </ul>
-    </>
+    <ul className="card list">
+      {rows.map((r, i) => (
+        <li key={i}>
+          <Link href={`/admin/assistant/${r.chat_id}`}>{r.content}</Link> <span className="muted">{when(r.at)}</span>{" "}
+          <Link className="button quiet" href={`/admin/assistant?tab=knowledge&teach=${encodeURIComponent(r.content.slice(0, 300))}`}>Teach the answer</Link>
+        </li>
+      ))}
+    </ul>
   ) : (
-    <Empty icon="screen" title="Nothing unanswered">Questions the website did not answer are listed here.</Empty>
+    <Empty icon="screen" title="Nothing unanswered">Questions it could not answer are listed here, each with a button to teach the answer.</Empty>
   );
 }

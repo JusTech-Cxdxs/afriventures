@@ -1,4 +1,4 @@
-import type { Turn } from "@/server/assistant/claude";
+import type { Turn } from "@/server/assistant/llm";
 import { helpStaff } from "@/server/assistant/staff";
 import { currentUser } from "@/server/auth";
 import { allow } from "@/server/limit";

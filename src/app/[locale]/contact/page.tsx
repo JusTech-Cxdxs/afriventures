@@ -23,11 +23,11 @@ export default async function Contact({ params }: Props) {
   const details = await publicContacts();
   return (
     <>
-      <PageHero pictures={[contactPage.picture]}>
+      <PageHero pictures={[{ ...contactPage.picture, caption: "" }]}>
         <Breadcrumb label={header.breadcrumb} trail={[header.start]} current={contactPage.title} />
         <h1>{contactPage.title}</h1>
         <p className="lead">{contactPage.intro}</p>
-        <ul className={styles.reach}>
+        <ul className={styles.reach} data-opening>
           <li>
             <a href={`mailto:${company.email}`}>
               <Icon name="contact" size={20} />

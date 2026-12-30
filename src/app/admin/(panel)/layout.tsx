@@ -40,7 +40,7 @@ const MENU: { title: string; links: Link[] }[] = [
     title: "Settings",
     links: [
       { area: "teams", href: "/admin/teams", label: "Teams and addresses", icon: "team" },
-      { area: "email", href: "/admin/email", label: "Email (SMTP)", icon: "mail" },
+      { area: "email", href: "/admin/email", label: "Email", icon: "mail" },
       { area: "people", href: "/admin/people", label: "People", icon: "people" },
       { area: "activity", href: "/admin/activity", label: "Activity", icon: "activity" },
     ],

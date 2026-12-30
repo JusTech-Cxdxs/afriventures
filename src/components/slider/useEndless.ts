@@ -38,22 +38,7 @@ export function useEndless(track: RefObject<HTMLElement | null>, count: number) 
   useEffect(() => {
     const el = track.current;
     if (!el) return;
-    const look = () => {
-      const [a, b] = el.children as unknown as HTMLElement[];
-      // Only a row wider than its box turns. Where less than a card lies beyond the edge, room is
-      // added at the end, so that the row can still move on by a whole card.
-      const spare = el.style.paddingRight ? parseFloat(el.style.paddingRight) - parseFloat(el.dataset.pad ?? "0") : 0;
-      const over = el.scrollWidth - el.clientWidth - spare;
-      const wide = Boolean(b) && over > 4;
-      el.style.paddingRight = "";
-      if (!wide) return setTurning(false);
-      const step = b.offsetLeft - a.offsetLeft;
-      if (over < step) {
-        el.dataset.pad = String(parseFloat(getComputedStyle(el).paddingRight) || 0);
-        el.style.paddingRight = `${Number(el.dataset.pad) + step - over}px`;
-      }
-      setTurning(true);
-    };
+    const look = () => setTurning(el.children.length > 1 && el.scrollWidth - el.clientWidth > 4);
     look();
     const size = new ResizeObserver(look);
     size.observe(el);

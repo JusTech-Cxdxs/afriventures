@@ -4,7 +4,7 @@ import { hasDatabase, query } from "@/server/db";
 import { allow, visitor } from "@/server/limit";
 import { assistant, forgetOldChats } from "@/server/assistant/settings";
 import { answer, takeEnquiry } from "@/server/assistant/visitor";
-import type { Turn } from "@/server/assistant/claude";
+import type { Turn } from "@/server/assistant/llm";
 
 export const maxDuration = 60;
 
@@ -80,7 +80,7 @@ export async function POST(request: Request) {
       const id = await chatId(page);
       const saved = await takeEnquiry(id, settings.name, { kind: "other", name: body.name, email: body.email, message: body.message });
       if ("error" in saved) return Response.json({ reply: saved.error.startsWith("Too many") ? BUSY : saved.error, failed: true });
-      const reply = `Thank you. Your message is sent, reference number ${saved.reference}. Our team will answer by email.`;
+      const reply = `Thank you. Your message is sent, your reference is ${saved.reference}. Our team will answer by email.`;
       await query("insert into chat_messages (chat_id, role, content) values ($1, 'assistant', $2)", [id, reply]);
       return Response.json({ reply });
     }

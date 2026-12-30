@@ -1,4 +1,4 @@
-.footer { position: relative; isolation: isolate; overflow: hidden; background: #0b2416; color: #c3d5c8; padding-bottom: 1.5rem; font-size: 0.975rem; }
+.footer { position: relative; isolation: isolate; overflow: hidden; background: #0b2416; color: #c3d5c8; padding-bottom: 6rem; font-size: 0.975rem; }
 /* A soft glow of greens that moves slowly behind the words. */
 .footer::before { content: ""; position: absolute; z-index: -1; inset: -20%; pointer-events: none; background: radial-gradient(38% 45% at 18% 28%, rgb(34 152 63 / 0.45), transparent 70%), radial-gradient(34% 40% at 82% 66%, rgb(126 226 160 / 0.2), transparent 70%), radial-gradient(22% 26% at 60% 18%, rgb(167 227 188 / 0.14), transparent 70%); animation: drift 22s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: translate3d(6%, -4%, 0) scale(1.08); } }

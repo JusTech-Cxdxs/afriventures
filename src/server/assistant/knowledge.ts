@@ -1,12 +1,9 @@
 import "server-only";
 import type { SiteContent } from "@/content/types";
 import { type SearchEntry, searchEntries } from "@/lib/search";
+import { near, wordsOf } from "./words";
 
 /** Only what is published on the site: the assistant knows nothing else. */
-
-const STOP = new Set("the a an and or of to for in on with is are do does can i you we my our your it this that what how which about me have has be there any".split(" "));
-// British and American spellings match ("fertiliser", "fertilizer").
-const wordsOf = (s: string) => s.toLowerCase().replace(/z/g, "s").replace(/[^\p{L}\p{N}\s]/gu, " ").split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
 
 const open = (content: SiteContent) => {
   const today = new Date().toISOString().slice(0, 10);
@@ -24,7 +21,6 @@ function everything(content: SiteContent): SearchEntry[] {
 /** The entries that best match what was asked. */
 export function find(content: SiteContent, question: string, most: number): SearchEntry[] {
   const asked = wordsOf(question);
-  const near = (a: string, b: string) => a === b || (a.length > 3 && b.length > 3 && (a.startsWith(b) || b.startsWith(a)));
   return everything(content)
     .map((entry) => {
       const head = wordsOf(`${entry.title} ${entry.page}`);
@@ -43,20 +39,33 @@ export function find(content: SiteContent, question: string, most: number): Sear
     .map((x) => x.entry);
 }
 
-export const written = (entries: SearchEntry[]) => entries.map((e) => `## ${e.title} (${e.page}) - ${e.href}\n${e.text.slice(0, 900)}`).join("\n\n");
+export const written = (entries: SearchEntry[]) => entries.map((e) => `## ${e.title} (${e.page}) - ${e.href}\n${e.text.slice(0, 450)}`).join("\n");
 
-/** The facts sent with every question. */
+const first = (text: string) => text.split(/(?<=[.!?])\s/)[0].slice(0, 160);
+
+/** The short facts sent with every question: little enough for a service with tight limits. */
 export function core(content: SiteContent) {
-  const { company, contactPage, businessPages, companyPages, offices, news } = content;
+  const { company, contactPage, businessPages, offices, brands } = content;
   const jobs = open(content);
   return [
-    `COMPANY: ${company.name}. ${company.tagline}. ${company.groupLine}.`,
-    `CONTACT: email ${company.email}; WhatsApp ${company.whatsapp}; phone ${company.phone}; address ${company.address}; hours ${company.hours}. Contact page: /contact`,
-    `BUSINESSES:\n${businessPages.map((p) => `- ${p.title} (/${p.slug}): ${p.intro}`).join("\n")}`,
-    `OTHER PAGES:\n${companyPages.map((p) => `- ${p.title} (/${p.slug}): ${p.intro}`).join("\n")}\n- News (/news)\n- Contact (/contact)\n- Privacy notice (/privacy)`,
-    `TEAMS A VISITOR CAN WRITE TO:\n${contactPage.teams.map((t) => `- ${t.who} (/contact#${t.id}): ${t.text}`).join("\n")}`,
-    `OFFICES AND COMPANIES:\n${offices.countries.map((c) => `- ${c.name}: ${c.companies.map((x) => x.name).join(", ")}`).join("\n")}`,
-    `LATEST NEWS:\n${news.articles.slice(0, 8).map((a) => `- ${a.title} (/news/${a.slug}): ${a.summary}`).join("\n") || "- none"}`,
-    `JOB OPENINGS NOW:\n${jobs.map((j) => `- ${j.title}, ${j.location} (/careers)`).join("\n") || "- none are listed. A CV can still be sent at /contact#careers"}`,
-  ].join("\n\n");
+    `${company.name}: ${company.tagline}. ${company.groupLine}.`,
+    `Contact: ${company.email}; WhatsApp ${company.whatsapp}; phone ${company.phone}; ${company.address}; ${company.hours}. Page /contact`,
+    `Businesses:\n${businessPages.map((p) => `- ${p.title} (/${p.slug}): ${first(p.intro)}`).join("\n")}`,
+    `Vehicle brands: ${vehicleBrands(content).join(", ")} (/mobility-solutions)`,
+    ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.flatMap((x) => x.items ?? []) ?? [])
+      .filter((x) => x.logos?.length && x.title)
+      .map((x) => `${x.title} (/mobility-solutions): ${x.logos!.join(", ")}`),
+    `Certifications (/esg): ${content.logos.certifications.filter((c) => !c.hidden).map((c) => c.name).join(", ")}`,
+    `Offices and companies in: ${offices.countries.map((c) => c.name).join(", ")} (/contact). This is not a list of where it buys or sells.`,
+    `Pages: /about, /esg, /news, /careers, /privacy. Teams: ${contactPage.teams.map((t) => `/contact#${t.id} ${t.who}`).join("; ")}`,
+    `Job openings now: ${jobs.map((j) => `${j.title}, ${j.location}`).join("; ") || "none listed; a CV can be sent at /contact#careers"}`,
+  ].join("\n");
+}
+
+export const openJobs = open;
+
+/** Every vehicle brand the site names: those with films, and those listed on the Mobility page. */
+export function vehicleBrands(content: SiteContent) {
+  const listed = content.businessPages.find((p) => p.slug === "mobility-solutions")?.sections.filter((s) => s.layout === "brands").flatMap((s) => s.logos ?? []) ?? [];
+  return [...new Set([...content.brands.map((b) => b.name), ...listed])];
 }

@@ -73,16 +73,6 @@ export function AdminShell({ groups, user, platform, enquiries, leave, children 
           ))}
         </nav>
       </div>
-      <div className={styles.mine}>
-        <strong>{user.name}</strong>
-        <div>
-          <Link href="/admin/account" onClick={onPick}>My account</Link>
-          <a href="/" target="_blank" rel="noopener">View website</a>
-          <form action={leave}>
-            <button type="submit">Sign out</button>
-          </form>
-        </div>
-      </div>
       <div className={styles.credit}>
         <PoweredByEjo info={platform} />
       </div>

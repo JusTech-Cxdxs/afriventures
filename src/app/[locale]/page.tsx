@@ -40,9 +40,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           <h2>{businesses.title}</h2>
           <p>{businesses.text}</p>
         </div>
-        <Rail label={businesses.title} labels={slider} className={styles.trio}>
-          {businesses.cards.map((c, i) => (
-            <li key={c.href} data-reveal style={order(i)}>
+        <div data-reveal>
+        <Rail label={businesses.title} labels={slider}>
+          {businesses.cards.map((c) => (
+            <li key={c.href}>
               <Link href={c.href} className={`${styles.card} ${styles.tall}`}>
                 <Shot picture={c.picture} sizes="(min-width: 64rem) 50rem, 180vw" />
                 <span className={styles.cardText}>
@@ -56,6 +57,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </li>
           ))}
         </Rail>
+        </div>
       </section>
       ),
     companies: (
@@ -67,9 +69,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {companies.link.label}
           </Link>
         </div>
+        <div data-reveal>
         <Rail label={companies.title} labels={slider} className={styles.companies}>
-          {companies.cards.map((c, i) => (
-            <li key={c.title} data-reveal style={order(Math.min(i, 3))}>
+          {companies.cards.map((c) => (
+            <li key={c.title}>
               <div className={styles.card}>
                 <span className={styles.photo}>
                   <Shot picture={c.picture} sizes="(min-width: 48rem) 30rem, 100vw" />
@@ -82,6 +85,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </li>
           ))}
         </Rail>
+        </div>
       </section>
       ),
     brands: (

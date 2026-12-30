@@ -30,7 +30,7 @@ export default async function News() {
         <div className="table">
           <table>
             <thead>
-              <tr><th style={{ width: "7rem" }}>Picture</th><th style={{ width: "28%" }}>Title</th><th>Category</th><th>Author</th><th>Date</th><th>Status</th><th style={{ width: "5rem" }}>Views</th><th style={{ width: "18%" }}>Actions</th></tr>
+              <tr><th style={{ width: "6rem" }}>Picture</th><th style={{ width: "21%" }}>Title</th><th style={{ width: "13%" }}>Category</th><th>Author</th><th>Date</th><th style={{ width: "12%" }}>Status</th><th style={{ width: "5rem" }}>Views</th><th style={{ width: "17%" }}>Actions</th></tr>
             </thead>
             <tbody>
               {rows.map((r) => {

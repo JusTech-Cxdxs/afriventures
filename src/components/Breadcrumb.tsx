@@ -12,7 +12,9 @@ export function Breadcrumb({ label, trail, current }: { label: string; trail: St
             <Link href={s.href}>{s.label}</Link>
           </li>
         ))}
-        <li aria-current="page">{current}</li>
+        <li aria-current="page">
+          <span>{current}</span>
+        </li>
       </ol>
     </nav>
   );

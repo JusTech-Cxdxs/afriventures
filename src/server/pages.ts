@@ -13,8 +13,11 @@ export type Page = { title: string; href: string; area: Area; note?: string; par
 
 const part = (title: string, section: SectionName, path: Path = [], extra: Partial<Part> = {}): Part => ({ title, section, path, ...extra });
 
+/** What the menu at the top of the website calls a page. */
+const menuName = (href: string) => Object.values(builtIn("en").header as object).find((v) => (v as { href?: string })?.href === href)?.label as string | undefined;
+
 const contentPage = (section: "businessPages" | "companyPages", i: number, p: ContentPage, extra: Part[] = []): Page => ({
-  title: p.title,
+  title: menuName(`/${p.slug}`) ?? p.title,
   href: `/${p.slug}`,
   area: "pages",
   parts: [

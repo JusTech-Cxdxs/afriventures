@@ -86,7 +86,7 @@ export const en: SiteContent = {
     onThisPage: "On this page",
     where: "Where we do it",
     others: "Our other businesses",
-    certificates: "Certificates",
+    certificates: "Certifications",
     email: "Or write to",
     gallery: "In pictures",
   },
@@ -120,6 +120,8 @@ export const en: SiteContent = {
   // The assistant's window. {name} is the assistant's name, {page} the page being read.
   chat: {
     ai: "AI assistant", open: "Ask {name}", close: "Close", talk: "Chat", contact: "Contact",
+    hide: "Hide {name}",
+    show: "Show {name}",
     notice: "{name} is an AI assistant, not a person. What you write here is kept for a while so that we can answer you.",
     privacy: "Privacy notice", start: "Start chatting",
     write: "Write your message", send: "Send", thinking: "Looking into it",
@@ -277,8 +279,6 @@ export const en: SiteContent = {
       { id: "join", title: "Work with us" },
     ],
     opening: {
-      label: "Highlights",
-      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },
       slides: [
         {
           eyebrow: "165+ years of heritage",
@@ -352,6 +352,8 @@ export const en: SiteContent = {
           place: "aside",
         },
       ],
+      label: "Highlights",
+      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },
     },
     figures: [
       { value: "165+", label: "Years of heritage" },

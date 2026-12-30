@@ -52,7 +52,7 @@ export function CookieNotice({ cookies }: { cookies: SiteContent["cookies"] }) {
   return (
     <>
       {asking ? (
-        <section ref={box} className={styles.notice} aria-label={cookies.title} data-keep-clear>
+        <section ref={box} className={styles.notice} aria-label={cookies.title} data-cookie-notice>
           <h2>{cookies.title}</h2>
           <p>
             {cookies.text} <Link href={cookies.more.href}>{cookies.more.label}</Link>

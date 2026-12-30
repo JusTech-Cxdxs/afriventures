@@ -192,3 +192,24 @@ create table if not exists ai_usage (
   input bigint not null default 0,
   output bigint not null default 0
 );
+
+-- What each model was asked, day by day.
+create table if not exists ai_models (
+  day date not null,
+  model text not null,
+  requests integer not null default 0,
+  input bigint not null default 0,
+  output bigint not null default 0,
+  limited integer not null default 0,
+  primary key (day, model)
+);
+
+-- Answers that staff teach the assistant.
+create table if not exists knowledge (
+  id serial primary key,
+  question text not null,
+  answer text not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);

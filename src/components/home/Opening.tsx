@@ -218,7 +218,7 @@ export function Opening({ opening }: Props) {
                 <p className={styles.eyebrow}>{s.eyebrow}</p>
                 <Heading className={styles.title}>{s.title}</Heading>
                 <p className={styles.text}>{s.text}</p>
-                <div className={styles.actions}>
+                <div className={styles.actions} data-opening>
                   <a href={s.cta.href} className="button button-light">
                     {s.cta.label}
                   </a>
@@ -239,7 +239,7 @@ export function Opening({ opening }: Props) {
           })}
         </div>
 
-        <div data-keep-clear className={styles.controls}>
+        <div className={styles.controls}>
           <ol className={styles.lines}>
             {slides.map((s, i) => (
               <li key={s.title} data-done={i < at || undefined} data-on={i === at || undefined}>

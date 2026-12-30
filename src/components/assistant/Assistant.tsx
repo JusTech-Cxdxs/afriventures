@@ -3,6 +3,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { Icon } from "@/components/Icon";
+import { Dock } from "./Dock";
 import { EnyoAvatar, type EnyoMood } from "./EnyoAvatar";
 import { ReplyText } from "./ReplyText";
 import styles from "./Assistant.module.css";
@@ -20,44 +21,6 @@ type Props = {
 
 const KEEP = "assistant";
 
-/**
- * Keeps the round button clear of the cookie notice, the slider controls and the footer: it moves up
- * above whatever is in its corner, and steps aside when that would take it to the middle of the screen.
- */
-function useClearCorner(button: React.RefObject<HTMLButtonElement | null>, open: boolean) {
-  useEffect(() => {
-    if (open) return;
-    let frame = 0;
-    const place = () => {
-      frame = 0;
-      const el = button.current;
-      if (!el) return;
-      const { offsetWidth: width, offsetHeight: height } = el;
-      const gap = 16;
-      const left = document.documentElement.clientWidth - gap - width;
-      let bottom = gap;
-      const boxes = [...document.querySelectorAll("[data-keep-clear]")].map((e) => e.getBoundingClientRect()).filter((r) => r.height && r.right > left && r.top < innerHeight && r.bottom > 0);
-      // Lowest first, so that one move cannot land on another.
-      for (const r of boxes.sort((a, b) => b.bottom - a.bottom))
-        if (r.top < innerHeight - bottom && r.bottom > innerHeight - bottom - height) bottom = innerHeight - r.top + 8;
-      el.style.bottom = `${bottom}px`;
-      el.dataset.aside = String(bottom > innerHeight * 0.45);
-    };
-    const soon = () => void (frame ||= requestAnimationFrame(place));
-    // Sliders and notices move without a scroll, so it looks again now and then.
-    const timer = setInterval(soon, 600);
-    soon();
-    addEventListener("scroll", soon, { passive: true });
-    addEventListener("resize", soon);
-    return () => {
-      clearInterval(timer);
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", soon);
-      removeEventListener("resize", soon);
-    };
-  }, [button, open]);
-}
-
 export function Assistant({ name, greeting, suggestions, pages, words, company }: Props) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -70,10 +33,8 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
   const [leaving, setLeaving] = useState(false);
   const [problem, setProblem] = useState("");
   const [input, setInput] = useState("");
-  const button = useRef<HTMLButtonElement>(null);
   const list = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
-  useClearCorner(button, open);
 
   const fill = (text: string, page = "") => text.replaceAll("{name}", name).replaceAll("{page}", page);
   const page = pages[path];
@@ -175,9 +136,9 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
 
   if (!open)
     return (
-      <button ref={button} type="button" className={styles.launcher} onClick={() => setOpen(true)} aria-label={fill(words.open)} title={fill(words.open)} data-assistant>
+      <Dock label={fill(words.open)} hide={fill(words.hide)} show={fill(words.show)} onOpen={() => setOpen(true)}>
         <EnyoAvatar mood="wave" size={56} />
-      </button>
+      </Dock>
     );
 
   return (
