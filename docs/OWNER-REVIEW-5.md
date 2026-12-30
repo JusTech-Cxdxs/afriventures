@@ -68,3 +68,18 @@ Now they are plain text in a box. The design is ready in material/email: open th
 - [ ] Read material/OLD-WEBSITE.md. Build part A into the right pages (vision and core values, offices, both hospitals, eye care, education, foods, tyres). Put part B in the admin switched off, marked "to confirm". Do part C, the redirects, and test each one.
 - [ ] Keep the pages calm: use tabs, sliders or closed rows, not long text. Own pictures only.
 - [ ] The assistant knows part A, never part B.
+
+## 10. The right office for each country
+A visitor in India must not be given the Lagos address. The offices are in src/content/en-offices.ts and material/CONTACTS.md.
+- [ ] One rule, in one place, used by the contact page, the assistant and the emails: the country the visitor chose; if none, the country of the connection (the same header as app/api/visit); if there is no office there, the general contact.
+- [ ] Nigeria shows the Isolo address and the hours. India shows Mumbai with 022 45094900. United Arab Emirates shows Dubai. Other countries with a company show its name and email and no street address. Every other country, or unknown: Afri Ventures and africa@afriventures.com, no street address. Never the address of one country to another.
+- [ ] The placeholder phone number belongs to Nigeria only. Never beside another country's office.
+- [ ] Contact page: at the top "Your nearest office", with a list to change the country, and that office's company, address, phone, email and hours. Below it all countries. A visitor is never locked to a guess, and the page works when the country is unknown.
+- [ ] Contact form: the country is asked in every kind of enquiry, already filled with the guess, easy to change.
+- [ ] Footer: no street address and no hours. The general email and a link "Find your office".
+- [ ] Assistant: the Contact tab follows the same rule. Asked for an address, it gives the office of the visitor's country and names the others.
+- [ ] Emails to visitors: the foot carries the office of the country of the enquiry (designs 1 Nigeria, 1b India, 1c Cote d'Ivoire, 1d United Arab Emirates, 1e no country). A reply keeps that office.
+- [ ] Admin, Companies and offices: each country has address, phone, WhatsApp, email and hours, which can be left empty, and "General contact" is separate. An enquiry can also go to the office of its country: a choice for each country, off until the client confirms, and only the test address is used now.
+- [ ] Google data: the general contact, and each office with its own address.
+- [ ] Nothing about the visitor's connection is kept except the country, as now. Say so in the privacy notice.
+- [ ] Test Nigeria, India, United Arab Emirates, Ghana, Cote d'Ivoire, Germany and unknown on the page, in the assistant and in the emails.

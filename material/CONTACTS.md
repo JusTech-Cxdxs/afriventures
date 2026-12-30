@@ -2,13 +2,13 @@
 
 Source: the company's own present website, afriventures.com/contact-us, read on 29 December 2026. Use these for now. The client confirms them before launch. All of them are edited in the admin.
 
-**General:** africa@afriventures.com
+**General:** africa@afriventures.com (from the corporate video), with no street address
 
 **Temporary until the client confirms** (marked "To confirm" in the admin only, never on the public pages):
-- Address: 122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria (the group's Isolo site)
+- Address: 122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria (the group's Isolo site). For visitors in Nigeria only: see part 10 of docs/OWNER-REVIEW-5.md
 - Second office: 8A Karimu Kotun Street, Victoria Island, Lagos
 - Phone and WhatsApp: NOT KNOWN. Use only the placeholder +234 123 456 7890, never as a link, until the client gives the official numbers. Never take a phone number from another of the owner's projects: the one used before belongs to a person, not to this company.
-- Hours: Monday to Friday, 8:00 to 17:00
+- Hours in Nigeria: Monday to Friday, 8:00 to 17:00
 
 | Country | Companies | Email |
 |---|---|---|
