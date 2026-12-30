@@ -74,4 +74,10 @@ The first lines of each file say which settings they need.
 
 ## Before launch
 
-Under **Teams and addresses**, tick **The site has launched**: until then all team mail goes to the test address only. Set `ALLOW_INDEXING=1` to let search engines list the site, and renew the date in `public/.well-known/security.txt` once a year.
+In this order:
+
+1. **Confirm Nigeria's contacts with the client.** The present website gives no street address, telephone or opening hours for Nigeria. What the site shows now (122-132 Oshodi Apapa Expressway, Isolo; the placeholder number +234 123 456 7890; Monday to Friday, 8:00 to 17:00) is marked "to confirm" in the admin and **must not go live on afriventures.com unconfirmed**. Change it under Teams and addresses, or in the offices.
+2. Confirm the street address of Afri Ventures FZE in Dubai. Until then no address is shown for the United Arab Emirates; only Mega Brands FZE and Trinity Ventures FZE show the JAFZA office.
+3. Ask the client for Sunseed Nigeria's right email (the old site's is misspelt; africa@afriventures.com is used meanwhile).
+
+Then: Under **Teams and addresses**, tick **The site has launched**: until then all team mail goes to the test address only. Set `ALLOW_INDEXING=1` to let search engines list the site, and renew the date in `public/.well-known/security.txt` once a year.

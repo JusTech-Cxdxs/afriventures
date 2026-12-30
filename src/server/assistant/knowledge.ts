@@ -75,9 +75,9 @@ export const openJobs = open;
 
 const host = (address: string) => address.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase();
 
-/** A company's own contacts, as published under its name. */
+/** A company's own contacts, as published under its name. Its street address is left out until the client confirms it. */
 export const companyLine = (c: SiteContent["offices"]["countries"][number]["companies"][number]) =>
-  [c.name, c.email, c.phone ? `phone ${c.phone}` : "", c.whatsapp ? `WhatsApp ${c.whatsapp}` : "", c.website ?? "", c.address ?? ""].filter(Boolean).join(", ");
+  [c.name, c.email, c.phone ? `phone ${c.phone}` : "", c.whatsapp ? `WhatsApp ${c.whatsapp}` : "", c.website ?? ""].filter(Boolean).join(", ");
 
 /** The companies with a telephone or website of their own, and the vehicle brand each one's website is for. */
 export function ownContacts(content: SiteContent) {

@@ -142,7 +142,7 @@ export function basic(content: SiteContent, name: string, history: Turn[], taugh
   if (has("email", "mail")) return say(`The email of ${here.company}${where} is ${here.email}. For a particular team, use the [Contact page](/contact).`);
   if (has("hours", "opening", "open", "close", "time", "weekend", "saturday", "sunday"))
     return say(here.hours ? `Our hours${where} are ${here.hours}. You can write at any time through the [Contact page](/contact).` : here.country ? `Opening hours are not published for that office. You can write at any time to ${here.email}.` : `Which country are you in? Opening hours differ from office to office. You can write at any time to ${here.email}.`);
-  if (named && /\b(are you|do you (have|operate)|you (dey|get))\b/.test(q)) {
+  if (named && /\b(are you|do you (have|operate)|you (dey|get))\b/.test(q) && !has("where", "address")) {
     // "Yes" only answers a question that asks for it.
     const yes = /^(are|do|does|is|una|you)\b/.test(q) ? "Yes. " : "";
     return say(`${yes}In ${countries[0].name}: ${countries[0].companies.map(companyLine).join("; ")}.${here.address ? ` Our office is at ${addressLine(here)}.` : ""}`);
@@ -182,5 +182,16 @@ function brandTexts(content: SiteContent) {
         const text = Array.isArray(at.text) ? at.text[0] : at.text;
         if (text) for (const name of at.logos ?? []) if (logos.has(name) && !out.has(name) && (p.slug === "mobility-solutions" || p.slug === "agro-inputs")) out.set(name, { text, href: `/${p.slug}#${at.id}` });
       }
+  // A brand the pages name only in passing: the sentence that names it.
+  for (const name of vehicleBrands(content)) {
+    if (out.has(name)) continue;
+    for (const section of content.businessPages.find((p) => p.slug === "mobility-solutions")!.sections.filter((s) => !s.hidden)) {
+      const text = section.text?.find((t) => t.includes(name));
+      if (text) {
+        out.set(name, { text, href: `/mobility-solutions#${section.id}` });
+        break;
+      }
+    }
+  }
   return out;
 }

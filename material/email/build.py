@@ -38,7 +38,7 @@ GENERAL = ('Afri Ventures', '', 'africa@afriventures.com')
 NG = ('Afri Ventures', '122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria', 'africa@afriventures.com')
 IN = ('Afri Ventures (India) Pvt Ltd', 'Citi Point, 204/A Wing, JB Nagar, Andheri-Kurla Road, Andheri East, Mumbai 400059, India', 'india@afriventures.com')
 CI = ('Afcott CI Sarl', "C&ocirc;te d'Ivoire", 'ivc@afcott.com')
-AE = ('Afri Ventures FZE', 'JAFZA View 19, Office 1003, Dubai, United Arab Emirates', 'dubai@afriventures.com')
+AE = ('Afri Ventures FZE', 'United Arab Emirates', 'dubai@afriventures.com')
 def mail(file, chip, tone, side, title, body, brands=None, reason='You are receiving this because you contacted Afri Ventures.', office=GENERAL):
     bg, fg, dot = T[tone]
     page = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>{title}</title><style>{CSS}</style></head>
