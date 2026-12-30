@@ -40,6 +40,10 @@ const CORRECTIONS: [before: unknown, after: unknown][] = [
   ],
   ["Our regional headquarters is in Dubai, with sales offices in Mumbai, Dubai, Singapore, Ho Chi Minh City and Qingdao.", "Our regional headquarters is in Dubai. We also have sales offices in Mumbai, Singapore, Ho Chi Minh City and Qingdao."],
   ["The century our corporate video counts through: what started then has created strong footprints across Africa.", "A century of growth, with strong footprints across Africa."],
+  ["No roles are listed today. Send us your CV and tell us the work you are looking for: we would like to hear from you.", "Send us your CV and tell us the work you are looking for: we would like to hear from you."],
+  ["Our corporate video", "Watch our story"],
+  ["Play the corporate video", "Play our story"],
+  ["Watch our corporate video", "Watch our story"],
 ];
 
 export function correct(value: unknown, list = CORRECTIONS): unknown {
@@ -87,3 +91,5 @@ export function add(base: unknown, saved: unknown, path: string, offered: Set<st
 
 /** The sections that can gain entries. */
 export const TOPPED: (keyof SiteContent)[] = ["businessPages", "companyPages", "offices", "contactPage", "logos"];
+/** Saved sections where only the words are corrected. */
+export const CORRECTED: (keyof SiteContent)[] = ["home"];

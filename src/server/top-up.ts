@@ -1,6 +1,6 @@
 import "server-only";
 import { builtIn } from "@/content";
-import { add, correct, TOPPED } from "@/content/top-up";
+import { add, correct, CORRECTED, TOPPED } from "@/content/top-up";
 import { query } from "./db";
 import { readSetting, writeSetting } from "./settings";
 
@@ -11,12 +11,13 @@ async function run() {
   const offered = new Set(kept.offered);
   const now = new Set<string>();
   const base = builtIn("en");
-  const rows = await query<{ section: string; live: unknown; draft: unknown }>("select section, live, draft from content where section = any($1)", [TOPPED]);
+  const rows = await query<{ section: string; live: unknown; draft: unknown }>("select section, live, draft from content where section = any($1)", [[...TOPPED, ...CORRECTED]]);
   for (const name of TOPPED) add(base[name], base[name], name, new Set(), now);
   for (const row of rows) {
     const name = row.section as (typeof TOPPED)[number];
     // Corrections are made once; after that, staff may write what they like.
-    const bring = (v: unknown) => (v === null ? null : add(base[name], kept.version < 1 ? correct(v) : v, name, offered, new Set()));
+    const words = (v: unknown) => (kept.version < 1 ? correct(v) : v);
+    const bring = (v: unknown) => (v === null ? null : CORRECTED.includes(name) ? words(v) : add(base[name], words(v), name, offered, new Set()));
     const live = bring(row.live);
     const draft = bring(row.draft);
     if (JSON.stringify([live, draft]) === JSON.stringify([row.live, row.draft])) continue;

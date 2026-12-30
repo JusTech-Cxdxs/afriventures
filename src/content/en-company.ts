@@ -226,7 +226,7 @@ export const companyPages: ContentPage[] = [
         id: "openings",
         layout: "quiet",
         title: "Open roles",
-        text: ["No roles are listed today. Send us your CV and tell us the work you are looking for: we would like to hear from you."],
+        text: ["Send us your CV and tell us the work you are looking for: we would like to hear from you."],
         link: { label: "Send your CV", href: "/contact#careers" },
       },
     ],
