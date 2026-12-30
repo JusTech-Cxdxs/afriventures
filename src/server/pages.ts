@@ -11,7 +11,9 @@ import { readSection, type SectionName } from "./content";
 export type Part = { title: string; section: SectionName; path: Path; pick?: string[]; note?: string };
 export type Page = { title: string; href: string; area: Area; note?: string; parts: Part[] };
 
+// The openings come first; the words around them, which seldom change, come last.
 const part = (title: string, section: SectionName, path: Path = [], extra: Partial<Part> = {}): Part => ({ title, section, path, ...extra });
+const JOBS = [part("Job openings", "jobs", [], { pick: ["openings"] }), part("Wording", "jobs", [], { pick: ["title", "closing", "apply"] })];
 
 /** What the menu at the top of the website calls a page. */
 const menuName = (href: string) => Object.values(builtIn("en").header as object).find((v) => (v as { href?: string })?.href === href)?.label as string | undefined;
@@ -53,7 +55,7 @@ export function pages(): Record<string, Page> {
   base.businessPages.forEach((p, i) => (out[p.slug] = contentPage("businessPages", i, p, [part("Small labels on business pages", "businessLabels")])));
   base.companyPages.forEach((p, i) => {
     if (p.slug === "about") return;
-    const jobs = p.slug === "careers" ? [part("Job openings", "jobs")] : [];
+    const jobs = p.slug === "careers" ? JOBS : [];
     out[p.slug] = contentPage("companyPages", i, p, jobs);
   });
   out.news = { title: "News", href: "/news", area: "pages", note: "Articles are written under News. Here are the words around them.", parts: [part("Words of the news pages", "news")] };
@@ -82,7 +84,7 @@ export function pages(): Record<string, Page> {
   out.logos = { title: "Logos and certifications", href: "/", area: "logos", note: "Tick “Hidden” to take a logo or certification off the website at once.", parts: [part("Partner logos", "logos", ["partners"]), part("Certifications", "logos", ["certifications"]), part("Community logos", "logos", ["community"])] };
   out.companies = { title: "Companies and offices", href: "/contact", area: "companies", note: "Every address, number, email and opening hour here is to confirm with the client until its box “The client has confirmed these details” is ticked. An empty field is not shown. The office a visitor sees is that of their country; the general contact is for everyone else.", parts: [part("Companies and offices by country", "offices"), part("General contact, tagline and social links", "company"), part("Our companies (homepage cards)", "home", ["companies"])] };
   out.menus = { title: "Menus and footer", href: "/", area: "menus", parts: [part("Header", "header"), part("Menu under Our businesses", "menu"), part("Footer", "footer")] };
-  out.jobs = { title: "Job openings", href: "/careers", area: "jobs", note: "An opening is shown until its closing date. Applications arrive under Enquiries → CVs.", parts: [part("Job openings", "jobs")] };
+  out.jobs = { title: "Job openings", href: "/careers", area: "jobs", note: "An opening is shown until its closing date. Applications arrive under Enquiries → CVs.", parts: JOBS };
   return out;
 }
 

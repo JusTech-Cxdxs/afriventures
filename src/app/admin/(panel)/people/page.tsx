@@ -31,8 +31,8 @@ export default async function People() {
                 <td>
                   <ActionForm action={savePerson} submit="Save" className="actions" quiet>
                     <input type="hidden" name="id" value={p.id} />
-                    <span style={{ flex: "1 1 11rem" }}><Combo name="role" fixed defaultValue={p.role} aria-label={`Role of ${p.name}`} options={roles} /></span>
-                    <span style={{ flex: "1 1 10rem" }}><Combo name="team" defaultValue={p.team} aria-label={`Team of ${p.name}`} options={teamChoices} /></span>
+                    <span style={{ flex: "1 1 16rem" }}><Combo name="role" fixed defaultValue={p.role} aria-label={`Role of ${p.name}`} options={roles} /></span>
+                    <span style={{ flex: "1 1 16rem" }}><Combo name="team" defaultValue={p.team} aria-label={`Team of ${p.name}`} options={teamChoices} /></span>
                   </ActionForm>
                   {p.id !== me.id ? (
                     <div className="actions" style={{ marginTop: "0.4rem" }}>

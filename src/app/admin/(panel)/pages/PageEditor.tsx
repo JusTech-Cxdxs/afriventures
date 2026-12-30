@@ -35,7 +35,7 @@ export async function PageEditor({ id, page }: { id: string; page: Page }) {
       {page.note ? <p className="muted">{page.note}</p> : null}
       <div className="editor">
         {parts.map((p) => (
-          <Part key={`${id} ${p.index}`} page={id} single={parts.length === 1} names={names} {...p} />
+          <Part key={`${id} ${p.index}`} page={id} single={parts.length === 1 || id === "jobs" && p.index === 0} names={names} {...p} />
         ))}
       </div>
     </>

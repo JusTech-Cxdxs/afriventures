@@ -52,7 +52,7 @@ export const NamesContext = createContext<Names>({ logos: [], certificates: [] }
 export function Field({ value, samples, name, path, optional, change }: Props) {
   const names = useContext(NamesContext);
   // In a country's details "phone" is a telephone number; elsewhere it is the upright version of a picture.
-  const label = name === "phone" && path.startsWith("countries") ? "Phone number" : words(name);
+  const label = name === "phone" && path.includes("countries") ? "Phone number" : words(name);
   if (value === undefined) {
     const example = samples[0];
     if (typeof example === "object") return <button type="button" className="button quiet" onClick={() => change(structuredClone(example))}>Add {words(name).toLowerCase()}</button>;
@@ -130,7 +130,7 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
             if (isPlain(copy) && "hidden" in copy && "id" in copy) copy.id = `new-${Date.now().toString(36)}`;
             change([...list, copy]);
           }}>
-            {list.length ? "Add another (copies the last one)" : "Add"}
+            {list.length ? "Add another (copies the last one)" : name === "openings" ? "Add an opening" : "Add"}
           </button>
         )}
       </fieldset>

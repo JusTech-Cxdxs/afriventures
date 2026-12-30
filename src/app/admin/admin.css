@@ -63,6 +63,19 @@ body.admin { --font-text: "Archivo Variable"; --font-display: "Archivo Variable"
 .admin .tabs a[aria-current] { border-color: var(--accent); color: var(--ink); }
 .tabs b { padding: 0 0.4rem; border-radius: 1rem; background: var(--paper); border: 1px solid var(--rule); font-size: 0.72rem; }
 .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 0.6rem; align-items: end; }
+/* On a laptop the filters and the button stand in one line. */
+@media (min-width: 75rem) {
+  .filters.in-line { grid-template-columns: repeat(6, minmax(0, 1fr)) auto; gap: 0.5rem; }
+  .admin .filters.in-line input:not([type="hidden"]) { min-width: 0; padding-inline: 0.55rem 0.4rem; }
+  .admin .filters.in-line span[data-clear] input { padding-right: 3.8rem; }
+  .admin .filters.in-line .actions { flex-wrap: nowrap; }
+}
+/* The less used actions of a row. */
+.admin .row-more { min-height: 2.75rem; }
+.row-menu { position: fixed; inset: auto; margin: 0; min-width: 10rem; padding: 0.3rem; border: 1px solid var(--rule-strong); border-radius: 0.75rem; background: var(--card); box-shadow: 0 18px 40px -12px rgb(7 20 13 / 0.35); }
+.row-menu form { display: contents; }
+.admin .row-menu button { display: flex; width: 100%; min-height: 2.75rem; align-items: center; padding-inline: 0.8rem; border-radius: 0.5rem; text-align: left; font-weight: 600; color: var(--accent); }
+.admin .row-menu button:hover { background: var(--pale); }
 
 .tag { display: inline-block; padding: 0.1rem 0.55rem; border-radius: 1rem; background: var(--pale); border: 1px solid var(--rule); font-size: 0.72rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
 .tag[data-tone="new"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
@@ -166,3 +179,5 @@ body.admin .entry.row .actions { margin: 0; }
 .admin img[src*="/logos/"] { object-fit: contain; background: #fff; padding: 0.25rem; }
 /* The last card of an odd number fills its row on a phone. */
 @media (max-width: 39.99rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
+
+.row-more span { margin-left: 0.25rem; }

@@ -51,7 +51,7 @@ export default async function Enquiries({ searchParams }: Props) {
         ))}
       </nav>
 
-      <form className="filters" action="/admin/enquiries" key={JSON.stringify(f)}>
+      <form className="filters in-line" action="/admin/enquiries" key={JSON.stringify(f)}>
         {f.kind ? <input type="hidden" name="kind" value={f.kind} /> : null}
         <label>Search<input type="search" name="q" defaultValue={f.q} placeholder="Name, email, words…" /></label>
         <Combo label="Status" name="status" defaultValue={f.status ?? ""} options={[{ value: "", label: "All but spam" }, ...STATUSES.map((s) => ({ value: s, label: s }))]} />
