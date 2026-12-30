@@ -60,9 +60,10 @@ export function core(content: SiteContent, country = "", asked = "") {
     ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.flatMap((x) => x.items ?? []) ?? [])
       .filter((x) => x.logos?.length && x.title)
       .map((x) => `${x.title} (/mobility-solutions): ${x.logos!.join(", ")}`),
-    `Certifications (/esg): ${content.logos.certifications.filter((c) => !c.hidden).map((c) => c.name).join(", ")}`,
+    // Each certification stands with the part of the business whose page shows it.
+    `Certifications (/esg): ${certified(content)}`,
     ...ownContacts(content).map((o) => `${o.brand ? `For ${o.brand}, ` : ""}${companyLine(o.company)}. These are ${o.company.name}'s own contacts: give them when asked about ${o.brand ?? "that company"}, never as those of ${company.name} or of ${o.country}.`),
-    `The captive insurance company in the Isle of Man is the group's own and runs the group's insurance programme. It is not for partners, customers or the public: never say it covers them.`,
+    `The captive insurance company in the Isle of Man is the group's own and runs the group's insurance programme. Say that and no more about whom it covers or does not cover; never use the word partner when speaking of it.`,
     // Every country is named with its companies, so that none is ever denied. A long list is only counted.
     `Offices and companies, by country (/contact): ${offices.countries.map((c) => `${c.name}: ${c.companies.length > 2 ? `${c.companies.length} companies` : c.companies.map((x) => `${x.name} ${x.email}`).join(" and ")}`).join("; ")}. This is not a list of where it buys or sells.`,
     ...(businessPages.find((p) => p.slug === "agro-commodities")?.sections.filter((x) => x.id === "what-we-export") ?? []).map((x) => `${x.title} (/agro-commodities): ${x.items?.map((i) => i.title).join(", ")}`),
@@ -74,6 +75,16 @@ export function core(content: SiteContent, country = "", asked = "") {
 export const openJobs = open;
 
 const host = (address: string) => address.replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].toLowerCase();
+
+/** "Cashew Processing (Agro Processing): BRCGS Food Safety, Halal; Organic farming (Agro Inputs): …" */
+function certified(content: SiteContent) {
+  const shown = content.logos.certifications.filter((c) => !c.hidden);
+  return content.businessPages
+    .flatMap((p) => p.sections.filter((s) => !s.hidden && s.certificates?.length).map((s) => ({ where: `${s.title} (${p.title})`, names: shown.filter((c) => s.certificates!.includes(c.id ?? c.name) || s.certificates!.includes(c.name)).map((c) => c.name) })))
+    .filter((x) => x.names.length)
+    .map((x) => `${x.where}: ${x.names.join(", ")}`)
+    .join("; ");
+}
 
 /** A company's own contacts, as published under its name. Its street address is left out until the client confirms it. */
 export const companyLine = (c: SiteContent["offices"]["countries"][number]["companies"][number]) =>
