@@ -11,12 +11,12 @@ const LONG = ["text", "summary", "description", "intro", "alt", "lead", "homeTex
 const NAMES: Record<string, string> = {
   href: "Link address", src: "File", alt: "Description of the picture (required)", cta: "Main button", second: "Second button", eyebrow: "Small line above the heading",
   slides: "Slides", hero: "Large pictures at the top", intro: "Introduction", family: "Small line above the heading", focus: "Part to keep when cropped (e.g. 50% 30%)",
-  whole: "Never crop this picture", phone: "Phone version", wide: "Wide version", light: "Smaller copy for some browsers", moving: "Moving picture for some phones",
+  whole: "Never crop this picture", phone: "Phone version", wide: "Wide version", moving: "Moving picture for some phones",
   seconds: "Length in seconds", place: "Position of the words", items: "Items", sections: "Sections", where: "Places", what: "What happens there",
   layout: "Design of this section", id: "Short name in the address", slug: "Address of the page", code: "Country on the map", role: "Colour on the map",
   facts: "Facts", cards: "Cards", pillars: "Points", routes: "Choices", openings: "Openings", closes: "Closing date", url: "Web address of the film",
   poster: "Picture shown before the film plays", playLabel: "Play button", closeLabel: "Close button", more: "Link below", link: "Link", kinds: "Kinds of enquiry",
-  mark: "Logo", hidden: "Hidden", socials: "Social links", social: "Social links", whatsapp: "WhatsApp number", whatsappWord: "WhatsApp, the heading", groupLine: "Line about the group",
+  confirmed: "The client has confirmed these details", enquiries: "Send this country's enquiries to this office too (after launch)", mark: "Logo", hidden: "Hidden", socials: "Social links", social: "Social links", whatsapp: "WhatsApp number", whatsappWord: "WhatsApp, the heading", groupLine: "Line about the group",
 };
 const words = (key: string) => NAMES[key] ?? key.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase()).replace("Cta", "Main button");
 
@@ -50,6 +50,8 @@ export const NamesContext = createContext<Names>({ logos: [], certificates: [] }
 
 export function Field({ value, samples, name, path, optional, change }: Props) {
   const names = useContext(NamesContext);
+  // In a country's details "phone" is a telephone number; elsewhere it is the upright version of a picture.
+  const label = name === "phone" && path.startsWith("countries") ? "Phone number" : words(name);
   if (value === undefined) {
     const example = samples[0];
     if (typeof example === "object") return <button type="button" className="button quiet" onClick={() => change(structuredClone(example))}>Add {words(name).toLowerCase()}</button>;
@@ -114,6 +116,7 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
                 {picture ? <img src={picture} alt="" loading="lazy" style={{ width: "3.5rem", height: "2.4rem", objectFit: "cover", borderRadius: "0.3rem" }} /> : null}
                 <span>{nameOf(item, i)}</span>
                 {hidden ? <span className="tag">hidden</span> : null}
+                {isPlain(item) && item.confirmed === false ? <span className="tag">to confirm</span> : null}
               </summary>
               <Field value={item} samples={items} name="" path={path} change={replace} />
               {controls}
@@ -193,7 +196,7 @@ export function Field({ value, samples, name, path, optional, change }: Props) {
   const long = LONG.includes(name) || text.length > 70;
   return (
     <label>
-      {words(name)}
+      {label}
       {long ? (
         <textarea value={text} onChange={(e) => change(e.target.value)} />
       ) : (

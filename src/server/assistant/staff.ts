@@ -1,10 +1,11 @@
 import "server-only";
+import { reference, referenceId } from "@/lib/reference";
 import { getContent } from "@/content";
 import { type Area, can, ROLES } from "@/lib/roles";
 import { seen } from "../access";
 import type { User } from "../auth";
 import { query } from "../db";
-import { converse, type Tool, type Turn } from "./claude";
+import { converse, type Tool, type Turn } from "./llm";
 import { find, written } from "./knowledge";
 import { assistant, count, usage } from "./settings";
 
@@ -25,7 +26,7 @@ const GUIDE: [Area, string, string, string][] = [
   ["menus", "/admin/menus", "Menus and footer", "edit like a page"],
   ["assistant", "/admin/assistant", "Assistant", "switch it on or off, name, greeting, suggestions, extra knowledge, limits, test connection, conversations"],
   ["teams", "/admin/teams", "Teams and addresses", "who receives each kind of enquiry; all team mail goes to the test address until the site is marked launched"],
-  ["email", "/admin/email", "Email (SMTP)", "mail server, test email, email designs, messages sent and Send again"],
+  ["email", "/admin/email", "Email", "the words and previews of every email, Send me a test, the brand logos, the mail server, messages sent and Send again"],
   ["people", "/admin/people", "People", "invite by email, roles and teams, remove access"],
   ["activity", "/admin/activity", "Activity", "who did what"],
 ];
@@ -35,7 +36,7 @@ const guide = (user: User) => GUIDE.filter(([area]) => can(user, area)).map(([, 
 const tools = (user: User): Tool[] => [
   { name: "search_site", description: "Look up what the public website says.", input_schema: { type: "object", properties: { query: { type: "string" } }, required: ["query"] } },
   { name: "list_enquiries", description: "The newest enquiries this person may see, optionally matching words.", input_schema: { type: "object", properties: { words: { type: "string" }, only_new: { type: "boolean" } } } },
-  { name: "read_enquiry", description: "One enquiry with its notes, by its number. Use it before drafting a reply.", input_schema: { type: "object", properties: { number: { type: "integer" } }, required: ["number"] } },
+  { name: "read_enquiry", description: "One enquiry with its notes, by its reference such as AV-2026-0148. Use it before drafting a reply.", input_schema: { type: "object", properties: { reference: { type: "string" } }, required: ["reference"] } },
   ...(can(user, "news") ? [{ name: "list_articles", description: "The news articles and whether each is published.", input_schema: { type: "object" as const, properties: {} } }] : []),
 ];
 
@@ -49,11 +50,11 @@ async function look(user: User, name: string, input: Record<string, unknown>) {
         where ($1 = '' or name ilike '%' || $1 || '%' or message ilike '%' || $1 || '%') and (not $2::boolean or status = 'new') and ${own.sql} order by id desc limit 15`,
       [words, Boolean(input.only_new), ...own.values],
     );
-    return JSON.stringify(rows);
+    return JSON.stringify(rows.map((r) => ({ ...r, reference: reference(r.id as number, r.day as string) })));
   }
   if (name === "read_enquiry") {
     const own = seen(user, 2);
-    const id = Math.trunc(Number(input.number)) || 0;
+    const id = referenceId(String(input.reference ?? input.number ?? ""));
     const [row] = await query(`select id, name, kind, business, company, country, position, status, message from enquiries where id = $1 and ${own.sql}`, [id, ...own.values]);
     if (!row) return "There is no enquiry with that number that you may see.";
     const notes = await query("select subject, text from notes where enquiry_id = $1 order by id", [id]).catch(() => []);

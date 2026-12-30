@@ -1,5 +1,6 @@
 import { hasDatabase, query } from "@/server/db";
 import { allow, visitor } from "@/server/limit";
+import { connectionCountry } from "@/server/place";
 
 /** Adds one to the day's total. Nothing about the person is kept: no address, no cookie, no identifier. */
 export async function POST(request: Request) {
@@ -12,7 +13,7 @@ export async function POST(request: Request) {
     if (/bot|crawl|spider|preview/i.test(agent)) return done;
     const device = /ipad|tablet/i.test(agent) ? "tablet" : /mobi|android|iphone/i.test(agent) ? "phone" : "computer";
     // The country is known when the server in front names it; otherwise it is left unknown.
-    const country = request.headers.get(process.env.COUNTRY_HEADER || "x-vercel-ip-country")?.slice(0, 2).toUpperCase() || "unknown";
+    const country = connectionCountry(request.headers) || "unknown";
     let source = "direct";
     const own = new URL(process.env.SITE_URL || request.url).hostname;
     if (from && URL.canParse(from) && new URL(from).hostname !== own) source = new URL(from).hostname.slice(0, 80);

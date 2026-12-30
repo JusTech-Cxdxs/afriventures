@@ -41,10 +41,10 @@ const oldPages: [from: string, to: string][] = [
   ["/food-and-fmcg", "/agro-processing"],
   ["/healthcare", "/other-ventures#healthcare"],
   ["/transport", "/mobility-solutions"],
-  ["/distributors-for", "/mobility-solutions"],
+  ["/distributors-for", "/agro-inputs"],
   ["/csr-healthcare", "/esg#community-health"],
-  ["/education", "/esg#social"],
-  ["/other-activities", "/other-ventures"],
+  ["/education", "/esg#education"],
+  ["/other-activities", "/esg#health-work"],
   ["/people-and-career", "/careers"],
   ["/contact-us", "/contact"],
 ];

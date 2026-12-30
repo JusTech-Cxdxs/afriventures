@@ -1,22 +1,50 @@
 import { ActionForm } from "@/components/admin/ActionForm";
 import { Empty } from "@/components/admin/Empty";
-import { Template } from "@/components/admin/Template";
+import Link from "next/link";
+import { EmailDesign } from "@/components/admin/EmailDesigns";
+import { EMAILS, type Strip, STRIPS } from "@/lib/email";
+import { sample } from "@/lib/email-sample";
+import { company, emailSettings, wordsFor, stripNow } from "@/server/emails";
 import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
-import { type MailSettings, readSetting, template } from "@/server/settings";
-import { siteUrl } from "@/lib/site-url";
+import { type MailSettings, readSetting } from "@/server/settings";
 import { resendMail, saveMail, testMail } from "../actions";
 
-export const metadata = { title: "Email (SMTP)" };
+export const metadata = { title: "Email" };
 
-export default async function Email() {
+export default async function Email({ searchParams }: { searchParams: Promise<{ tab?: string; t?: string }> }) {
   const me = await requireUser("email");
+  const { tab = "", t = "" } = await searchParams;
+  const tabs = (
+    <nav className="tabs" aria-label="Email">
+      <Link href="/admin/email" aria-current={tab !== "server" ? "page" : undefined}>Emails the website sends</Link>
+      <Link href="/admin/email?tab=server" aria-current={tab === "server" ? "page" : undefined}>Mail server and log</Link>
+    </nav>
+  );
+  if (tab !== "server") {
+    const chosen = EMAILS.find((e) => e.kind === t) ?? EMAILS[0];
+    const saved = await emailSettings();
+    const strips: Record<string, Strip> = Object.fromEntries(STRIPS.map((x) => [x.id, stripNow(x, saved)]));
+    return (
+      <>
+        <h1>Email</h1>
+        {tabs}
+        <nav className="chips" aria-label="Which email">
+          {EMAILS.map((e) => (
+            <Link key={e.kind} href={`/admin/email?t=${e.kind}`} aria-current={e.kind === chosen.kind ? "page" : undefined}>{e.title}</Link>
+          ))}
+        </nav>
+        <EmailDesign key={chosen.kind} kind={chosen.kind} words={await wordsFor(chosen.kind)} strips={strips} company={await company(sample(chosen.kind, "").country)} me={me.email} />
+      </>
+    );
+  }
   const mail = await readSetting<MailSettings>("mail");
   const [, sender = "", address = mail?.from ?? ""] = mail?.from.match(/^"?([^"<]*)"?\s*<(.+)>$/) ?? [];
   const log = await query<{ id: number; at: Date; recipient: string; subject: string; error: string; again: boolean }>("select id, at, recipient, subject, error, message ->> 'text' <> '' as again from mail_log order by id desc limit 50");
   return (
     <>
-      <h1>Email (SMTP)</h1>
+      <h1>Email</h1>
+      {tabs}
       <p>The mail account the website sends from. Messages to visitors and to your teams go through it.</p>
 
       <ActionForm action={saveMail} submit="Save" guard>
@@ -47,10 +75,6 @@ export default async function Email() {
       <ActionForm action={testMail} submit="Send test email">
         <label>Send a test to<input name="to" type="email" defaultValue={me.email} required /></label>
       </ActionForm>
-
-      <h2>Email designs</h2>
-      <Template name="reply" title="The visitor’s automatic answer" words={await template("reply")} site={siteUrl()} />
-      <Template name="notice" title="The team’s notice of a new enquiry" words={await template("notice")} site={siteUrl()} />
 
       <h2>Recent messages</h2>
       {log.length ? (

@@ -3,6 +3,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { Icon } from "@/components/Icon";
+import { CHOSEN } from "@/components/page/NearestOffice";
+import { addressLine, type Office } from "@/lib/office";
+import { realNumber } from "@/lib/phone";
+import { Dock } from "./Dock";
 import { EnyoAvatar, type EnyoMood } from "./EnyoAvatar";
 import { ReplyText } from "./ReplyText";
 import styles from "./Assistant.module.css";
@@ -15,48 +19,11 @@ type Props = {
   /** The title of each page, by its address. */
   pages: Record<string, string>;
   words: SiteContent["chat"];
-  company: { email: string; whatsapp: string; address: string; hours: string };
+  /** The general contact, shown until the visitor's office is known. */
+  company: { name: string; email: string };
 };
 
 const KEEP = "assistant";
-
-/**
- * Keeps the round button clear of the cookie notice, the slider controls and the footer: it moves up
- * above whatever is in its corner, and steps aside when that would take it to the middle of the screen.
- */
-function useClearCorner(button: React.RefObject<HTMLButtonElement | null>, open: boolean) {
-  useEffect(() => {
-    if (open) return;
-    let frame = 0;
-    const place = () => {
-      frame = 0;
-      const el = button.current;
-      if (!el) return;
-      const { offsetWidth: width, offsetHeight: height } = el;
-      const gap = 16;
-      const left = document.documentElement.clientWidth - gap - width;
-      let bottom = gap;
-      const boxes = [...document.querySelectorAll("[data-keep-clear]")].map((e) => e.getBoundingClientRect()).filter((r) => r.height && r.right > left && r.top < innerHeight && r.bottom > 0);
-      // Lowest first, so that one move cannot land on another.
-      for (const r of boxes.sort((a, b) => b.bottom - a.bottom))
-        if (r.top < innerHeight - bottom && r.bottom > innerHeight - bottom - height) bottom = innerHeight - r.top + 8;
-      el.style.bottom = `${bottom}px`;
-      el.dataset.aside = String(bottom > innerHeight * 0.45);
-    };
-    const soon = () => void (frame ||= requestAnimationFrame(place));
-    // Sliders and notices move without a scroll, so it looks again now and then.
-    const timer = setInterval(soon, 600);
-    soon();
-    addEventListener("scroll", soon, { passive: true });
-    addEventListener("resize", soon);
-    return () => {
-      clearInterval(timer);
-      cancelAnimationFrame(frame);
-      removeEventListener("scroll", soon);
-      removeEventListener("resize", soon);
-    };
-  }, [button, open]);
-}
 
 export function Assistant({ name, greeting, suggestions, pages, words, company }: Props) {
   const path = usePathname();
@@ -70,10 +37,10 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
   const [leaving, setLeaving] = useState(false);
   const [problem, setProblem] = useState("");
   const [input, setInput] = useState("");
-  const button = useRef<HTMLButtonElement>(null);
+  // The office for this visitor, by the same rule as the contact page.
+  const [office, setOffice] = useState<Office | null>(null);
   const list = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLTextAreaElement>(null);
-  useClearCorner(button, open);
 
   const fill = (text: string, page = "") => text.replaceAll("{name}", name).replaceAll("{page}", page);
   const page = pages[path];
@@ -104,7 +71,15 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
     return () => removeEventListener("keydown", key);
   }, [open]);
 
-  const post = (body: object) => fetch("/api/assistant", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, page: path }) });
+  useEffect(() => {
+    if (!open || tab !== "contact") return;
+    fetch(`/api/office?country=${encodeURIComponent(sessionStorage.getItem(CHOSEN) ?? "")}`)
+      .then((r) => r.json())
+      .then(setOffice)
+      .catch(() => {});
+  }, [open, tab]);
+
+  const post = (body: object) => fetch("/api/assistant", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, page: path, country: sessionStorage.getItem(CHOSEN) ?? "" }) });
   const sorry = `[${words.contact}](/contact)`;
   const say = (text: string) => setMessages((m) => [...m, { role: "assistant", text }]);
 
@@ -171,13 +146,13 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
   const mood: EnyoMood = busy ? (writing ? "speaking" : "thinking") : input ? "listening" : messages.at(-1)?.role === "assistant" ? "happy" : "idle";
   // On a phone the sheet covers the page, so following a link closes it.
   const follow = () => matchMedia("(max-width: 40rem)").matches && setOpen(false);
-  const whatsapp = `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`;
+  const here: Office = office ?? { code: "", country: "", company: company.name, email: company.email, address: "", phone: "", whatsapp: "", hours: "" };
 
   if (!open)
     return (
-      <button ref={button} type="button" className={styles.launcher} onClick={() => setOpen(true)} aria-label={fill(words.open)} title={fill(words.open)} data-assistant>
+      <Dock label={fill(words.open)} hide={fill(words.hide)} show={fill(words.show)} onOpen={() => setOpen(true)}>
         <EnyoAvatar mood="wave" size={56} />
-      </button>
+      </Dock>
     );
 
   return (
@@ -202,10 +177,13 @@ export function Assistant({ name, greeting, suggestions, pages, words, company }
 
       {tab === "contact" ? (
         <ul className={styles.contact}>
-          {company.whatsapp ? <li><a href={whatsapp} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><strong>{words.whatsappWord}</strong>{company.whatsapp}</span></a></li> : null}
-          <li><a href={`mailto:${company.email}`}><Icon name="mail" /><span><strong>{words.email}</strong>{company.email}</span></a></li>
-          <li><div><Icon name="pin" /><span><strong>{words.address}</strong>{company.address}</span></div></li>
-          <li><div><Icon name="clock" /><span><strong>{words.hours}</strong>{company.hours}</span></div></li>
+          <li className={styles.office}>{here.country ? `${here.company}, ${here.country}` : here.company}</li>
+          {realNumber(here.whatsapp) ? <li><a href={`https://wa.me/${here.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener"><Icon name="whatsapp" /><span><strong>{words.whatsappWord}</strong>{here.whatsapp}</span></a></li> : null}
+          <li><a href={`mailto:${here.email}`}><Icon name="mail" /><span><strong>{words.email}</strong>{here.email}</span></a></li>
+          {here.phone ? <li><div><Icon name="phone" /><span><strong>{words.phone}</strong>{here.phone}</span></div></li> : null}
+          {here.address ? <li><div><Icon name="pin" /><span><strong>{words.address}</strong>{addressLine(here)}</span></div></li> : null}
+          {here.hours ? <li><div><Icon name="clock" /><span><strong>{words.hours}</strong>{here.hours}</span></div></li> : null}
+          <li><a href="/contact#offices" onClick={follow}><Icon name="pin" /><span><strong>{words.offices}</strong></span></a></li>
         </ul>
       ) : !started ? (
         <div className={styles.start}>

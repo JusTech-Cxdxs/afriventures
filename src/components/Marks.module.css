@@ -4,9 +4,20 @@
 .row { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.25rem; list-style: none; }
 .row li, .plate { display: flex; align-items: center; justify-content: center; padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; }
 :global(:root[data-theme="dark"]) .row li, :global(:root[data-theme="dark"]) .plate { border-color: transparent; background: #e3f4e9; }
-
-.certificates { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 0.75rem; width: 100%; list-style: none; text-align: left; }
-.certificates li { padding: 1.25rem 1.35rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); font-size: 0.95rem; line-height: 1.5; }
-.certificates strong { display: block; color: var(--ink); font-size: 1.05rem; }
-.plate { width: max-content; margin-bottom: 0.9rem; }
-.plate .mark { width: 6rem; }
+/* Equal cards, two to a row on a phone and three on a wider screen; a count that would leave one card alone is
+   laid out another way. */
+.certificates { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; width: 100%; list-style: none; text-align: center; }
+.certificates li { display: flex; flex-direction: column; align-items: center; gap: 0.35rem; padding: 1rem 0.9rem 1.1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); color: var(--text); font-size: 0.9rem; line-height: 1.45; overflow-wrap: break-word; }
+.certificates strong { color: var(--ink); font-size: 1rem; line-height: 1.3; }
+/* The marks were drawn for white paper, so they stand on white in the dark theme too. */
+.plate { display: grid; place-items: center; width: 100%; height: 5rem; margin-bottom: 0.35rem; border-radius: calc(var(--radius) - 0.25rem); background: #fff; color: #1f7a3d; }
+.plate img { max-width: min(9rem, 100%); max-height: 4rem; width: auto; height: auto; object-fit: contain; }
+.certificates li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 48rem) {
+  .certificates { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .certificates li { padding: 1.25rem 1.35rem 1.35rem; }
+  .certificates li:last-child:nth-child(odd) { grid-column: auto; }
+  .certificates:is([data-count="2"], [data-count="4"]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .certificates[data-count="1"] { grid-template-columns: minmax(0, 24rem); justify-content: center; }
+}
+@media (min-width: 64rem) { .certificates[data-count="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

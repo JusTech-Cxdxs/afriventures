@@ -103,6 +103,7 @@ alter table enquiries add column if not exists country text not null default '';
 alter table enquiries add column if not exists cv bytea;
 alter table enquiries add column if not exists cv_name text not null default '';
 alter table notes add column if not exists sent boolean not null default false;
+alter table enquiries add column if not exists part text not null default '';
 
 -- A CV too large to arrive in one request waits here, in pieces, until its message is sent.
 create table if not exists cv_parts (
@@ -191,4 +192,25 @@ create table if not exists ai_usage (
   answers integer not null default 0,
   input bigint not null default 0,
   output bigint not null default 0
+);
+
+-- What each model was asked, day by day.
+create table if not exists ai_models (
+  day date not null,
+  model text not null,
+  requests integer not null default 0,
+  input bigint not null default 0,
+  output bigint not null default 0,
+  limited integer not null default 0,
+  primary key (day, model)
+);
+
+-- Answers that staff teach the assistant.
+create table if not exists knowledge (
+  id serial primary key,
+  question text not null,
+  answer text not null,
+  active boolean not null default true,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
 );

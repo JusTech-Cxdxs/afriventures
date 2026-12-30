@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Icon } from "@/components/Icon";
 import type { Certification, Logo, SiteContent } from "@/content/types";
 import styles from "./Marks.module.css";
 
@@ -32,21 +33,17 @@ export function Marks({ names, logos, label }: { names?: string[]; logos: SiteCo
   );
 }
 
-/** A quiet row of certifications: the mark where one may be used, the words always. */
+/** Certifications as equal cards: the mark, or a shield where none may be used, then the words. */
 export function Certifications({ names, logos, label }: { names?: string[]; logos: SiteContent["logos"]; label: string }) {
   const list = shown(names ?? [], logos.certifications);
   if (!list.length) return null;
   return (
-    <ul className={styles.certificates} aria-label={label}>
+    <ul className={styles.certificates} aria-label={label} data-count={list.length}>
       {list.map((c) => (
         <li key={c.name}>
-          {c.mark ? (
-            <span className={styles.plate}>
-              <Mark name="" src={c.mark} />
-            </span>
-          ) : null}
+          <span className={styles.plate}>{c.mark ? <Mark name="" src={c.mark} /> : <Icon name="shield" size={44} />}</span>
           <strong>{c.href ? <a href={c.href} target="_blank" rel="noopener">{c.name}</a> : c.name}</strong>
-          {c.note}
+          <span>{c.note}</span>
         </li>
       ))}
     </ul>

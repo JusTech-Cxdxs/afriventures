@@ -1,4 +1,3 @@
-import { realNumber } from "@/lib/phone";
 import Image from "next/image";
 import Link from "next/link";
 import type { Link as L, SiteContent } from "@/content/types";
@@ -44,18 +43,14 @@ type Props = { company: SiteContent["company"]; footer: SiteContent["footer"]; c
 
 export function Footer({ company, footer, cookieLabel }: Props) {
   // A row with nothing entered yet is left out.
-  const rows = (
-    [
-      ["whatsapp", realNumber(company.whatsapp) && "WhatsApp", `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`],
-      ["email", company.email, `mailto:${company.email}`],
-      ["address", company.address, ""],
-      ["hours", company.hours, ""],
-    ] as const
-  ).filter(([, text]) => text);
+  const rows = [
+    ["email", company.email, `mailto:${company.email}`],
+    ["address", footer.office, "/contact#office"],
+  ] as const;
   const social = company.social.filter((s) => s.href);
 
   return (
-    <footer className={styles.footer} data-keep-clear>
+    <footer className={styles.footer}>
       <div className={styles.banner}>
         <FooterGlobe className={styles.globe} />
         <p className="wrap">
@@ -88,21 +83,12 @@ export function Footer({ company, footer, cookieLabel }: Props) {
           <ul>
             {rows.map(([icon, text, href]) => (
               <li key={icon}>
-                {href ? (
-                  <a href={href}>
-                    <span className={styles.icon}>
-                      <Icon name={icon} />
-                    </span>
-                    {text}
-                  </a>
-                ) : (
-                  <span>
-                    <span className={styles.icon}>
-                      <Icon name={icon} />
-                    </span>
-                    {text}
+                <a href={href}>
+                  <span className={styles.icon}>
+                    <Icon name={icon} />
                   </span>
-                )}
+                  {text}
+                </a>
               </li>
             ))}
           </ul>

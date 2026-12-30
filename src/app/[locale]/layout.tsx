@@ -1,4 +1,3 @@
-import { realNumber } from "@/lib/phone";
 import { notFound } from "next/navigation";
 import type { Metadata, Viewport } from "next";
 import { draftMode } from "next/headers";
@@ -76,7 +75,7 @@ export default async function Layout({ children, params }: Props & { children: R
               ...Object.fromEntries([content.header.about, content.header.esg, content.header.careers].map((l) => [l.href, l.label])),
             }}
             words={content.chat}
-            company={{ email: content.company.email, whatsapp: realNumber(content.company.whatsapp), address: content.company.address, hours: content.company.hours }}
+            company={{ name: content.company.name, email: content.company.email }}
           />
         ) : null}
         <Reveal />

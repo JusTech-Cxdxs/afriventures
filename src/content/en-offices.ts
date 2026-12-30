@@ -1,16 +1,22 @@
 import type { SiteContent } from "./types";
 
 // Companies by country, from material/CONTACTS.md (the company's present website, 29 December 2026).
-// The client confirms them before launch; all can be changed in the admin.
+// The client confirms them before launch; all can be changed in the admin. Which office a visitor is
+// shown is decided in one place, src/lib/office.ts. The Nigerian numbers are placeholders (src/lib/phone.ts).
 export const offices: SiteContent["offices"] = {
   title: "Our offices by country",
-  text: "Write to the company nearest to you.",
+  text: "Write to the company nearest to you. Our regional headquarters is in Dubai, with sales offices in Mumbai, Dubai, Singapore, Ho Chi Minh City and Qingdao.",
   countries: [
     {
       code: "NG",
       name: "Nigeria",
-      address: "",
-      phone: "",
+      address: "122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria",
+      phone: "+234 123 456 7890",
+      whatsapp: "+234 123 456 7890",
+      email: "",
+      hours: "Monday to Friday, 8:00 to 17:00",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Springfield Agro Limited", email: "contactus@springfieldagro.com" },
         { name: "Sunola Foods Limited", email: "contactus@sunola.net" },
@@ -29,6 +35,11 @@ export const offices: SiteContent["offices"] = {
       name: "Cameroon",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afcott Cameroon Sarl", email: "cameroon@afcott.com" },
       ],
@@ -38,6 +49,11 @@ export const offices: SiteContent["offices"] = {
       name: "Côte d’Ivoire",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afcott CI Sarl", email: "ivc@afcott.com" },
       ],
@@ -47,6 +63,11 @@ export const offices: SiteContent["offices"] = {
       name: "Ghana",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afcott Ghana Ltd", email: "ghana@afcott.com" },
         { name: "Fish and Feeds Limited", email: "ghana@fishnfeeds.com" },
@@ -57,6 +78,11 @@ export const offices: SiteContent["offices"] = {
       name: "Kenya",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afri Ventures (K) Ltd", email: "kenya@afriventures.com" },
       ],
@@ -66,6 +92,11 @@ export const offices: SiteContent["offices"] = {
       name: "Tanzania",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afri (EA) Limited", email: "tanzania@afriventures.com" },
       ],
@@ -75,6 +106,11 @@ export const offices: SiteContent["offices"] = {
       name: "Malawi",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afriventures BLT Ltd", email: "malawi@afriventures.com" },
       ],
@@ -84,6 +120,11 @@ export const offices: SiteContent["offices"] = {
       name: "Mozambique",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afcott Mozambique Lda", email: "mozambique@afcott.com" },
       ],
@@ -93,6 +134,11 @@ export const offices: SiteContent["offices"] = {
       name: "South Africa",
       address: "",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Chanrai South Africa Pty Ltd", email: "southafrica@chanrai.com" },
       ],
@@ -102,6 +148,11 @@ export const offices: SiteContent["offices"] = {
       name: "United Arab Emirates",
       address: "JAFZA View 19, Office 1003, Dubai",
       phone: "",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afri Ventures FZE", email: "dubai@afriventures.com" },
         { name: "Mega Brands FZE", email: "dubai@megabrands.com" },
@@ -121,6 +172,11 @@ export const offices: SiteContent["offices"] = {
       name: "India",
       address: "Citi Point, 204/A Wing, JB Nagar, Andheri-Kurla Road, Andheri East, Mumbai 400059",
       phone: "022 45094900",
+      whatsapp: "",
+      email: "",
+      hours: "",
+      confirmed: false,
+      enquiries: false,
       companies: [
         { name: "Afri Ventures (India) Pvt Ltd", email: "india@afriventures.com" },
       ],

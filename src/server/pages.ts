@@ -13,8 +13,11 @@ export type Page = { title: string; href: string; area: Area; note?: string; par
 
 const part = (title: string, section: SectionName, path: Path = [], extra: Partial<Part> = {}): Part => ({ title, section, path, ...extra });
 
+/** What the menu at the top of the website calls a page. */
+const menuName = (href: string) => Object.values(builtIn("en").header as object).find((v) => (v as { href?: string })?.href === href)?.label as string | undefined;
+
 const contentPage = (section: "businessPages" | "companyPages", i: number, p: ContentPage, extra: Part[] = []): Page => ({
-  title: p.title,
+  title: menuName(`/${p.slug}`) ?? p.title,
   href: `/${p.slug}`,
   area: "pages",
   parts: [
@@ -77,7 +80,7 @@ export function pages(): Record<string, Page> {
   };
   // The same parts, gathered under their own entries of the side menu.
   out.logos = { title: "Logos and certifications", href: "/", area: "logos", note: "Tick “Hidden” to take a logo or certification off the website at once.", parts: [part("Partner logos", "logos", ["partners"]), part("Certifications", "logos", ["certifications"]), part("Community logos", "logos", ["community"])] };
-  out.companies = { title: "Companies and offices", href: "/contact", area: "companies", note: "To confirm with the client before launch: the address, phone, WhatsApp number and opening hours.", parts: [part("Companies and offices by country", "offices"), part("Head office, phone, WhatsApp and social links", "company"), part("Our companies (homepage cards)", "home", ["companies"])] };
+  out.companies = { title: "Companies and offices", href: "/contact", area: "companies", note: "Every address, number, email and opening hour here is to confirm with the client until its box “The client has confirmed these details” is ticked. An empty field is not shown. The office a visitor sees is that of their country; the general contact is for everyone else.", parts: [part("Companies and offices by country", "offices"), part("General contact, tagline and social links", "company"), part("Our companies (homepage cards)", "home", ["companies"])] };
   out.menus = { title: "Menus and footer", href: "/", area: "menus", parts: [part("Header", "header"), part("Menu under Our businesses", "menu"), part("Footer", "footer")] };
   out.jobs = { title: "Job openings", href: "/careers", area: "jobs", note: "An opening is shown until its closing date. Applications arrive under Enquiries → CVs.", parts: [part("Job openings", "jobs")] };
   return out;

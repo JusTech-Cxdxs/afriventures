@@ -67,6 +67,13 @@
 .quiet > p { font-size: clamp(1.15rem, 1rem + 0.6vw, 1.4rem); line-height: 1.6; }
 .quiet .list { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); column-gap: 2rem; border: 0; text-align: left; }
 .quiet .certificates { margin-top: 2rem; }
+/* Governance: what we stand on, then the certifications, well apart. */
+.standing { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
+.standing h3 { margin-bottom: 1.25rem; }
+.stand { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 0.75rem; list-style: none; }
+.stand li { display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; padding: 1.25rem 1.1rem; border-radius: var(--radius); background: var(--pale); color: var(--ink); font-weight: 600; line-height: 1.4; }
+.stand svg { color: var(--accent); }
+@media (min-width: 64rem) { .stand { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; } }
 .quiet:has(.list) { max-width: var(--measure); text-align: left; }
 .media img { transition: scale 0.6s var(--ease); }
 .card:hover .media img, .brand:hover .media img { scale: 1.06; }
@@ -94,6 +101,24 @@
 .scene { margin-bottom: 2rem; overflow: hidden; border-radius: var(--radius); box-shadow: 0 1.5rem 3rem rgb(0 0 0 / 0.35); }
 
 /* On the dark green bands the logos stand on their own white tiles. */
-.deep ul[aria-label] { justify-content: center; }
-.quiet ul[aria-label] { justify-content: center; }
+.deep ul[aria-label]:not([data-row]) { justify-content: center; }
+.quiet ul[aria-label]:not([data-row]) { justify-content: center; }
 .quiet:has(.list) ul[aria-label] { justify-content: flex-start; }
+
+/* Small cards: the values. Every line of them is full. */
+.values { display: grid; gap: 0.75rem; margin-top: 1.75rem; list-style: none; }
+.values li { padding: 1.25rem; border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); background: var(--card); }
+.values h3 { font-size: 1.15rem; }
+.values p { margin-top: 0.35rem; color: var(--muted); }
+@media (min-width: 40rem) { .values { grid-template-columns: repeat(2, minmax(0, 1fr)); } .values li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (min-width: 64rem) { .values { grid-template-columns: repeat(5, minmax(0, 1fr)); } .values li:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* Items that open one at a time, so that a lot can be said without a long page. */
+.rows { display: grid; gap: 0.6rem; max-width: 56rem; margin-top: 1.75rem; }
+.rows details { border: 1px solid var(--rule); border-radius: var(--radius); background: var(--card); scroll-margin-top: 6rem; }
+.rows summary { display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0.75rem 1.25rem; cursor: pointer; list-style: none; }
+.rows summary::-webkit-details-marker { display: none; }
+.rows summary h3 { flex: 1; font-size: 1.1rem; }
+.rows summary::after { content: ""; flex: none; width: 0.5rem; height: 0.5rem; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); rotate: 45deg; transition: rotate 0.2s; }
+.rows details[open] summary::after { rotate: -135deg; }
+.rows p { padding: 0 1.25rem 1.25rem; }

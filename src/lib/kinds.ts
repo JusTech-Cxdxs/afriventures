@@ -18,3 +18,6 @@ export function fromTeam(team: string): { kind: Kind; business: string } {
   const kind: Kind = team === "careers" ? "cv" : team === "media" ? "press" : team === "partner" ? "partnership" : team === "supplier" ? "supply" : "buy";
   return { kind, business: BUSINESSES.includes(team) ? team : "" };
 }
+
+/** The parts of Other Ventures a visitor can choose: each has its own foot on the emails. */
+export const PARTS = ["industrial-chemicals", "healthcare", "captive-insurance", "joint-ventures"];

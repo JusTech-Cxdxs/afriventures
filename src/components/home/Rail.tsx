@@ -1,20 +1,23 @@
 "use client";
-import { Children, useRef } from "react";
-import { useEndless } from "@/components/slider/useEndless";
+import { Children, type ReactElement, useRef } from "react";
+import { useLoop } from "@/components/slider/useLoop";
 import styles from "./Rail.module.css";
 
-/** A row of cards that slides sideways, with the next one peeking in. */
+/**
+ * A row of cards. On a desktop three or four cards fill the page as an even grid; more than that, or a
+ * narrower screen, and the row goes round, with the next card running off the edge.
+ */
 export function Rail({ label, labels, className, children }: { label: string; labels: { previous: string; next: string }; className?: string; children: React.ReactNode }) {
   const list = useRef<HTMLUListElement>(null);
-  const items = Children.toArray(children);
-  const { order, turning, move } = useEndless(list, items.length);
+  const items = Children.toArray(children) as ReactElement<Record<string, unknown>>[];
+  const { laid, looping, move } = useLoop(list, items);
 
   return (
-    <div className={styles.rail}>
-      <ul ref={list} className={`${styles.list} ${className ?? ""}`} aria-label={label}>
-        {order.map((i) => items[i])}
+    <div className={styles.rail} data-few={items.length <= 4 || undefined}>
+      <ul ref={list} data-row className={`${styles.list} ${className ?? ""}`} aria-label={label}>
+        {laid}
       </ul>
-      {!turning ? null : (
+      {!looping ? null : (
         <div className={`wrap ${styles.arrows}`}>
           <button type="button" onClick={() => move(-1)} aria-label={labels.previous}>
             ←

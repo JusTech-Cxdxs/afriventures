@@ -58,7 +58,7 @@ export const pictures = {
     src: "/opening/assembly-poster-wide.jpg",
     caption: "Our assembly plant",
     alt: "Vehicles on the assembly line at our plant",
-    film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", light: { wide: "/opening/assembly-wide.hevc.mp4", phone: "/opening/assembly-phone.hevc.mp4" }, moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
+    film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
   },
   vans: p("vans-assembled", "Ready for the road", "A line of newly assembled white light trucks"),
   assemblyLine: p("truck-assembly-line", "Assembly line", "Truck chassis in a row on the assembly line"),

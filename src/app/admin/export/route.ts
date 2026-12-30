@@ -1,3 +1,4 @@
+import { reference } from "@/lib/reference";
 import { currentUser } from "@/server/auth";
 import { BUSINESS_NAMES, KIND_NAMES, list, STAGES } from "@/server/inbox";
 
@@ -14,8 +15,8 @@ export async function GET(request: Request) {
   const user = await currentUser();
   if (!user) return new Response("Please sign in.", { status: 401 });
   const { rows } = await list(user, Object.fromEntries(new URL(request.url).searchParams));
-  const columns = ["Number", "Date", "Kind", "Business", "Name", "Email", "Phone", "Company", "Country", "Position", "Stage", "Status", "Person in charge", "Message"];
-  const lines = rows.map((r) => [r.id, r.created_at, KIND_NAMES[r.kind], BUSINESS_NAMES[r.business], r.name, r.email, r.phone, r.company, r.country, r.position, r.kind === "cv" ? STAGES[r.stage] : "", r.status, r.person, r.message].map(cell).join(","));
+  const columns = ["Reference", "Date", "Kind", "Business", "Name", "Email", "Phone", "Company", "Country", "Position", "Stage", "Status", "Person in charge", "Message"];
+  const lines = rows.map((r) => [reference(r.id, r.created_at), r.created_at, KIND_NAMES[r.kind], BUSINESS_NAMES[r.business], r.name, r.email, r.phone, r.company, r.country, r.position, r.kind === "cv" ? STAGES[r.stage] : "", r.status, r.person, r.message].map(cell).join(","));
   const csv = [columns.join(","), ...lines].join("\r\n");
   return new Response(`\uFEFF${csv}`, { headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": 'attachment; filename="enquiries.csv"', "cache-control": "no-store" } });
 }

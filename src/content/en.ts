@@ -25,12 +25,8 @@ export const en: SiteContent = {
     groupLine: "A Kewalram Chanrai Group company",
     email: "africa@afriventures.com",
     website: "www.afriventures.com",
-    // From material/CONTACTS.md: to be confirmed by the client before launch (marked so in the admin).
-    // Placeholders until the client gives the official numbers (src/lib/phone.ts).
-    phone: "+234 123 456 7890",
-    whatsapp: "+234 123 456 7890",
-    address: "122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria",
-    hours: "Monday to Friday, 8:00 to 17:00",
+    // The general contact: no street address and no number. Offices are in en-offices.ts.
+    confirmed: false,
     social: [
       { name: "LinkedIn", href: "" },
       { name: "Facebook", href: "" },
@@ -87,7 +83,7 @@ export const en: SiteContent = {
     onThisPage: "On this page",
     where: "Where we do it",
     others: "Our other businesses",
-    certificates: "Certificates",
+    certificates: "Certifications",
     email: "Or write to",
     gallery: "In pictures",
   },
@@ -121,13 +117,15 @@ export const en: SiteContent = {
   // The assistant's window. {name} is the assistant's name, {page} the page being read.
   chat: {
     ai: "AI assistant", open: "Ask {name}", close: "Close", talk: "Chat", contact: "Contact",
+    hide: "Hide {name}",
+    show: "Show {name}",
     notice: "{name} is an AI assistant, not a person. What you write here is kept for a while so that we can answer you.",
     privacy: "Privacy notice", start: "Start chatting",
     write: "Write your message", send: "Send", thinking: "Looking into it",
     pageGreeting: "You are reading {page}. Ask me about it, or anything else.",
     pageQuestions: ["What does {page} cover?", "How do I buy or distribute?", "I want to supply or partner with you", "Who do I contact about {page}?"],
     leave: "Leave a message", yourName: "Your name", yourEmail: "Your email address", yourMessage: "Your message", sendMessage: "Send message", cancel: "Cancel",
-    whatsappWord: "WhatsApp", email: "Email", address: "Address", hours: "Opening hours",
+    whatsappWord: "WhatsApp", email: "Email", address: "Address", hours: "Opening hours", phone: "Phone", offices: "All our offices",
   },
   header: {
     start: { label: "Home", href: "/" },
@@ -240,6 +238,7 @@ export const en: SiteContent = {
     businessesHeading: "Businesses",
     companyHeading: "Company",
     contactHeading: "Contact",
+    office: "Find your office",
     businesses: [
       { label: "Agro Inputs", href: inputs },
       { label: "Agro Processing", href: processing },
@@ -278,8 +277,6 @@ export const en: SiteContent = {
       { id: "join", title: "Work with us" },
     ],
     opening: {
-      label: "Highlights",
-      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },
       slides: [
         {
           eyebrow: "165+ years of heritage",
@@ -290,7 +287,7 @@ export const en: SiteContent = {
           picture: { src: "/opening/poster-wide.jpg", alt: "A smiling colleague on a production floor", focus: "40% 30%" },
           phone: "/opening/poster-phone.jpg",
           place: "shift",
-          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", light: { wide: "/opening/film-wide.hevc.mp4", phone: "/opening/film-phone.hevc.mp4" }, moving: { avif: "/opening/film-phone.avif", webp: "/opening/film-phone.webp", seconds: "16.3" } },
+          film: { wide: "/opening/film-wide.mp4", phone: "/opening/film-phone.mp4", moving: { avif: "/opening/film-phone.avif", webp: "/opening/film-phone.webp", seconds: "16.3" } },
         },
         {
           eyebrow: "Assembly plant",
@@ -300,7 +297,7 @@ export const en: SiteContent = {
           second: { label: "Contact us", href: "/contact" },
           picture: { src: "/opening/assembly-poster-wide.jpg", alt: "Vehicles on the assembly line at our plant" },
           phone: "/opening/assembly-poster-phone.jpg",
-          film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", light: { wide: "/opening/assembly-wide.hevc.mp4", phone: "/opening/assembly-phone.hevc.mp4" }, moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
+          film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
         },
         {
           eyebrow: "Agro Processing",
@@ -353,6 +350,8 @@ export const en: SiteContent = {
           place: "aside",
         },
       ],
+      label: "Highlights",
+      controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },
     },
     figures: [
       { value: "165+", label: "Years of heritage" },

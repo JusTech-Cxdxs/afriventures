@@ -47,7 +47,12 @@ Keep the `.env` file with the backups, stored securely. The code and the picture
 
 ## The assistant
 
-Add `ENYO_LLM_API_KEY` (a key from the Claude Console, with credit on the account) to the server settings and deploy. `ENYO_LLM_MODEL` and `ENYO_LLM_FAST_MODEL` are optional. Then open **Assistant** in the admin and press **Test connection**. Without a key the assistant works in its basic mode. Set a monthly spending limit on the account as well as the monthly answer limit in the admin.
+The service is chosen by the server settings alone (Vercel: Settings, Environment Variables), then deploy.
+
+- **Groq:** `ENYO_LLM_BASE_URL=https://api.groq.com/openai/v1` and `ENYO_LLM_API_KEY` (a key from the Groq console). The models default to `openai/gpt-oss-120b`, `openai/gpt-oss-20b` and, when one is busy, `qwen/qwen3.8-27b`. The free plan allows each about 100 requests a day and 8,000 units of text a minute; past that the assistant moves to the next model, then to its basic mode.
+- **Claude:** leave `ENYO_LLM_BASE_URL` empty and set `ENYO_LLM_API_KEY` (a key from the Claude Console, with credit on the account).
+
+`ENYO_LLM_MODEL`, `ENYO_LLM_FAST_MODEL` and `ENYO_LLM_FALLBACK_MODELS` change the models. Then open **Assistant** in the admin and press **Test connection**. Teach it answers under **Assistant, Knowledge**. Model services retire models: if the test says a model is unknown, look at the service's present list.
 
 ## Settings for the platform credit
 

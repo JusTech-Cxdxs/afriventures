@@ -20,8 +20,13 @@
 .progress { position: fixed; inset: 0 0 auto; z-index: 60; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: left; }
 .measure { max-width: 46rem; }
 .body { padding-block: clamp(1.75rem, 4vw, 3rem); }
-.byline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; font-size: 0.9rem; color: var(--muted); }
-.main { position: relative; max-width: 58rem; aspect-ratio: 16 / 9; margin-top: 1.25rem; overflow: hidden; border-radius: var(--radius); }
+.byline { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; margin-top: 1rem; font-size: 0.9rem; color: rgb(255 255 255 / 0.75); }
+.top { display: grid; gap: 1.5rem; align-items: center; }
+.top h1 { margin-block: 0.6rem 0.9rem; color: #fff; }
+.top :global(.lead) { max-width: 38rem; color: rgb(255 255 255 / 0.86); }
+.top :global(.eyebrow) { color: #a7e3bc; }
+.main { position: relative; aspect-ratio: 16 / 10; overflow: hidden; border-radius: var(--radius); }
+@media (min-width: 64rem) { .top[data-picture] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; } }
 .main img { object-fit: cover; }
 .story { margin-top: 0.5rem; }
 .story > * { margin-top: 1.25rem; }
@@ -40,6 +45,14 @@
 .gallery button { position: relative; display: block; width: 100%; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 0.8rem; }
 .gallery img { object-fit: cover; transition: scale 0.5s var(--ease); }
 .gallery button:hover img { scale: 1.05; }
+.aside > :first-child { margin-top: 2rem; }
+/* On a wide screen, sharing and the next stories stand beside the text. */
+@media (min-width: 64rem) {
+  .body { display: grid; grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); gap: 4rem; align-items: start; }
+  .aside { position: sticky; top: calc(var(--header) + 1.5rem); }
+  .aside > :first-child { margin-top: 0; }
+  .story > :first-child { margin-top: 0; }
+}
 .share { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 2rem; padding-block: 1rem; border-block: 1px solid var(--rule); }
 .share > span:first-child { margin-right: 0.25rem; font-weight: 600; color: var(--ink); }
 .share a, .share button { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 1px solid var(--rule-strong); border-radius: 50%; color: var(--accent); }
@@ -50,6 +63,6 @@
 .around a:hover { border-color: var(--accent); }
 .around span { display: block; font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
 .around strong { display: block; margin-top: 0.35rem; line-height: 1.35; color: var(--ink); }
-@media (min-width: 40rem) { .around { grid-template-columns: 1fr 1fr; } .around a[rel="next"] { grid-column: 2; text-align: end; } }
+@media (min-width: 40rem) and (max-width: 63.99rem) { .around { grid-template-columns: 1fr 1fr; } .around a[rel="next"] { grid-column: 2; text-align: end; } }
 .related { background: var(--pale); }
 .related h2 { margin-bottom: 1.75rem; }

@@ -18,8 +18,6 @@ export type Picture = {
 export type Film = {
   wide: string;
   phone: string;
-  /** The same film in a smaller format (HEVC), for browsers that can play it */
-  light?: { wide: string; phone: string };
   /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
   moving?: { avif: string; webp: string; seconds: string };
 };
@@ -85,9 +83,13 @@ export type Section = {
   /**
    * split: words beside pictures. wide: pictures across the page. figure: a large number and its proof.
    * journey: numbered steps. cards: a sideways row. duo: two short topics together.
-   * quiet: words alone. brands: the vehicle brands.
+   * quiet: words alone (with items: small cards). rows: items that open one at a time.
+   * brands: the vehicle brands.
    */
-  layout: "split" | "wide" | "figure" | "journey" | "cards" | "duo" | "quiet" | "brands";
+  layout: "split" | "wide" | "figure" | "journey" | "cards" | "duo" | "quiet" | "brands" | "rows";
+  /** Kept in the admin and not shown: words from the old website that the client has not confirmed. */
+  hidden?: boolean;
+  confirmed?: boolean;
   text?: string[];
   list?: { title: string; items: string[] };
   figure?: { value: string; text: string };
@@ -144,16 +146,35 @@ export type Logo = { id?: string; name: string; src: string; href: string; hidde
 /** mark is empty where the body does not let companies use its logo. */
 export type Certification = { id?: string; name: string; note: string; mark: string; href: string; hidden: boolean };
 
+export type OfficeCountry = {
+  code: string;
+  name: string;
+  /** Each of these stays hidden until it is entered */
+  address: string;
+  phone: string;
+  whatsapp: string;
+  /** Empty: the email of the first company listed */
+  email: string;
+  hours: string;
+  /** The client has confirmed these details */
+  confirmed: boolean;
+  /** Enquiries from this country go to this office too, once the site is launched */
+  enquiries: boolean;
+  companies: { name: string; email: string }[];
+};
+
 export type SiteContent = {
   welcome: { show: boolean; seconds: string };
   /** The words of the assistant's window. Its name and greeting are set under Assistant in the admin. */
   chat: {
     ai: string; open: string; close: string; talk: string; contact: string;
+    hide: string;
+    show: string;
     notice: string; privacy: string; start: string;
     write: string; send: string; thinking: string;
     pageGreeting: string; pageQuestions: string[];
     leave: string; yourName: string; yourEmail: string; yourMessage: string; sendMessage: string; cancel: string;
-    whatsappWord: string; email: string; address: string; hours: string;
+    whatsappWord: string; email: string; address: string; hours: string; phone: string; offices: string;
   };
   logos: { partners: Logo[]; certifications: Certification[]; community: Logo[] };
   brands: Brand[];
@@ -166,6 +187,8 @@ export type SiteContent = {
     action: string;
     emailAction: string;
     callAction: string;
+    /** The office shown at the top, the list to change its country, and the link to them all */
+    nearest: { title: string; country: string; all: string };
     picture: Picture;
     teams: { id: string; who: string; text: string }[];
     form: {
@@ -184,6 +207,8 @@ export type SiteContent = {
       company: string;
       country: string;
       otherCountry: string;
+      /** Asked when Other Ventures is chosen */
+      part: string;
       cv: string;
       /** Shown when the website has no database yet */
       offline: string;
@@ -193,6 +218,7 @@ export type SiteContent = {
       send: string;
       sending: string;
       sent: string;
+      reference: string;
       errors: { check: string; cv: string; busy: string; failed: string };
     };
   };
@@ -200,7 +226,7 @@ export type SiteContent = {
   offices: {
     title: string;
     text: string;
-    countries: { code: string; name: string; address: string; phone: string; companies: { name: string; email: string }[] }[];
+    countries: OfficeCountry[];
   };
   /** Openings shown on the Careers page until their closing date. */
   jobs: {
@@ -258,11 +284,8 @@ export type SiteContent = {
     email: string;
     website: string;
     description: string;
-    /** Each of these stays hidden until it is entered */
-    phone: string;
-    whatsapp: string;
-    address: string;
-    hours: string;
+    /** The general contact's email has been confirmed by the client */
+    confirmed: boolean;
     social: { name: "LinkedIn" | "Facebook" | "Instagram" | "X" | "YouTube"; href: string }[];
   };
   film: { url: string; title: string; length: string; playLabel: string; closeLabel: string; poster: Picture };
@@ -288,6 +311,7 @@ export type SiteContent = {
     businessesHeading: string;
     companyHeading: string;
     contactHeading: string;
+    office: string;
     businesses: Link[];
     company: Link[];
     legal: Link[];

@@ -74,10 +74,16 @@
 .tabs b { min-width: 1.5rem; padding: 0 0.35rem; border-radius: 1rem; background: rgb(255 255 255 / 0.12); font-size: 0.8rem; text-align: center; }
 
 /* Every card is the same size. */
-.cards { --edge: max(var(--gutter), calc((100vw - var(--measure)) / 2)); display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.6rem var(--edge) 0.5rem; scroll-padding-inline: var(--edge); scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
+.cards { display: flex; gap: 0.75rem; overflow-x: auto; padding: 0.6rem max(var(--gutter), calc((100% - var(--measure)) / 2)) 0.5rem; scroll-padding-inline: max(var(--gutter), calc((100% - var(--measure)) / 2)); scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none; }
 .cards::-webkit-scrollbar { display: none; }
 .cards > li { display: flex; flex: 0 0 min(18rem, 78vw); flex-direction: column; height: 16rem; padding: 1.1rem 1.2rem 0.6rem; border: 1px solid rgb(255 255 255 / 0.1); border-top: 3px solid var(--group); border-radius: var(--radius); background: #0f2217; scroll-snap-align: start; transition: translate 0.35s var(--ease), border-color 0.3s, background-color 0.3s, box-shadow 0.35s; }
 .cards > li:hover { background: #142d1e; }
+/* On a desktop four cards fill the page; up to four stand as an even grid. */
+@media (min-width: 64rem) {
+  .cards > li { flex-basis: calc((100% - 2.25rem) / 4); }
+  .cards[data-few] { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); overflow: visible; }
+  .cards[data-few] > li[data-copy] { display: none; }
+}
 .cards > li[data-chosen] { translate: 0 -0.4rem; border-color: var(--group); background: #142d1e; box-shadow: 0 0.9rem 2rem rgb(0 0 0 / 0.35); }
 .choose { display: grid; grid-template-columns: 2.75rem 1fr; column-gap: 0.75rem; align-items: center; text-align: left; }
 .outline { grid-row: span 2; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 0.6rem; background: color-mix(in srgb, var(--group) 16%, transparent); }

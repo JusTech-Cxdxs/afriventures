@@ -14,7 +14,7 @@ export const legalPages: LegalPage[] = [
       {
         title: "What this website collects",
         text: [
-          "This website runs no advertising or tracking tools and has no sign-up for visitors.",
+          "This website runs no advertising or tracking tools and has no sign-up for visitors. To show the office nearest to you, the country of your connection is read when you open the contact page or the assistant. Nothing else about your connection is kept.",
           "As with any website, the servers that deliver it record technical details of each request, such as the address of your connection, the page asked for and the time. These records are used to keep the site running and secure.",
         ],
       },

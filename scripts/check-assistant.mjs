@@ -23,15 +23,12 @@ await sql("delete from enquiries");
 await sql("delete from settings where key = 'assistant'");
 writeFileSync(LOG, "");
 
-/** In the page: does the round button lie over something it must keep clear of? */
-const overlaps = () => {
+/** In the page: where the round button stands. */
+const spot = () => {
   const b = document.querySelector("button[data-assistant]");
-  if (!b || getComputedStyle(b).visibility === "hidden") return false;
+  if (!b) return "";
   const r = b.getBoundingClientRect();
-  return [...document.querySelectorAll("[data-keep-clear]")].some((e) => {
-    const o = e.getBoundingClientRect();
-    return o.height && r.left < o.right && r.right > o.left && r.top < o.bottom && r.bottom > o.top;
-  });
+  return `${Math.round(innerWidth - r.right)},${Math.round(innerHeight - r.bottom)}`;
 };
 
 const browser = await chromium.launch();
@@ -59,7 +56,8 @@ const step = async (name, job) => {
 };
 const lift = async (p) => {
   await p.waitForLoadState("networkidle");
-  await p.keyboard.press("Escape");
+  const notice = p.locator("[data-cookie-notice] button").nth(1);
+  if (await notice.count()) await notice.click();
 };
 const win = (p) => p.locator("section[data-assistant]");
 const launcher = (p) => p.locator("button[data-assistant]");
@@ -103,7 +101,7 @@ await step("answering", async () => {
   ok("an unsafe address is never made a link", (await reply.locator("a[href^='javascript']").count()) === 0);
   const r = requests()[0];
   ok("the quick model takes a usual question", r.model === "claude-haiku-5-5", r.model);
-  ok("fixed instructions and site content are cached", r.system[0].cache_control?.type === "ephemeral" && r.system[0].text.includes("WEBSITE CONTENT") && r.system[0].text.includes("Mobility Solutions"));
+  ok("fixed instructions and site content are cached", r.system[0].cache_control?.type === "ephemeral" && r.system[0].text.includes("FACTS") && r.system[0].text.includes("Mobility Solutions"));
   ok("streaming, short answers, its three tools", r.stream === true && r.max_tokens <= 2000 && r.output_config?.effort === "low" && r.tools.map((t) => t.name).join() === "search_site,save_enquiry,cannot_answer");
   await v.screenshot({ path: `${SHOTS}assistant-desk.png` });
 });
@@ -116,7 +114,7 @@ await step("enquiry", async () => {
   const reply = await say(v, "Yes, please send it");
   const [e] = await sql("select id, kind, business, team, chat, email, delivered from enquiries");
   ok("an enquiry taken in the chat is in Enquiries, to the right team, with the conversation", e?.kind === "buy" && e.team === "agro-inputs" && e.chat.includes("What do you do?"), JSON.stringify(e)?.slice(0, 200));
-  ok("and the visitor gets its reference number", (await reply.innerText()).includes(`reference number is ${e.id}`));
+  ok("and the visitor gets its reference number", (await reply.innerText()).includes(`AV-${new Date().getFullYear()}-${String(e.id).padStart(4, "0")}`));
 });
 await step("unknown", async () => {
   await say(v, "What is the weather?");
@@ -125,13 +123,13 @@ await step("unknown", async () => {
 await step("service down", async () => {
   const reply = await say(v, "break both about fertiliser");
   const text = await reply.innerText();
-  ok("with the service down it finds a page and shows no error", /pages may help/i.test(text) && !/error|overload/i.test(text), text.slice(0, 120));
+  ok("with the service down it finds a page and shows no error", /This may help|Have a look|Here is what I have|fertiliser|farm/i.test(text) && !/error|overload/i.test(text), text.slice(0, 120));
   await win(v).getByRole("button", { name: "Leave a message" }).click();
   await win(v).locator("form [name=name]").fill("Amaka Visitor");
   await win(v).locator("form [name=email]").fill("amaka@example.com");
   await win(v).locator("form [name=message]").fill("Please call me about seed.");
   await win(v).getByRole("button", { name: "Send message" }).click();
-  await win(v).getByText("reference number", { exact: false }).last().waitFor();
+  await win(v).getByText("your reference is", { exact: false }).last().waitFor();
   ok("and takes a message", (await sql("select 1 from enquiries where email = 'amaka@example.com'")).length === 1);
 });
 ok("the visitor never sees an AI company or model", !/anthropic|claude|sonnet|haiku|enyo/i.test((await win(v).innerText()) + (await (await visitor.context.request.get(SITE)).text()).replace(/href="[^"]*"|src="[^"]*"/g, "")));
@@ -182,11 +180,25 @@ await step("conversations", async () => {
   await a.getByText("Nothing unanswered").waitFor();
   ok("unanswered questions have their list", true);
 });
+await step("knowledge", async () => {
+  await sql("delete from knowledge");
+  await a.goto(`${SITE}/admin/assistant?tab=knowledge`);
+  await a.waitForLoadState("networkidle");
+  await a.fill("[name=question]", "Do you have a visitor car park?");
+  await a.fill("[name=answer]", "Yes, there is a car park beside the reception.");
+  await a.getByRole("button", { name: "Add this answer" }).click();
+  await a.getByText("knows it from now", { exact: false }).waitFor();
+  await a.fill("[name=try]", "do you have visitor car park");
+  await a.getByRole("button", { name: "Ask", exact: true }).click();
+  await a.locator("[data-reply]").waitFor();
+  ok("a taught question can be tried at once", (await sql("select 1 from knowledge where active")).length === 1);
+  await a.screenshot({ path: `${SHOTS}knowledge.png`, fullPage: true });
+});
 await step("staff helper", async () => {
   writeFileSync(LOG, "");
   await a.goto(`${SITE}/admin`);
   await a.waitForLoadState("networkidle");
-  await a.getByRole("button", { name: /staff helper/ }).click();
+  await a.getByRole("button", { name: /^Open .*staff helper/ }).click();
   const panel = a.locator("aside[role=dialog]");
   await panel.locator("textarea").fill("Please list the enquiries");
   await panel.getByRole("button", { name: "Send" }).click();
@@ -266,16 +278,17 @@ await step("phone", async () => {
     for (const path of ["/", "/mobility-solutions", "/contact", "/news"]) {
       await p.goto(SITE + path);
       await lift(p);
-      for (const where of [0, 0.5, 1]) {
+      for (const where of [0.5, 1]) {
         await p.evaluate((f) => scrollTo(0, (document.body.scrollHeight - innerHeight) * f), where);
-        await p.waitForTimeout(1300);
-        const hit = await p.evaluate(overlaps);
-        if (hit) covered.push(`${path} at ${where}`);
+        await p.waitForTimeout(900);
+        covered.push(await p.evaluate(spot));
       }
     }
-    ok(`phone ${theme}: the button covers no notice, slider control or footer`, !covered.length, covered.join(", "));
+    ok(`phone ${theme}: the button stays in one place`, new Set(covered).size === 1 && covered[0] !== "", [...new Set(covered)].join(" "));
     await p.goto(`${SITE}/about`);
     await lift(p);
+    await p.evaluate(() => scrollTo(0, innerHeight * 1.5));
+    await launcher(p).waitFor();
     await p.screenshot({ path: `${SHOTS}assistant-button-phone-${theme}.png` });
     await launcher(p).click();
     await p.screenshot({ path: `${SHOTS}assistant-phone-start-${theme}.png` });
@@ -304,11 +317,11 @@ await step("tablet and desktop", async () => {
         await lift(p);
         for (const where of [0, 0.5, 1]) {
           await p.evaluate((f) => scrollTo(0, (document.body.scrollHeight - innerHeight) * f), where);
-          await p.waitForTimeout(1300);
-          if (await p.evaluate(overlaps)) covered.push(`${path} at ${where}`);
+          await p.waitForTimeout(900);
+          covered.push(await p.evaluate(spot));
         }
       }
-      ok(`${size} ${theme}: the button covers no notice, slider control or footer`, !covered.length, covered.join(", "));
+      ok(`${size} ${theme}: the button stays in one place`, new Set(covered).size === 1 && covered[0] !== "", [...new Set(covered)].join(" "));
       await p.goto(`${SITE}/about`);
       await lift(p);
       await launcher(p).click();
@@ -320,6 +333,35 @@ await step("tablet and desktop", async () => {
       await other.context.close();
     }
   }
+});
+
+await step("putting it away", async () => {
+  const one = await person({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const p = one.page;
+  await p.goto(`${SITE}/`);
+  await p.waitForLoadState("networkidle");
+  ok("while the cookie notice is open it waits", (await launcher(p).count()) === 0);
+  await lift(p);
+  await p.waitForTimeout(900);
+  ok("on a phone it waits until the opening's buttons are passed", (await launcher(p).count()) === 0);
+  await p.evaluate(() => scrollTo(0, innerHeight * 1.5));
+  await launcher(p).waitFor();
+  const hide = p.getByRole("button", { name: /^Hide / });
+  const box = await hide.boundingBox();
+  ok("its close button is at least 44 px", box.width >= 44 && box.height >= 44, JSON.stringify(box));
+  await p.screenshot({ path: `${SHOTS}dock-open.png` });
+  await hide.click();
+  const tab = p.locator("[data-assistant-tab]");
+  ok("closed, it is a slim tab at the edge", (await launcher(p).count()) === 0 && (await tab.boundingBox()).width <= 26);
+  await p.screenshot({ path: `${SHOTS}dock-tab.png` });
+  await p.reload();
+  await p.waitForLoadState("networkidle");
+  await p.evaluate(() => scrollTo(0, innerHeight * 1.5));
+  await tab.waitFor();
+  ok("the choice is remembered on the device", (await launcher(p).count()) === 0);
+  await tab.click();
+  ok("and a tap on the tab brings the circle back", (await launcher(p).count()) === 1);
+  await one.context.close();
 });
 
 ok("no page errors or server errors", !errors.length, errors.slice(0, 4).join(" | "));

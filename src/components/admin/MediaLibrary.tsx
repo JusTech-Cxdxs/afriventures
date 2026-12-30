@@ -90,7 +90,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
         {shown.map((f) => (
           <li key={f.src}>
             <button type="button" className="tile" data-src={f.src} onClick={() => { setChosen(f.src); setResult(null); dialog.current!.showModal(); }}>
-              {f.film ? <video src={f.src} muted preload="metadata" /> : <img src={f.src} alt={f.alt} loading="lazy" />}
+              {f.film ? <video src={`${f.src}#t=1.5`} muted playsInline preload="metadata" /> : <img src={f.src} alt={f.alt} loading="lazy" />}
               <span>{f.name}</span>
               <span className="muted">{f.where.length ? `Used in ${f.where.length}` : "Not used"}{f.size ? ` · ${size(f.size)}` : ""}</span>
             </button>
@@ -106,7 +106,7 @@ export function MediaLibrary({ files }: { files: File_[] }) {
               <button type="button" className="button quiet" onClick={() => dialog.current!.close()}>Close</button>
             </div>
             <div className="media">
-              {file.film ? <video src={file.src} controls preload="metadata" /> : <img src={file.src} alt={file.alt} />}
+              {file.film ? <video src={`${file.src}#t=1.5`} controls preload="metadata" /> : <img src={file.src} alt={file.alt} />}
             </div>
             {result?.error ? <p className="note bad" role="alert">{result.error}</p> : null}
             {file.uploaded ? (

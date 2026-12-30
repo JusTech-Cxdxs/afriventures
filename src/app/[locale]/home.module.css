@@ -27,10 +27,8 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
 .arrow { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-top: 0.75rem; border: 1px solid rgb(255 255 255 / 0.4); border-radius: 50%; color: #fff; transition: background-color 0.3s, color 0.3s; }
 .card:hover .arrow { background: #fff; color: #0b2a1c; }
 
-.trio > li { width: min(80vw, 22rem); }
-.companies > li { display: flex; width: min(78vw, 22rem); }
 /* Company signs are shown whole: the words sit under the picture, never on it. */
-.companies .card { flex: 1; flex-direction: column; align-items: stretch; aspect-ratio: auto; background: #0b1c12; }
+.companies .card { flex-direction: column; align-items: stretch; aspect-ratio: auto; background: #0b1c12; }
 .companies .card::after { display: none; }
 .photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
 .companies .cardTitle { font-size: 1.35rem; }
@@ -75,7 +73,6 @@ a.card:hover, div.card:hover { translate: 0 -0.4rem; }
   .pillars { grid-template-columns: repeat(3, 1fr); }
 }
 @media (min-width: 64rem) {
-  .trio > li { width: calc((min(100vw - 2 * var(--gutter), var(--measure)) - 2.5rem) / 3); }
   .join { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 4rem; align-items: center; }
   .careers { min-height: 36rem; }
 }

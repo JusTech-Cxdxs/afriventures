@@ -20,11 +20,10 @@ type Props = {
   onRefused: () => void;
 };
 
-/** A slide's silent film, over its still picture: the lighter file first, played once each time. */
+/** A slide's silent film, over its still picture, played once each time. H.264: one file that every browser plays. */
 export function SlideFilm({ film, upright, active, load, away, stoodIn, onPlaying, onEnded, onRefused }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [running, setRunning] = useState(false);
-  const light = upright ? film.light?.phone : film.light?.wide;
   const usual = upright ? film.phone : film.wide;
 
   const play = () => {
@@ -101,7 +100,6 @@ export function SlideFilm({ film, upright, active, load, away, stoodIn, onPlayin
     >
       {load ? (
         <>
-          {light ? <source src={light} type='video/mp4; codecs="hvc1"' /> : null}
           <source src={usual} type="video/mp4" />
         </>
       ) : null}

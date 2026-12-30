@@ -4,7 +4,6 @@ import { hasDatabase, query } from "./db";
 
 export type MailSettings = { host: string; port: number; secure: boolean; user: string; password: string; from: string };
 export type Contacts = { fallback: string; test: string; launched: boolean; teams: Record<string, { email: string; phone: string; address: string }> };
-export type Reply = { subject: string; text: string };
 
 export async function readSetting<T>(key: string): Promise<T | null> {
   const [row] = await query<{ value: T }>("select value from settings where key = $1", [key]);
@@ -51,18 +50,6 @@ export async function publicContacts(): Promise<Record<string, { phone: string; 
 /** The addresses typed for a team, one or several. */
 export const addresses = (text: string) => text.split(/[,;\s]+/).filter(Boolean);
 export const isEmail = (s: string) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s);
-
-const TEMPLATES: Record<"reply" | "notice", Reply> = {
-  reply: {
-    subject: "We have your message",
-    text: "Dear {name},\n\nThank you for writing to Afri Ventures. Your message has reached our {team} team, and we will answer you by email.\n\nYour reference: {number}\n\nAfri Ventures\nTouching Lives Across Africa",
-  },
-  notice: { subject: "Website enquiry {number}: {team}", text: "{details}\n\n{message}\n\nOpen it: {link}" },
-};
-
-export async function template(name: keyof typeof TEMPLATES): Promise<Reply> {
-  return (await readSetting<Reply>(name)) ?? TEMPLATES[name];
-}
 
 /** How long CVs are kept, in months. */
 export async function cvMonths(): Promise<number> {

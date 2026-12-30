@@ -70,7 +70,8 @@ body.admin { --font-text: "Archivo Variable"; --font-display: "Archivo Variable"
 
 /* One table for every list: even columns on wide screens, a card for each row on phones. */
 .admin table { display: table; width: 100%; table-layout: fixed; border-collapse: collapse; background: var(--card); }
-.admin th, .admin td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; overflow-wrap: anywhere; font-weight: 400; }
+.admin th, .admin td { padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; overflow-wrap: break-word; font-weight: 400; }
+.admin td .tag { white-space: normal; }
 .admin thead th { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .admin tbody th { font-weight: 600; }
 .admin tbody tr:hover { background: var(--pale); }
@@ -150,8 +151,18 @@ a.stat:hover { border-color: var(--accent); }
 .news-editor > div:not(.savebar) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
 .admin input.title { font-size: 1.5rem; font-weight: 700; min-height: 3.25rem; }
 .add { display: flex; flex-wrap: wrap; gap: 0.4rem; }
-.mail-preview { width: 100%; height: 26rem; border: 1px solid var(--rule); border-radius: 0.6rem; background: #fff; }
 
 /* A row that is only moved and hidden. */
 body.admin .entry.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.6rem 0.9rem; border: 1px solid var(--rule); border-radius: 0.6rem; }
 body.admin .entry.row .actions { margin: 0; }
+
+/* Plain choices in a row that wraps. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.admin .chips a { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0.3rem 0.9rem; border: 1px solid var(--rule); border-radius: 3rem; background: var(--card); color: var(--ink); font-weight: 600; font-size: 0.875rem; text-decoration: none; }
+.admin .chips a[aria-current] { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+.nowrap { white-space: nowrap; }
+
+/* Logos are always shown whole, on white. */
+.admin img[src*="/logos/"] { object-fit: contain; background: #fff; padding: 0.25rem; }
+/* The last card of an odd number fills its row on a phone. */
+@media (max-width: 39.99rem) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } .stats > :last-child:nth-child(odd) { grid-column: 1 / -1; } }

@@ -2,9 +2,11 @@
 import { query } from "@/server/db";
 import { allow, visitor } from "@/server/limit";
 import { checkCv, receive } from "@/server/enquiries";
-import { BUSINESSES, KINDS, teamFor } from "@/lib/kinds";
+import { BUSINESSES, KINDS, PARTS, teamFor } from "@/lib/kinds";
+import { reference } from "@/lib/reference";
+import { ELSEWHERE } from "@/lib/office";
 
-export type Sent = { ok?: true; error?: "check" | "cv" | "busy" | "failed" } | null;
+export type Sent = { ok?: true; reference?: string; error?: "check" | "cv" | "busy" | "failed" } | null;
 
 
 export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
@@ -15,7 +17,8 @@ export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
   const kind = KINDS.find((k) => k === field("kind", 20));
   const business = BUSINESSES.find((b) => b === field("business", 40)) ?? "";
   if (!kind) return { error: "check" };
-  const e = { team: teamFor(kind, business), kind, business, position: kind === "cv" ? field("position", 160) : "", name: field("name", 120).replace(/[\r\n]+/g, " "), email: field("email", 200), phone: field("phone", 40), company: field("company", 160), country: field("country", 60), message: field("message", 4000) };
+  const part = business === "other-ventures" ? (PARTS.find((x) => x === field("part", 40)) ?? "") : "";
+  const e = { team: teamFor(kind, business), kind, business, part, position: kind === "cv" ? field("position", 160) : "", name: field("name", 120).replace(/[\r\n]+/g, " "), email: field("email", 200), phone: field("phone", 40), company: field("company", 160), country: field("country", 60) === ELSEWHERE ? "Another country" : field("country", 60), message: field("message", 4000) };
   if (!e.name || !/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(e.email) || e.message.length < 10) return { error: "check" };
   if ((kind === "partnership" && (!e.company || !e.country)) || (kind === "cv" && !e.position)) return { error: "check" };
   try {
@@ -37,8 +40,7 @@ export async function sendEnquiry(_: Sent, data: FormData): Promise<Sent> {
       if (!checkCv(name, sent.bytes)) return { error: "cv" };
       cv = { name, bytes: sent.bytes };
     }
-    await receive(e, cv);
-    return { ok: true };
+    return { ok: true, reference: reference(await receive(e, cv)) };
   } catch (error) {
     console.error("An enquiry could not be saved:", (error as Error).message);
     return { error: "failed" };

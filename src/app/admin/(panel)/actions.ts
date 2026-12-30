@@ -2,7 +2,6 @@
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import type { Result } from "@/components/admin/ActionForm";
-import { letter } from "@/lib/letter";
 import { ROLES, type Role } from "@/lib/roles";
 import { siteUrl } from "@/lib/site-url";
 import { seen } from "@/server/access";
@@ -10,6 +9,11 @@ import { log, requireUser, signIn, signOut } from "@/server/auth";
 import { query } from "@/server/db";
 import { STAGES, STATUSES } from "@/server/inbox";
 import { explain, type Message, send } from "@/server/mail";
+import { EMAILS, LOGOS, stripsFor, type Words } from "@/lib/email";
+import { sample } from "@/lib/email-sample";
+import { BUSINESS_NAMES } from "@/server/inbox";
+import { reference } from "@/lib/reference";
+import { emailSettings, letter, site } from "@/server/emails";
 import { fingerprint, hashPassword, newToken, samePassword, seal, unseal } from "@/server/secret";
 import { addresses, isEmail, type MailSettings, readSetting, teams, writeSetting } from "@/server/settings";
 import { fits, newSecret } from "@/server/totp";
@@ -54,11 +58,21 @@ export async function replyEnquiry(_: Result, data: FormData): Promise<Result> {
   const answer = field(data, "reply").slice(0, 8000);
   const subject = field(data, "subject").replace(/[\r\n]+/g, " ").slice(0, 200);
   const own = seen(user, 2);
-  const [found] = await query<{ email: string }>(`select email from enquiries where id = $1 and ${own.sql}`, [id, ...own.values]);
+  const [found] = await query<{ email: string; name: string; message: string; business: string; part: string; country: string; created_at: Date }>(`select email, name, message, business, part, country, created_at from enquiries where id = $1 and ${own.sql}`, [id, ...own.values]);
   if (!found) return { error: "This enquiry belongs to another team." };
   if (!answer || !subject) return { error: "Write a subject and a message first." };
   try {
-    await send({ to: found.email, replyTo: user.email, subject, text: answer, html: letter(answer, siteUrl()) }, id);
+    const ref = reference(id, found.created_at);
+    const mail = await letter("reply", {
+      values: { name: found.name, reference: ref },
+      side: BUSINESS_NAMES[found.business] ?? "",
+      business: found.business,
+      part: found.part,
+      country: found.country,
+      body: answer,
+      quote: `You wrote: ${found.message.slice(0, 1500)}`,
+    });
+    await send({ to: found.email, replyTo: user.email, ...mail, subject }, id);
   } catch (error) {
     revalidatePath(`/admin/enquiries/${id}`);
     return { error: `The reply was not sent: ${explain(error)}` };
@@ -154,7 +168,7 @@ export async function testMail(_: Result, data: FormData): Promise<Result> {
   const to = field(data, "to") || user.email;
   if (!isEmail(to)) return { error: "That is not an email address." };
   try {
-    await send({ to, subject: "Test email from your website", text: "The mail settings work.", html: letter("The mail settings work.", siteUrl()) });
+    await send({ to, ...(await letter("test", { values: {}, side: "Staff", tone: "notice", link: site() })) });
   } catch (error) {
     revalidatePath("/admin/email");
     return { error: `Not sent. ${explain(error)}` };
@@ -179,16 +193,37 @@ export async function resendMail(_: Result, data: FormData): Promise<Result> {
   return { ok: "Sent." };
 }
 
+const kindOf = (data: FormData) => EMAILS.find((e) => e.kind === field(data, "kind"));
+
 export async function saveTemplate(_: Result, data: FormData): Promise<Result> {
   const user = await requireUser("email");
-  const name = field(data, "name") === "notice" ? "notice" : "reply";
-  const subject = field(data, "subject").slice(0, 200);
-  const text = String(data.get("text") ?? "").slice(0, 5000).trim();
-  if (!subject || !text) return { error: "A subject and a message are needed." };
-  await writeSetting(name, { subject, text });
-  await log(user, `Changed the ${name === "reply" ? "visitor's automatic answer" : "team's notice"}`);
+  const email = kindOf(data);
+  if (!email) return { error: "That email is not known." };
+  const saved = await emailSettings();
+  const words = Object.fromEntries((["subject", "label", "heading", "text", "button", "note"] as const).map((k) => [k, String(data.get(k) ?? "").slice(0, k === "text" || k === "note" ? 3000 : 200).trim()])) as Words;
+  if (!words.subject || !words.heading) return { error: "A subject and a heading are needed." };
+  const strips = { ...saved.strips };
+  for (const s of stripsFor(email.kind))
+    strips[s.id] = { title: field(data, `title:${s.id}`).slice(0, 80) || s.strip.title, text: field(data, `words:${s.id}`).slice(0, 200) || s.strip.text, logos: data.getAll(`logo:${s.id}`).map(String).filter((id) => s.allowed.includes(id)) };
+  await writeSetting("emails", { words: { ...saved.words, [email.kind]: words }, strips });
+  await log(user, `Changed the email: ${email.title}`);
   revalidatePath("/admin/email");
   return { ok: "Saved." };
+}
+
+/** The email as it now stands, with made-up details, to the person asking. */
+export async function sendSample(_: Result, data: FormData): Promise<Result> {
+  const user = await requireUser("email");
+  const email = kindOf(data);
+  if (!email) return { error: "That email is not known." };
+  try {
+    await send({ to: user.email, ...(await letter(email.kind, sample(email.kind, site()))) });
+  } catch (error) {
+    revalidatePath("/admin/email");
+    return { error: `Not sent. ${explain(error)}` };
+  }
+  revalidatePath("/admin/email");
+  return { ok: `Sent to ${user.email}. Check the inbox.` };
 }
 
 /* People */
@@ -201,9 +236,10 @@ async function invite(id: number, email: string, name: string) {
   await query("delete from resets where user_id = $1", [id]);
   await query("insert into resets (token, user_id, expires_at) values ($1, $2, now() + interval '3 days')", [fingerprint(token), id]);
   const link = `${siteUrl()}/admin/reset?key=${token}`;
-  const text = `Hello ${name},\n\nAn account has been made for you to look after the Afri Ventures website. Choose your password within three days:\n\n${link}`;
+  const [person] = await query<{ role: Role; team: string }>("select role, team from users where id = $1", [id]);
+  const team = (await teams()).find((t) => t.id === person.team)?.who ?? "";
   try {
-    await send({ to: email, subject: "Your invitation to the website admin", text, html: letter(text, siteUrl()) }, undefined, true);
+    await send({ to: email, ...(await letter("invite", { values: { name }, side: "Staff", tone: "notice", details: [["Role", ROLES[person.role] ?? person.role], ["Team", team]], link })) }, undefined, true);
     return { ok: `Invitation sent to ${email}.` };
   } catch (error) {
     return { ok: `The account is made, but the invitation could not be sent (${explain(error)}) Give this person the link yourself: ${link}` };

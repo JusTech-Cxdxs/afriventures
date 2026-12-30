@@ -30,8 +30,22 @@ export const companyPages: ContentPage[] = [
         text: [
           "Afri Ventures is a wholly owned subsidiary of the Kewalram Chanrai Group, a global conglomerate.",
           "The group's businesses include Afri Ventures, Kewalram Indonesia and Easyaccess Financial Services.",
+          "Our regional headquarters is in Dubai, with sales offices in Mumbai, Dubai, Singapore, Ho Chi Minh City and Qingdao.",
         ],
         pictures: [p.boardroom, p.reception],
+      },
+      {
+        id: "values",
+        layout: "quiet",
+        title: "Our vision and values",
+        text: ["Our vision: to build sustainable, growth-oriented businesses in various sectors, and create value for all stakeholders."],
+        items: [
+          { id: "fairness", title: "Fairness", text: "To all stakeholders." },
+          { id: "integrity", title: "Honesty and integrity", text: "In business." },
+          { id: "quality", title: "Quality", text: "For the customer." },
+          { id: "community", title: "Better lives", text: "For the communities we serve." },
+          { id: "workplace", title: "Team spirit", text: "A stimulating workplace." },
+        ],
       },
       {
         id: "what-we-do",
@@ -51,6 +65,15 @@ export const companyPages: ContentPage[] = [
           { id: "sunseed", title: "Sunseed", text: "Soya and vegetable oil.", pictures: [p.sunseed] },
           { id: "springfield", title: "Springfield Agro", text: "Crop protection.", pictures: [p.springfield] },
           { id: "insurance", title: "Afri Ventures Insurance", text: "Captive insurance in the Isle of Man.", pictures: [p.insurance] },
+        ],
+      },
+      // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
+      {
+        id: "to-confirm", hidden: true, confirmed: false,
+        layout: "rows",
+        title: "Also in Benin and Ethiopia",
+        items: [
+          { id: "benin-ethiopia", title: "Republic of Benin and Ethiopia", text: "On the old website's list of countries, not in the corporate video." },
         ],
       },
       {
@@ -93,6 +116,34 @@ export const companyPages: ContentPage[] = [
           { id: "hospital", title: "G. D. Chanrai Memorial Hospital", text: "Yola.", pictures: [p.hospital] },
           { id: "centres", title: "Primary healthcare centres", text: "Care close to home.", pictures: [p.healthCentre] },
           { id: "medicines", title: "Affordable medicines", text: "Specialised therapeutic segments, for Nigeria.", pictures: [p.pharmacyCounter] },
+        ],
+      },
+      {
+        id: "health-work",
+        layout: "rows",
+        title: "Our hospitals and health work",
+        items: [
+          { id: "yola", title: "G. D. Chanrai Memorial Hospital, Yola, Adamawa State", text: "Opened on 7 December 2009. Free primary care for Ngurore and nearby villages, women and children first. 18 medical posts with trained nurses, home visits to pregnant women, an ambulance for remote areas and about 1,000 healthy births a year." },
+          { id: "zaria", title: "G. K. Chanrai Memorial Hospital, Zaria, Kaduna State", text: "Opened in 2014. Care before and after birth, 15 beds, surgery and consultation rooms, treated mosquito nets and cataract camps. It serves Dakace and nearby villages." },
+          { id: "eye-care", title: "Eye care", text: "We support the Tulsi Chanrai Foundation's eye hospital in Abuja and the Indo Nigerian Eye-Care Foundation in Lagos: free surgery, about 1,400 operations at each camp." },
+          { id: "family-care", title: "Family Care primary health centre, near Lagos", text: "We gave a new wing, water treatment and vehicles." },
+          { id: "blood-donation", title: "Blood donation", text: "With the Rotary Club, Lagos, and the Nigerian Red Cross. The group was the first to hold corporate blood donation camps in Nigeria." },
+          { id: "malaria", title: "Malaria", text: "Treated mosquito nets, given out with the Rollback Malaria programme." },
+        ],
+      },
+      {
+        id: "education",
+        layout: "quiet",
+        title: "Education",
+        text: ["At Dakace village school we provided a science laboratory, a computer laboratory, a library and classroom furniture."],
+      },
+      // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
+      {
+        id: "to-confirm", hidden: true, confirmed: false,
+        layout: "rows",
+        title: "Eye hospitals",
+        items: [
+          { id: "eye-hospitals", title: "Eye hospitals in Abuja and Lagos", text: "The old website says they are being built. To ask: are they finished?" },
         ],
       },
       {
@@ -183,6 +234,7 @@ export const contactPage: SiteContent["contactPage"] = {
   intro: "Choose what you need, so your message reaches the right team.",
   emailAction: "Email us",
   callAction: "Call us",
+  nearest: { title: "Your nearest office", country: "Country", all: "All our companies by country" },
   action: "Email this team",
   picture: p.reception,
   form: {
@@ -201,6 +253,7 @@ export const contactPage: SiteContent["contactPage"] = {
     country: "Country (optional)",
     countryRequired: "Country",
     otherCountry: "Another country",
+    part: "Which part of Other Ventures?",
     cv: "Your CV (PDF or Word, up to 5 MB)",
     offline: "The form is not switched on yet. Please email us and say which team your message is for:",
     message: "Your message",
@@ -209,6 +262,7 @@ export const contactPage: SiteContent["contactPage"] = {
     send: "Send message",
     sending: "Sending…",
     sent: "Thank you. Your message has reached us, and we will answer you by email.",
+      reference: "Your reference is {reference}.",
     errors: {
       cv: "The CV must be a PDF or Word file of 5 MB or less.",
       check: "Please check the fields: what it is about, your name, an email address and a message of at least ten characters.",

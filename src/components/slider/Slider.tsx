@@ -12,7 +12,7 @@ type Props = {
   /** Photographs, one per slide. Leave out to slide any other content (cards). */
   slides?: Picture[];
   children?: ReactNode;
-  variant?: "hero" | "block" | "card" | "cards" | "wide";
+  variant?: "hero" | "block" | "card" | "wide";
   /** Moves by itself. Only one such slider may be on a screen. */
   auto?: boolean;
   /** The first picture is the largest thing on the page: fetch it at once */
@@ -133,7 +133,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
       </div>
 
       {multiple ? (
-        <div data-keep-clear className={styles.controls}>
+        <div className={styles.controls}>
           <div className={styles.dots} data-moving={moving || undefined}>
             {Array.from({ length: count }, (_, i) => (
               <button key={i} type="button" aria-label={name(i)} aria-current={i === index || undefined} onClick={() => show(i)}>

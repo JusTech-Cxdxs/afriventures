@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ActionForm } from "@/components/admin/ActionForm";
+import { fill } from "@/lib/email";
+import { reference } from "@/lib/reference";
 import { seen } from "@/server/access";
 import { requireUser } from "@/server/auth";
 import { query } from "@/server/db";
+import { wordsFor } from "@/server/emails";
 import { BUSINESS_NAMES, KIND_NAMES, people, type Row, STAGES, STATUSES } from "@/server/inbox";
 import { teams } from "@/server/settings";
 import { deleteEnquiry, replyEnquiry, updateEnquiry } from "../../actions";
@@ -35,7 +38,7 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
     ["Country", e.country],
     ["Position", e.position],
     ["Received", when(e.created_at)],
-    ["Reference", e.id],
+    ["Reference", reference(e.id, e.created_at)],
   ];
   return (
     <>
@@ -107,7 +110,7 @@ export default async function Enquiry({ params }: { params: Promise<{ id: string
       <ActionForm action={replyEnquiry} submit="Send reply" guard>
         <input type="hidden" name="id" value={id} />
         <h2>Reply to {e.name}</h2>
-        <label>Subject<input name="subject" defaultValue={`Your message to Afri Ventures (${id})`} maxLength={200} required /></label>
+        <label>Subject<input name="subject" defaultValue={fill((await wordsFor("reply")).subject, { reference: reference(e.id, e.created_at) })} maxLength={200} required /></label>
         <label>Message<textarea key={history.length} name="reply" maxLength={8000} rows={7} required /></label>
         <p className="muted">Sent from the website’s mail server. Their answer comes to {user.email}.</p>
       </ActionForm>

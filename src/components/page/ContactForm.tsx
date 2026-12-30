@@ -5,19 +5,33 @@ import type { SiteContent } from "@/content/types";
 import { sendEnquiry } from "./send-enquiry";
 import { CV_DIRECT, CV_MOST, CV_PIECE } from "@/lib/cv";
 import { fromTeam, type Kind, KINDS } from "@/lib/kinds";
+import { CHOSEN } from "./NearestOffice";
+import { ELSEWHERE } from "@/lib/office";
 import styles from "./ContactForm.module.css";
 
 type Props = {
   teams: SiteContent["contactPage"]["teams"];
   labels: SiteContent["contactPage"]["form"];
   countries: string[];
+  /** The country of the connection, to begin with. */
+  guess: string;
+  /** The parts of Other Ventures. */
+  parts: { id: string; name: string }[];
   businesses: { id: string; name: string }[];
 };
 
-export function ContactForm({ teams, labels, countries, businesses }: Props) {
+export function ContactForm({ teams, labels, countries, guess, parts, businesses }: Props) {
   const [result, send, busy] = useActionState(sendEnquiry, null);
   const [kind, setKind] = useState<Kind | "">("");
   const [business, setBusiness] = useState("");
+  const [country, setCountry] = useState(guess);
+  // The country chosen for the office above fills the form too.
+  useEffect(() => {
+    const follow = () => setCountry(sessionStorage.getItem(CHOSEN) ?? guess);
+    follow();
+    addEventListener(CHOSEN, follow);
+    return () => removeEventListener(CHOSEN, follow);
+  }, [guess]);
   // A large CV goes ahead of the message, in two pieces.
   const [uploading, setUploading] = useState(false);
   const [problem, setProblem] = useState<"cv" | "failed" | null>(null);
@@ -61,7 +75,13 @@ export function ContactForm({ teams, labels, countries, businesses }: Props) {
     return () => window.removeEventListener("hashchange", ask);
   }, [teams]);
 
-  if (result?.ok) return <p className={styles.done} role="status">{labels.sent}</p>;
+  if (result?.ok)
+    return (
+      <p className={styles.done} role="status">
+        {labels.sent}
+        {result.reference ? <> <strong>{labels.reference.replace("{reference}", result.reference)}</strong></> : null}
+      </p>
+    );
   return (
     // Sent by hand, so that a message is never blanked when something goes wrong.
     <form
@@ -92,6 +112,15 @@ export function ContactForm({ teams, labels, countries, businesses }: Props) {
           ))}
         </select>
       </label>
+      {business === "other-ventures" && parts.length ? (
+        <label>
+          {labels.part}
+          <select name="part" defaultValue="">
+            <option value="">{labels.anyBusiness}</option>
+            {parts.map((x) => <option key={x.id} value={x.id}>{x.name}</option>)}
+          </select>
+        </label>
+      ) : null}
       <div className={styles.two}>
         <label>{labels.name}<input name="name" autoComplete="name" required maxLength={120} /></label>
         <label>{labels.email}<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
@@ -102,10 +131,10 @@ export function ContactForm({ teams, labels, countries, businesses }: Props) {
         {kind === "press" ? <label>{labels.company}<input name="company" autoComplete="organization" maxLength={160} /></label> : null}
         <label>
           {kind === "partnership" ? labels.countryRequired : labels.country}
-          <select name="country" defaultValue="" required={kind === "partnership"}>
+          <select name="country" value={country} onChange={(e) => setCountry(e.target.value)} required={kind === "partnership"}>
             <option value="">–</option>
             {countries.map((c) => <option key={c}>{c}</option>)}
-            <option>{labels.otherCountry}</option>
+            <option value={ELSEWHERE}>{labels.otherCountry}</option>
           </select>
         </label>
       </div>

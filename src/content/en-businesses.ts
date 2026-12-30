@@ -75,6 +75,15 @@ export const businessPages: ContentPage[] = [
         text: ["Through Afcott Nigeria Limited we lead in organic farming, certified by Ecocert SA for authenticity from seed to harvest."],
         certificates: ["Ecocert Organic Standard", "USDA National Organic Program"],
       },
+      // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
+      {
+        id: "to-confirm", hidden: true, confirmed: false,
+        layout: "rows",
+        title: "Our suppliers",
+        items: [
+          { id: "suppliers", title: "Crop protection and other suppliers", text: "Anhui Jiuyi Agriculture; Anhui Zhongshan Chemical; Atul; Bharat Insecticide; Coromandel International; Hemani Industries; Heranba Industries; Isagro (Asia) Agrochemicals; Modern Insecticides; Nanjing Red Sun Biochemistry; Nanjing Redsun; Shandong Vicome Greenland; Shandong Weifang Rainbow; United Phosphorus; Zhejiang Xinan; Zhejiang Zhongshan; Mahindra and Mahindra; Nantong Foreign Trade Medicines and Health Products; CT-Technologies (Denmark)." },
+        ],
+      },
     ],
     where: [
       { place: "Sagamu, Nigeria", what: "Fertilizer blending plant and agrochemical plant" },
@@ -148,7 +157,7 @@ export const businessPages: ContentPage[] = [
         items: [
           { id: "feed-mill", title: "Feed Mill", text: "Our automated mill produces poultry and cattle feed, formulated by experts.", link: enquire("agro-processing", "Ask about animal feed") },
           { id: "multigrain-processing", title: "Multigrain Processing", text: "Grain is part of our processing business. Ask our team what we can supply.", link: enquire("agro-processing", "Ask about multigrain processing") },
-          { id: "culinary-ingredients", title: "Culinary Ingredients", text: "Sugar cubes and a range of culinary ingredients, packed for households across Africa.", link: enquire("agro-processing", "Ask about culinary ingredients") },
+          { id: "culinary-ingredients", title: "Culinary Ingredients", text: "Edible oil, tomato paste, seasoning cubes, sugar cubes and mayonnaise, made in our own units under the Sunola brand.", link: enquire("agro-processing", "Ask about culinary ingredients") },
         ],
       },
     ],
@@ -265,7 +274,19 @@ export const businessPages: ContentPage[] = [
         title: "Parts and tyres",
         items: [
           { id: "spares-and-accessories", logos: ["Bosch", "NGK", "KYB"], title: "Spares & Accessories", text: "Auto accessories and after-sales parts nationwide, including Bosch, NGK and KYB products.", pictures: [p.diagnostics, p.dieselBench] },
-          { id: "tyres", logos: ["Bridgestone", "Firestone"], title: "Tyres", text: "Premium tyres for passenger and commercial vehicles, made to last on every terrain. Our shops carry the Bridgestone and Firestone names.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
+          { id: "tyres", logos: ["Bridgestone", "Firestone"], title: "Tyres", text: "Premium tyres for passenger and commercial vehicles, made to last on every terrain. Our shops carry the Bridgestone and Firestone names. In Nigeria we also run tyre service, retreading and training centres.", pictures: [p.tyreShowroom, p.tyreShop, p.tyreWarehouse] },
+        ],
+      },
+      // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
+      {
+        id: "to-confirm", hidden: true, confirmed: false,
+        layout: "rows",
+        title: "More of what we have supplied",
+        items: [
+          { id: "chevrolet-jmc", title: "Chevrolet and JMC vehicles", text: "Named on the old website, not in the new draft or the video." },
+          { id: "more-parts", title: "Tyres, oils and parts", text: "Sailun and Tanza tyres, Valvoline, EXEDY, car batteries and rims." },
+          { id: "bridgestone", title: "Bridgestone", text: "Market leader in Nigeria for over 25 years." },
+          { id: "hero-gulf", title: "Hero dealers in the Gulf", text: "Obair Trading (Riyadh), Motoconnect Motorcycle Trading (Dubai), Dalson Trading (Doha), Alsa Trading (Manama), Amwaj Zarkha General Trading (Kuwait)." },
         ],
       },
     ],
@@ -296,7 +317,7 @@ export const businessPages: ContentPage[] = [
         id: "healthcare",
         layout: "split",
         title: "Healthcare",
-        text: ["Medicines people can afford. We supply Nigeria, with a focus on specialised therapeutic segments."],
+        text: ["We represent mid-segment brands and develop our own registration of generic medicines.", "Medicines people can afford. We supply Nigeria, with a focus on specialised therapeutic segments."],
         pictures: [p.pharmacyCounter],
       },
       {
@@ -313,6 +334,15 @@ export const businessPages: ContentPage[] = [
         text: ["With CFAO, a Toyota group company, we bring the Mitsubishi range to Nigeria through Massilia Motors."],
         pictures: [p.mitsubishiCfao, p.mitsubishiShowroom],
         link: enquire("partner", "Discuss a partnership"),
+      },
+      // From the old website, to confirm with the client (material/OLD-WEBSITE.md, part B). Hidden until then.
+      {
+        id: "to-confirm", hidden: true, confirmed: false,
+        layout: "rows",
+        title: "Fish farming",
+        items: [
+          { id: "fish", title: "Tilapia and shrimp", text: "Fish farming with Danmarin, Denmark." },
+        ],
       },
     ],
     where: [

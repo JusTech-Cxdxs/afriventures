@@ -388,18 +388,30 @@ await step("media", async () => {
 
 /* Email screen */
 await step("email", async () => {
-  await a.goto(`${SITE}/admin/email`);
+  await a.goto(`${SITE}/admin/email?tab=server`);
   await a.click("button:has-text('Send test email')");
   await said(a, "Sent to");
   ok("test email sends", true);
   await a.locator("button:has-text('Send again')").first().click();
   await said(a, "Sent.");
   ok("a message can be sent again", true);
-  await a.locator("form", { hasText: "automatic answer" }).locator("[name=subject]").fill("We have it");
-  await a.locator("form", { hasText: "automatic answer" }).locator("button[type=submit]").click();
+  for (const kind of ["received", "partnership", "cv", "notice", "reply", "invite", "password", "reminder", "test"]) {
+    await a.goto(`${SITE}/admin/email?t=${kind}`);
+    await a.waitForLoadState("networkidle");
+    const before = readFileSync(MAIL, "utf8").split("=====").length;
+    await a.getByRole("button", { name: "Send me a test" }).click();
+    await said(a, "Sent to ada@example.com");
+    const mail = readFileSync(MAIL, "utf8").split("=====");
+    const one = (mail.at(-2) ?? "").replace(/=\n/g, "").replace(/=3D/g, "=");
+    ok(`${kind}: a preview, and a test that arrives with a plain-text part`, (await a.locator("iframe[title^=Preview]").count()) === 1 && mail.length === before + 1 && /text\/plain/.test(one) && /text\/html/.test(one) && !/EJO|authorised dealer/i.test(one));
+  }
+  await a.goto(`${SITE}/admin/email?t=received`);
+  await a.waitForLoadState("networkidle");
+  await a.fill("[name=subject]", "We have it {reference}");
+  await a.getByRole("button", { name: "Save this email" }).click();
   await said(a, "Saved");
-  ok("email design is editable with a preview", (await a.locator("iframe.mail-preview").count()) === 2);
-  await sql("delete from settings where key = 'reply'");
+  ok("an email's words are changed and saved", JSON.stringify((await sql("select value from settings where key = 'emails'"))[0]?.value ?? {}).includes("We have it"));
+  await sql("delete from settings where key = 'emails'");
 });
 
 /* The homepage blocks, the welcome screen, search, the bell and unsaved changes */
@@ -499,9 +511,9 @@ await step("200 rows", async () => {
   ok("200 rows come in pages of 25", (await a.locator("tbody tr").count()) === 25 && /of 9/.test(await a.locator(".pager").innerText()));
   await a.screenshot({ path: `${SHOTS}enquiries-desk.png` });
 });
-const screens = ["", "/assistant", "/assistant?tab=conversations", "/enquiries", "/news", "/jobs", "/pages", "/pages/home", "/media", "/logos", "/companies", "/menus", "/teams", "/email", "/people", "/activity", "/account", "/visitors"];
+const screens = ["", "/assistant", "/assistant?tab=conversations", "/enquiries", "/news", "/jobs", "/pages", "/pages/home", "/media", "/logos", "/companies", "/menus", "/teams", "/email", "/email?tab=server", "/assistant?tab=knowledge", "/people", "/activity", "/account", "/visitors"];
 const state = await admin.context.storageState();
-for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ["tablet", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["desk", { viewport: { width: 1440, height: 900 } }]])
+for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }], ["tablet", { viewport: { width: 820, height: 1180 }, isMobile: true, hasTouch: true }], ["laptop", { viewport: { width: 1366, height: 650 } }], ["desk", { viewport: { width: 1920, height: 1080 } }]])
   for (const theme of ["light", "dark"]) {
     await step(`${size} ${theme}`, async () => {
       const u = await person({ ...options, storageState: state });
@@ -522,6 +534,14 @@ for (const [size, options] of [["phone", { viewport: { width: 390, height: 844 }
         });
         if (over > 1) wide.push(`${path || "/"} by ${over}`);
         await u.page.screenshot({ path: `${SHOTS}${size}-${theme}${(path || "/dashboard").replace(/[?=]/g, "-").replaceAll("/", "-")}.png` });
+      }
+      if (size === "laptop") {
+        await u.page.goto(`${SITE}/admin`);
+        const hidden = await u.page.evaluate(() => [...document.querySelectorAll('aside nav[aria-label="Dashboard"] a')].filter((l) => {
+          const r = l.getBoundingClientRect();
+          return r.bottom > l.closest("nav").parentElement.getBoundingClientRect().bottom + 1;
+        }).map((l) => l.textContent));
+        ok(`laptop ${theme}: the whole side menu shows without scrolling`, !hidden.length, hidden.join(", "));
       }
       ok(`no screen scrolls sideways on ${size}, ${theme}`, !wide.length, wide.join(", "));
       await u.context.close();

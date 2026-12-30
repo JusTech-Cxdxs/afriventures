@@ -53,7 +53,7 @@ export function searchEntries(content: SiteContent): SearchEntry[] {
         .flatMap((s) => [s, ...(s.items ?? [])])
         .map((s): SearchEntry => ({ group: "pages", title: s.title, page: p.title, href: `/${p.slug}#${s.id}`, text: words(s) })),
     ]),
-    { group: "pages", title: contactPage.title, page: company.name, href: "/contact", text: `${contactPage.intro} ${company.address}` },
+    { group: "pages", title: contactPage.title, page: company.name, href: "/contact", text: `${contactPage.intro} ${offices.text} ${offices.countries.map((c) => `${c.name} ${c.address}`).join(" ")}` },
     ...contactPage.teams.map((t): SearchEntry => ({ group: "pages", title: t.who, page: contactPage.title, href: `/contact#${t.id}`, text: t.text })),
     ...offices.countries.flatMap((c) => c.companies.map((x): SearchEntry => ({ group: "companies", title: x.name, page: c.name, href: "/contact#offices", text: x.email }))),
     ...brands.map((b): SearchEntry => ({ group: "companies", title: b.name, page: "Mobility Solutions", href: `/mobility-solutions#${b.id}`, text: b.text })),

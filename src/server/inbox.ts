@@ -1,4 +1,5 @@
 import "server-only";
+import { referenceId } from "@/lib/reference";
 import { BUSINESSES } from "@/lib/kinds";
 import { seen } from "./access";
 import type { User } from "./auth";
@@ -31,7 +32,8 @@ export function where(user: User, f: Filters) {
   if (f.business && BUSINESSES.includes(f.business)) add((n) => `e.business = $${n}`, f.business);
   if (/^\d{4}-\d{2}-\d{2}$/.test(f.from ?? "")) add((n) => `e.created_at >= $${n}::date`, f.from);
   if (/^\d{4}-\d{2}-\d{2}$/.test(f.to ?? "")) add((n) => `e.created_at < $${n}::date + 1`, f.to);
-  if (f.q?.trim()) add((n) => `concat_ws(' ', e.id, e.name, e.email, e.phone, e.company, e.country, e.position, e.message) ilike $${n}`, `%${f.q.trim().slice(0, 100).replace(/[\\%_]/g, "\\$&")}%`);
+  if (referenceId(f.q ?? "") && /av/i.test(f.q!)) add((n) => `e.id = $${n}`, referenceId(f.q!));
+  else if (f.q?.trim()) add((n) => `concat_ws(' ', e.id, e.name, e.email, e.phone, e.company, e.country, e.position, e.message) ilike $${n}`, `%${f.q.trim().slice(0, 100).replace(/[\\%_]/g, "\\$&")}%`);
   const ids = f.ids?.split(",").map(Number).filter(Number.isInteger);
   if (ids?.length) add((n) => `e.id = any($${n}::int[])`, ids);
   return { sql: parts.join(" and "), values };
