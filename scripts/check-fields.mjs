@@ -79,7 +79,7 @@ for (const id of only.length ? only : PAGES) {
 
     const where = `${id} › ${title}`;
     const changes = [];
-    const boxes = part.locator('.editor input:not([type="checkbox"]):not([type="file"]):not([type="search"]):not([type="url"]):not([readonly]), .editor textarea');
+    const boxes = part.locator('.editor input:not([type="checkbox"]):not([type="file"]):not([type="search"]):not([type="url"]):not([readonly]):not([role="combobox"]), .editor textarea');
     for (let i = 0; i < (await boxes.count()); i++) {
       const box = boxes.nth(i);
       const [type, label, old] = await box.evaluate((e) => [e.type, e.closest("label")?.childNodes[0]?.textContent?.trim() ?? "", e.value]);

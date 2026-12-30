@@ -60,6 +60,10 @@ export function core(content: SiteContent, country = "", asked = "") {
     ...(businessPages.find((p) => p.slug === "mobility-solutions")?.sections.flatMap((x) => x.items ?? []) ?? [])
       .filter((x) => x.logos?.length && x.title)
       .map((x) => `${x.title} (/mobility-solutions): ${x.logos!.join(", ")}`),
+    // Each place stands with what is done there, so that one is not told as another.
+    `What is done where: ${businessPages.flatMap((p) => (p.where ?? []).map((w) => `${w.place}: ${w.what}`)).join("; ")}`,
+    // The actions themselves, so that a question about one is not answered with another.
+    ...(content.companyPages.find((p) => p.slug === "esg")?.sections.filter((x) => !x.hidden && (x.id === "environment" || x.id === "social")) ?? []).map((x) => `${x.title}, what we do (/esg): ${(x.list?.items ?? []).join("; ")}`),
     // Each certification stands with the part of the business whose page shows it.
     `Certifications (/esg): ${certified(content)}`,
     ...ownContacts(content).map((o) => `${o.brand ? `For ${o.brand}, ` : ""}${companyLine(o.company)}. These are ${o.company.name}'s own contacts: give them when asked about ${o.brand ?? "that company"}, never as those of ${company.name} or of ${o.country}.`),

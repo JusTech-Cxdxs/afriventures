@@ -66,3 +66,10 @@
   .brand { grid-column: auto; }
   .grid { grid-template-columns: 1.4fr repeat(3, minmax(0, 1fr)); gap: 2rem 2.5rem; }
 }
+/* On tablets and small laptops the contact column is as wide as the email address, so it never breaks. */
+@media (min-width: 40rem) and (max-width: 79.99rem) {
+  .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) max-content; }
+}
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) max-content; }
+}

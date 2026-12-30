@@ -43,6 +43,8 @@ async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
   const used = await usage();
   const service = config();
   const models = await modelUse();
+  const chain = [...new Set([service.main, service.fast, ...service.fallbacks])].filter(Boolean);
+  const back = (name: string) => models.find((m) => m.model === name)?.until;
   return (
     <>
       <div className="card">
@@ -57,8 +59,12 @@ async function Settings({ s }: { s: Awaited<ReturnType<typeof assistant>> }) {
         <p>
           This month: <strong>{used.answers}</strong> of {s.perMonth} answers used ({(used.input + used.output).toLocaleString("en-GB")} units of text).
         </p>
-        {models.some((m) => m.until) ? (
-          <p className="note" role="status">The daily limit of the service is reached. Visitors are answered in basic mode, without any error. The service returns about {time(new Date(Math.min(...models.flatMap((m) => (m.until ? [+m.until] : [])))))} (Lagos time).</p>
+        {chain.some((name) => back(name)) ? (
+          <p className="note" role="status">
+            {chain.every((name) => back(name))
+              ? `The limit of the AI service is reached. Visitors are answered in basic mode, without any error. The service returns about ${time(new Date(Math.min(...chain.map((name) => +back(name)!))))} (Lagos time).`
+              : "One of the models has reached its limit. The others are answering, and visitors notice nothing."}
+          </p>
         ) : null}
         {models.length ? (
           <div className="table">
