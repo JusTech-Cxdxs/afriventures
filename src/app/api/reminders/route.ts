@@ -1,3 +1,4 @@
+import { forgetOldChats } from "@/server/assistant/settings";
 import { hasDatabase, query } from "@/server/db";
 import { send } from "@/server/mail";
 import { fingerprint } from "@/server/secret";
@@ -25,5 +26,6 @@ export async function GET(request: Request) {
   }
   // CVs are kept no longer than the time set in the admin, which the privacy page states.
   const gone = await query("update enquiries set cv = null where cv is not null and created_at < now() - make_interval(months => $1) returning id", [await cvMonths()]);
+  await forgetOldChats();
   return Response.json({ reminded: sent, cvsDeleted: gone.length });
 }

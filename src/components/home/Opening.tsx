@@ -239,7 +239,7 @@ export function Opening({ opening }: Props) {
           })}
         </div>
 
-        <div className={styles.controls}>
+        <div data-keep-clear className={styles.controls}>
           <ol className={styles.lines}>
             {slides.map((s, i) => (
               <li key={s.title} data-done={i < at || undefined} data-on={i === at || undefined}>

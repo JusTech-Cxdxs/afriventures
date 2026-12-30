@@ -168,3 +168,27 @@ create table if not exists mail_log (
 
 -- One row for each piece.
 create unique index if not exists file_parts_one on file_parts (file_id, part);
+
+-- The website assistant: conversations (kept only as long as the admin sets) and the month's use.
+create table if not exists chats (
+  id text primary key,
+  page text not null default '',
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  enquiry_id integer references enquiries on delete set null
+);
+create table if not exists chat_messages (
+  id serial primary key,
+  chat_id text not null references chats on delete cascade,
+  role text not null,
+  content text not null,
+  unanswered boolean not null default false,
+  at timestamptz not null default now()
+);
+create index if not exists chat_messages_chat on chat_messages (chat_id, id);
+create table if not exists ai_usage (
+  month text primary key,
+  answers integer not null default 0,
+  input bigint not null default 0,
+  output bigint not null default 0
+);

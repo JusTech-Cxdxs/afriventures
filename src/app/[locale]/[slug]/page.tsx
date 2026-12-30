@@ -11,6 +11,7 @@ import { Gallery } from "@/components/slider/Gallery";
 import { builtIn, getContent } from "@/content";
 import type { ContentPage } from "@/content/types";
 import styles from "./slug.module.css";
+import { assistant } from "@/server/assistant/settings";
 import { cvMonths } from "@/server/settings";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
@@ -60,7 +61,8 @@ export default async function Page(props: Props) {
   if (!page) {
     // The time CVs are kept is a setting of the admin; the privacy notice states it.
     const months = String(await cvMonths());
-    const filled = { ...legal!, sections: legal!.sections.map((s) => ({ ...s, text: s.text.map((t) => t.replaceAll("{months}", months)) })) };
+    const { name, keepDays } = await assistant();
+    const filled = { ...legal!, sections: legal!.sections.map((s) => ({ ...s, text: s.text.map((t) => t.replaceAll("{months}", months).replaceAll("{assistant}", name).replaceAll("{days}", String(keepDays))) })) };
     return <LegalArticle page={filled} others={content.footer.legal} crumbs={crumbs} />;
   }
   const labels = content.businessLabels;

@@ -133,7 +133,7 @@ export function Slider({ label, labels, slides, children, variant = "block", aut
       </div>
 
       {multiple ? (
-        <div className={styles.controls}>
+        <div data-keep-clear className={styles.controls}>
           <div className={styles.dots} data-moving={moving || undefined}>
             {Array.from({ length: count }, (_, i) => (
               <button key={i} type="button" aria-label={name(i)} aria-current={i === index || undefined} onClick={() => show(i)}>

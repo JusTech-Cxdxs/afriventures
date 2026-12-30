@@ -64,6 +64,7 @@ export function pages(): Record<string, Page> {
     parts: [
       part("Company details, social links and tagline", "company"),
       part("Welcome screen", "welcome"),
+      part("The assistant's words", "chat"),
       part("Header", "header"),
       part("Footer", "footer"),
       part("Cookie notice", "cookies"),

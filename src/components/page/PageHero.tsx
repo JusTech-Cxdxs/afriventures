@@ -117,7 +117,7 @@ export function PageHero({ pictures = [], labels, label, children }: Props) {
       <div className={`wrap ${styles.words}`}>
         {children}
         {count > 1 && labels ? (
-          <div className={styles.controls} role="group" aria-label={label}>
+          <div data-keep-clear className={styles.controls} role="group" aria-label={label}>
             {pictures.map((p, i) => (
               <button key={p.src} type="button" className={styles.line} aria-label={labels.position.replace("{n}", String(i + 1)).replace("{total}", String(count))} aria-current={i === at || undefined} onClick={() => go(i)}>
                 <span />
