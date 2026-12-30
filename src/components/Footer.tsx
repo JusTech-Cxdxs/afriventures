@@ -1,3 +1,4 @@
+import { realNumber } from "@/lib/phone";
 import Image from "next/image";
 import Link from "next/link";
 import type { Link as L, SiteContent } from "@/content/types";
@@ -45,7 +46,7 @@ export function Footer({ company, footer, cookieLabel }: Props) {
   // A row with nothing entered yet is left out.
   const rows = (
     [
-      ["whatsapp", company.whatsapp && "WhatsApp", `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`],
+      ["whatsapp", realNumber(company.whatsapp) && "WhatsApp", `https://wa.me/${company.whatsapp.replace(/\D/g, "")}`],
       ["email", company.email, `mailto:${company.email}`],
       ["address", company.address, ""],
       ["hours", company.hours, ""],

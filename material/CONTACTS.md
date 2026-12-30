@@ -7,7 +7,7 @@ Source: the company's own present website, afriventures.com/contact-us, read on 
 **Temporary until the client confirms** (marked "To confirm" in the admin only, never on the public pages):
 - Address: 122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria (the group's Isolo site)
 - Second office: 8A Karimu Kotun Street, Victoria Island, Lagos
-- Phone: +234 701 998 0505 (Kewalram Nigeria's published number). WhatsApp: the same number.
+- Phone and WhatsApp: NOT KNOWN. Use only the placeholder +234 123 456 7890, never as a link, until the client gives the official numbers. Never take a phone number from another of the owner's projects: the one used before belongs to a person, not to this company.
 - Hours: Monday to Friday, 8:00 to 17:00
 
 | Country | Companies | Email |
@@ -30,7 +30,7 @@ Source: the company's own present website, afriventures.com/contact-us, read on 
 | Malawi | Afriventures BLT Ltd | malawi@afriventures.com |
 | Mozambique | Afcott Mozambique Lda | mozambique@afcott.com |
 | South Africa | Chanrai South Africa Pty Ltd | southafrica@chanrai.com |
-| United Arab Emirates | Afri Ventures FZE; Mega Brands FZE; Trinity Ventures FZE (JAFZA View 19, Office 1003, Dubai) | dubai@afriventures.com; dubai@megabrands.com |
+| United Arab Emirates | Afri Ventures FZE; Mega Brands FZE; Trinity Ventures FZE (JAFZA View 19, Office 1003, Dubai); KC Agro Limited; KC Realty Limited; Evershine Ventures Limited; Afri Investments Limited; KC Investments Limited; Afri Foods Limited; Afri Auto Limited; Afri Fisheries Limited | dubai@afriventures.com; dubai@megabrands.com |
 | India | Afri Ventures (India) Pvt Ltd, Citi Point, 204/A Wing, JB Nagar, Andheri-Kurla Road, Andheri East, Mumbai 400059, telephone 022 45094900 | india@afriventures.com |
 
 China, Vietnam and the Isle of Man are not on that page: use the general address.

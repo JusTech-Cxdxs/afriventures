@@ -26,8 +26,9 @@ export const en: SiteContent = {
     email: "africa@afriventures.com",
     website: "www.afriventures.com",
     // From material/CONTACTS.md: to be confirmed by the client before launch (marked so in the admin).
-    phone: "+234 701 998 0505",
-    whatsapp: "+234 701 998 0505",
+    // Placeholders until the client gives the official numbers (src/lib/phone.ts).
+    phone: "+234 123 456 7890",
+    whatsapp: "+234 123 456 7890",
     address: "122-132 Oshodi Apapa Expressway, Isolo, Lagos, Nigeria",
     hours: "Monday to Friday, 8:00 to 17:00",
     social: [

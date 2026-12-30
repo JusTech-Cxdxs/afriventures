@@ -1,4 +1,5 @@
 import "server-only";
+import { realNumber } from "@/lib/phone";
 import type { SiteContent } from "@/content/types";
 import { type SearchEntry, searchEntries } from "@/lib/search";
 
@@ -51,7 +52,7 @@ export function core(content: SiteContent) {
   const jobs = open(content);
   return [
     `COMPANY: ${company.name}. ${company.tagline}. ${company.groupLine}.`,
-    `CONTACT: email ${company.email}; WhatsApp ${company.whatsapp}; phone ${company.phone}; address ${company.address}; hours ${company.hours}. Contact page: /contact`,
+    `CONTACT: email ${company.email}; ${realNumber(company.whatsapp) ? `WhatsApp ${company.whatsapp}; ` : ""}${realNumber(company.phone) ? `phone ${company.phone}; ` : "no phone number is published yet; "}address ${company.address}; hours ${company.hours}. Contact page: /contact`,
     `BUSINESSES:\n${businessPages.map((p) => `- ${p.title} (/${p.slug}): ${p.intro}`).join("\n")}`,
     `OTHER PAGES:\n${companyPages.map((p) => `- ${p.title} (/${p.slug}): ${p.intro}`).join("\n")}\n- News (/news)\n- Contact (/contact)\n- Privacy notice (/privacy)`,
     `TEAMS A VISITOR CAN WRITE TO:\n${contactPage.teams.map((t) => `- ${t.who} (/contact#${t.id}): ${t.text}`).join("\n")}`,

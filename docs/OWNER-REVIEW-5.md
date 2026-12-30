@@ -50,3 +50,9 @@ Now they are plain text in a box. The design is ready in material/email: open th
 
 ## 7. Before the push
 - [ ] Look with your own eyes at every page and admin screen, on phone, laptop (1366 x 650) and large screen, in light and dark. Tick each line only then.
+
+## 8. Contact details (urgent, 30 December, 04:11)
+- [x] The phone and WhatsApp number used until now belonged to a person. It is removed. The site has only the placeholder +234 123 456 7890, which is never a link (src/lib/phone.ts). The WhatsApp buttons return by themselves when a real number is entered in the admin.
+- [ ] Keep it so everywhere: emails, assistant, footer, contact page, search data for Google, tests and screenshots. Show the WhatsApp link in emails only when realNumber() gives one.
+- [ ] Contact page: the companies by country with their emails (from the company's own website) are easy to miss at the bottom. Add a clear link to them near the top and make them neat: countries as tabs or closed rows on phones, each company with its email.
+- [ ] In the admin, mark every contact detail that the client has not confirmed.

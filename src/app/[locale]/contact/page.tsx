@@ -5,6 +5,7 @@ import { Icon } from "@/components/Icon";
 import { ContactForm } from "@/components/page/ContactForm";
 import { PageHero } from "@/components/page/PageHero";
 import { getContent } from "@/content";
+import { realNumber } from "@/lib/phone";
 import { publicContacts } from "@/server/settings";
 import styles from "./contact.module.css";
 
@@ -36,13 +37,20 @@ export default async function Contact({ params }: Props) {
           </li>
           {company.phone ? (
             <li>
-              <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
-                <Icon name="phone" size={20} />
-                {contactPage.callAction}
-              </a>
+              {realNumber(company.phone) ? (
+                <a href={`tel:${company.phone.replace(/[^+\d]/g, "")}`}>
+                  <Icon name="phone" size={20} />
+                  {contactPage.callAction}
+                </a>
+              ) : (
+                <span>
+                  <Icon name="phone" size={20} />
+                  {company.phone}
+                </span>
+              )}
             </li>
           ) : null}
-          {company.whatsapp ? (
+          {realNumber(company.whatsapp) ? (
             <li>
               <a href={`https://wa.me/${company.whatsapp.replace(/\D/g, "")}`} target="_blank" rel="noopener">
                 <Icon name="whatsapp" size={20} />

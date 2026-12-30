@@ -82,7 +82,7 @@ function basic(content: SiteContent, s: Assistant, question: string): Reply {
   const say = (text: string, unanswered = false): Reply => ({ text, basic: true, unanswered });
   if (/\b(are you|is this)\b.*\b(human|person|real|bot|ai)\b|who are you/.test(q)) return say(`I am ${s.name}, the AI assistant of Afri Ventures, not a person.`);
   if (/\b(job|jobs|career|vacanc|cv|apply|hiring)/.test(q)) return say("You can see openings on the [Careers page](/careers) and [send your CV](/contact#careers).");
-  if (/\b(contact|phone|call|whatsapp|email|address|hours|where)\b/.test(q)) return say(`You can reach us at ${content.company.email}. WhatsApp, address and hours are under the Contact tab, and on the [Contact page](/contact).`);
+  if (/\b(contact|phone|call|whatsapp|email|address|hours|where)\b/.test(q)) return say(`You can reach us at ${content.company.email}. The address and hours are under the Contact tab, and on the [Contact page](/contact).`);
   const hits = find(content, question, 3);
   if (!hits.length) return say("I could not find that on this website. Leave a message below and the right team will answer by email, or see the [Contact page](/contact).", true);
   return say(`These pages may help:\n${hits.map((h) => `- [${h.title}](${h.href})`).join("\n")}\nIf not, leave a message below and our team will answer by email.`);
