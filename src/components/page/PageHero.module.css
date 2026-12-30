@@ -2,10 +2,13 @@
 .pictures { position: relative; overflow: hidden; height: calc(var(--header) + min(78vw, 46svh)); }
 .picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.9s ease; }
 .picture[data-on] { opacity: 1; }
-.picture img { object-fit: cover; transition: scale 8s ease-out; }
-.picture[data-on] img { scale: 1.04; }
+/* Never still: the picture draws slowly closer for as long as it shows. */
+.picture img { object-fit: cover; transition: scale 0s 1s; }
+.picture[data-on] img { scale: 1.08; transition: scale 8s linear; }
 .picture[data-whole] { top: var(--header); }
-.picture[data-whole] img { object-fit: contain; scale: 1; }
+.picture[data-whole] img { object-fit: contain; }
+.picture[data-whole][data-on] img { scale: 1.03; }
+@media (prefers-reduced-motion: reduce) { .picture img, .picture[data-on] img { scale: 1; } }
 .pictures::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgb(4 16 10 / 0.55), transparent 28%, transparent 62%, #07140d); }
 
 .words { position: relative; width: 100%; padding-block: 0.25rem 1.5rem; }

@@ -1,7 +1,7 @@
 import { hasDatabase, query } from "@/server/db";
 import { send } from "@/server/mail";
 import { fingerprint } from "@/server/secret";
-import { teamAddress, teams } from "@/server/settings";
+import { cvMonths, teamAddress, teams } from "@/server/settings";
 
 export const dynamic = "force-dynamic";
 
@@ -23,5 +23,7 @@ export async function GET(request: Request) {
       console.error("A reminder was not sent:", (error as Error).message);
     }
   }
-  return Response.json({ reminded: sent });
+  // CVs are kept no longer than the time set in the admin, which the privacy page states.
+  const gone = await query("update enquiries set cv = null where cv is not null and created_at < now() - make_interval(months => $1) returning id", [await cvMonths()]);
+  return Response.json({ reminded: sent, cvsDeleted: gone.length });
 }

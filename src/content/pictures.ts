@@ -53,6 +53,13 @@ export const pictures = {
   sunolaOil: p("sunola-oil", "Sunola soya oil at home", "Sunola soya oil being poured into a cooking pan"),
 
   vehicleAssembly: p("vehicle-assembly", "Assembled in our plant", "A row of newly assembled white light trucks inside the plant"),
+  // The film of the assembly line, over its first frame.
+  assemblyFilm: {
+    src: "/opening/assembly-poster-wide.jpg",
+    caption: "Our assembly plant",
+    alt: "Vehicles on the assembly line at our plant",
+    film: { wide: "/opening/assembly-wide.mp4", phone: "/opening/assembly-phone.mp4", light: { wide: "/opening/assembly-wide.hevc.mp4", phone: "/opening/assembly-phone.hevc.mp4" }, moving: { avif: "/opening/assembly-phone.avif", webp: "/opening/assembly-phone.webp", seconds: "7.8" } },
+  },
   vans: p("vans-assembled", "Ready for the road", "A line of newly assembled white light trucks"),
   assemblyLine: p("truck-assembly-line", "Assembly line", "Truck chassis in a row on the assembly line"),
   assemblyHall: p("assembly-hall", "Assembly hall", "The assembly hall with a truck on the line"),

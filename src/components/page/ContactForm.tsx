@@ -4,13 +4,20 @@ import { startTransition, useActionState, useEffect, useState } from "react";
 import type { SiteContent } from "@/content/types";
 import { sendEnquiry } from "./send-enquiry";
 import { CV_DIRECT, CV_MOST, CV_PIECE } from "@/lib/cv";
+import { fromTeam, type Kind, KINDS } from "@/lib/kinds";
 import styles from "./ContactForm.module.css";
 
-type Props = { teams: SiteContent["contactPage"]["teams"]; labels: SiteContent["contactPage"]["form"]; countries: string[] };
+type Props = {
+  teams: SiteContent["contactPage"]["teams"];
+  labels: SiteContent["contactPage"]["form"];
+  countries: string[];
+  businesses: { id: string; name: string }[];
+};
 
-export function ContactForm({ teams, labels, countries }: Props) {
+export function ContactForm({ teams, labels, countries, businesses }: Props) {
   const [result, send, busy] = useActionState(sendEnquiry, null);
-  const [team, setTeam] = useState("");
+  const [kind, setKind] = useState<Kind | "">("");
+  const [business, setBusiness] = useState("");
   // A large CV goes ahead of the message, in two pieces.
   const [uploading, setUploading] = useState(false);
   const [problem, setProblem] = useState<"cv" | "failed" | null>(null);
@@ -44,7 +51,9 @@ export function ContactForm({ teams, labels, countries }: Props) {
     const ask = () => {
       const id = location.hash.slice(1);
       if (!teams.some((t) => t.id === id)) return;
-      setTeam(id);
+      const chosen = fromTeam(id);
+      setKind(chosen.kind);
+      setBusiness(chosen.business);
       requestAnimationFrame(() => document.getElementById("write")?.scrollIntoView({ block: "start" }));
     };
     ask();
@@ -66,11 +75,20 @@ export function ContactForm({ teams, labels, countries }: Props) {
     >
       <h2>{labels.title}</h2>
       <label>
-        {labels.team}
-        <select name="team" required value={team} onChange={(e) => setTeam(e.target.value)}>
+        {labels.kind}
+        <select name="kind" required value={kind} onChange={(e) => setKind(e.target.value as Kind)}>
           <option value="">{labels.choose}</option>
-          {teams.map((t) => (
-            <option key={t.id} value={t.id}>{t.who}</option>
+          {KINDS.map((k) => (
+            <option key={k} value={k}>{labels.kinds[k]}</option>
+          ))}
+        </select>
+      </label>
+      <label>
+        {labels.business}
+        <select name="business" value={business} onChange={(e) => setBusiness(e.target.value)}>
+          <option value="">{labels.anyBusiness}</option>
+          {businesses.map((b) => (
+            <option key={b.id} value={b.id}>{b.name}</option>
           ))}
         </select>
       </label>
@@ -78,21 +96,27 @@ export function ContactForm({ teams, labels, countries }: Props) {
         <label>{labels.name}<input name="name" autoComplete="name" required maxLength={120} /></label>
         <label>{labels.email}<input name="email" type="email" autoComplete="email" required maxLength={200} /></label>
         <label>{labels.phone}<input name="phone" type="tel" autoComplete="tel" maxLength={40} /></label>
-        <label>{labels.company}<input name="company" autoComplete="organization" maxLength={160} /></label>
-      </div>
-      <label>
-        {labels.country}
-        <select name="country" defaultValue="">
-          <option value="">–</option>
-          {countries.map((c) => <option key={c}>{c}</option>)}
-          <option>{labels.otherCountry}</option>
-        </select>
-      </label>
-      {team === "careers" ? (
+        {kind === "cv" || kind === "press" ? null : (
+          <label>{kind === "partnership" ? labels.companyRequired : labels.company}<input name="company" autoComplete="organization" maxLength={160} required={kind === "partnership"} /></label>
+        )}
+        {kind === "press" ? <label>{labels.company}<input name="company" autoComplete="organization" maxLength={160} /></label> : null}
         <label>
-          {labels.cv}
-          <input name="cv" type="file" accept=".pdf,.doc,.docx" />
+          {kind === "partnership" ? labels.countryRequired : labels.country}
+          <select name="country" defaultValue="" required={kind === "partnership"}>
+            <option value="">–</option>
+            {countries.map((c) => <option key={c}>{c}</option>)}
+            <option>{labels.otherCountry}</option>
+          </select>
         </label>
+      </div>
+      {kind === "cv" ? (
+        <>
+          <label>{labels.position}<input name="position" required maxLength={160} /></label>
+          <label>
+            {labels.cv}
+            <input name="cv" type="file" accept=".pdf,.doc,.docx" />
+          </label>
+        </>
       ) : null}
       <label>{labels.message}<textarea name="message" required minLength={10} maxLength={4000} rows={6} /></label>
       <input type="hidden" name="shown" value={shown} />

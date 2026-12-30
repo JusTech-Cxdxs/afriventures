@@ -43,7 +43,8 @@
 .footer a:hover { color: #fff; }
 .column a { padding-block: 0.25rem; line-height: 1.4; }
 .column a:hover { translate: 0.3rem 0; }
-.contact li > * { display: flex; align-items: center; gap: 0.8rem; min-height: 3rem; overflow-wrap: anywhere; }
+.contact ul { display: grid; gap: 0.6rem; }
+.contact li > * { display: flex; align-items: center; gap: 0.8rem; min-height: 3rem; line-height: 1.45; overflow-wrap: anywhere; }
 .icon { display: grid; flex: none; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: rgb(255 255 255 / 0.08); color: #7ee2a0; transition: background-color 0.2s, color 0.2s; }
 .contact a:hover .icon { background: #7ee2a0; color: #0b2416; }
 .footer :focus-visible { outline-color: #7ee2a0; }

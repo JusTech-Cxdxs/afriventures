@@ -12,7 +12,9 @@ type Props = { opening: SiteContent["home"]["opening"] };
 // The same test as the stylesheet: screens taller than they are wide.
 const UPRIGHT = "(max-aspect-ratio: 1/1)";
 // How long a slide without a playing film stays, and how long the show waits for a film to start.
-const STAY = 6500;
+const STAY = 5500;
+// The change begins this long before a film ends, so that it is still moving.
+const EARLY = 0.8;
 const WAIT = 8000;
 
 function Picture({ slide, first, onReady }: { slide: Slide; first: boolean; onReady?: () => void }) {
@@ -48,6 +50,8 @@ export function Opening({ opening }: Props) {
   // Whether films may play at all: unknown until the browser has been asked.
   const [films, setFilms] = useState<boolean | null>(null);
   const [ready, setReady] = useState(false);
+  // True while the welcome screen covers the page: the show waits behind it.
+  const [covered, setCovered] = useState(true);
   const [film, setFilm] = useState<{ turn: number; state: "playing" | "refused" | "moving" | "ended"; seconds: number } | null>(null);
   // Slides whose film is shown as a moving picture, and the showing each one belongs to.
   const [stood, setStood] = useState<Record<number, number>>({});
@@ -65,6 +69,13 @@ export function Opening({ opening }: Props) {
     const saving = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
     setFilms(!saving && !matchMedia("(prefers-reduced-motion: reduce)").matches);
     return () => tall.removeEventListener("change", look);
+  }, []);
+
+  useEffect(() => {
+    const lift = () => setCovered(false);
+    if (!("covered" in document.documentElement.dataset)) return lift();
+    window.addEventListener("welcome:lift", lift, { once: true });
+    return () => window.removeEventListener("welcome:lift", lift);
   }, []);
 
   const go = (n: number) => {
@@ -107,14 +118,14 @@ export function Opening({ opening }: Props) {
   }, []);
 
   const away = offscreen || hidden;
-  const still = held || away;
+  const still = held || away || covered;
   const now = film?.turn === turn ? film : null;
   // A refused film gives way to the moving picture on phones and other upright screens.
   const standIn = upright && Boolean(slides[at].film?.moving);
   const hasFilm = films === true && Boolean(slides[at].film) && (now?.state !== "refused" || standIn);
   // What the show is waiting for, and for how long at most.
   const phase = !hasFilm ? "picture" : !now || now.state === "refused" ? "waiting" : now.state;
-  const length = phase === "picture" ? STAY : phase === "waiting" ? WAIT : phase === "playing" ? now!.seconds * 1000 + 4000 : phase === "moving" ? now!.seconds * 1000 : 0;
+  const length = phase === "picture" ? STAY : phase === "waiting" ? WAIT : phase === "playing" ? now!.seconds * 1000 + 4000 : phase === "moving" ? (now!.seconds - EARLY) * 1000 : 0;
 
   // A timer moves the show on (never an animation: a phone may have those switched off). Time already
   // spent is kept while the show is held.
@@ -173,7 +184,7 @@ export function Opening({ opening }: Props) {
                 active={i === at}
                 // The first film follows the first picture; the next is fetched while the first is on show.
                 load={ready && (i === at || i <= reach || (at === 0 && i === 1 && film?.state === "playing"))}
-                away={away}
+                away={away || covered}
                 stoodIn={i === at && stood[i] === turn}
                 onPlaying={(seconds) => setFilm({ turn, state: "playing", seconds })}
                 onEnded={() => setFilm({ turn, state: "ended", seconds: 0 })}
@@ -235,7 +246,7 @@ export function Opening({ opening }: Props) {
                 <span>
                   {/* The line shows the time: the timer above is what moves the show on. */}
                   {i === at && phase !== "waiting" && films !== null ? (
-                    <i key={`${turn} ${phase === "picture"}`} data-full={phase === "ended" || undefined} style={{ animationDuration: `${phase === "picture" ? STAY / 1000 : now?.seconds || 8}s` }} />
+                    <i key={`${turn} ${phase === "picture"}`} data-full={phase === "ended" || undefined} style={{ animationDuration: `${phase === "picture" ? STAY / 1000 : now?.seconds ? now.seconds - EARLY : 8}s` }} />
                   ) : (
                     <i />
                   )}

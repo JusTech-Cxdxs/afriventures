@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { applyTheme } from "@/lib/theme";
 import { display, text } from "../fonts";
+import "@fontsource-variable/archivo/standard.css";
 import "../globals.css";
 import "./admin.css";
 

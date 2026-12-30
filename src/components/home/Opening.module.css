@@ -6,8 +6,9 @@
 .film { opacity: 0; transition: opacity 0.4s; pointer-events: none; }
 .film[data-running] { opacity: 1; }
 .picture { object-position: var(--focus, 50% 50%); }
-.slide[data-on] .picture:not([data-whole]) { animation: zoom 7.5s cubic-bezier(0.2, 0.6, 0.3, 1) both; }
-@keyframes zoom { from { transform: scale(1.05); } }
+/* A still picture never stands: it draws slowly closer for as long as it shows, and as it leaves. */
+.slide .picture { animation: zoom 9s linear both; }
+@keyframes zoom { from { transform: scale(1); } to { transform: scale(1.09); } }
 
 /* Wide screens: shade from the left and from the foot; the right side of the picture stays bright. */
 .shade { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(4 16 10 / 0.88), rgb(4 16 10 / 0.55) 38%, transparent 68%), linear-gradient(0deg, rgb(4 16 10 / 0.82), transparent 46%), linear-gradient(180deg, rgb(4 16 10 / 0.5), transparent 20%); }
@@ -33,7 +34,7 @@
 .lines span { position: absolute; inset: calc(50% - 1.5px) 0 auto; height: 3px; overflow: hidden; border-radius: 3px; background: rgb(255 255 255 / 0.28); }
 .lines i { position: absolute; inset: 0; background: #fff; transform: scaleX(0); transform-origin: left; }
 .lines li[data-done] i { transform: none; opacity: 0.55; }
-.lines li[data-on] i { animation: fill 6.5s linear both; }
+.lines li[data-on] i { animation: fill 5.5s linear both; }
 .opening[data-still] .lines li[data-on] i { animation-play-state: paused; }
 .lines li[data-on] i[data-full] { animation: none; transform: none; }
 .lines button { display: none; position: absolute; inset: 0; width: 100%; }
@@ -65,7 +66,7 @@
 @media (min-aspect-ratio: 1001/1000) {
   .slide[data-place="shift"] .frame { left: 30%; mask-image: linear-gradient(90deg, transparent, #000 34%); }
   .slide[data-place="shift"] .picture, .slide[data-place="shift"] .film { object-position: 25% 30%; }
-  .slide[data-place="aside"] .picture { padding: var(--header) 0 5rem 40%; object-fit: contain; object-position: 100% 45%; animation: none; mask-image: linear-gradient(90deg, transparent 40%, #000 50%); }
+  .slide[data-place="aside"] .picture { padding: var(--header) 0 5rem 40%; object-fit: contain; object-position: 100% 45%; transform-origin: 100% 45%; mask-image: linear-gradient(90deg, transparent 40%, #000 50%); }
   .words[data-place="aside"] { max-width: min(34rem, calc(40vw - var(--gutter))); }
   .words[data-place="aside"] .title { font-size: clamp(2rem, 3.2vw, 3.25rem); }
 }
@@ -86,4 +87,5 @@
 @media (prefers-reduced-motion: reduce) {
   .slide { transition: opacity 0.6s ease !important; }
   .lines li[data-on] i { transform: none; }
+  .slide .picture { animation: none; }
 }

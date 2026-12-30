@@ -1,18 +1,17 @@
-import { ActionForm } from "@/components/admin/ActionForm";
-import { hasDatabase } from "@/server/db";
+import { AuthForm } from "@/components/admin/AuthForm";
+import { PasswordField } from "@/components/ejo/PasswordField";
 import { reset } from "../actions";
+import { Frame } from "../frame";
 
 export const metadata = { title: "New password", referrer: "no-referrer" };
 
 export default async function Reset({ searchParams }: { searchParams: Promise<{ key?: string }> }) {
-  if (!hasDatabase()) return null;
   return (
-    <>
-      <h1>Choose a new password</h1>
-      <ActionForm action={reset} submit="Save password" className="row-one">
+    <Frame title="Choose a new password" subtitle="At least 12 characters.">
+      <AuthForm action={reset} submit="Save password" busyLabel="Saving…">
         <input type="hidden" name="key" value={(await searchParams).key ?? ""} />
-        <label>New password (12 characters or more)<input name="password" type="password" autoComplete="new-password" minLength={12} required /></label>
-      </ActionForm>
-    </>
+        <PasswordField label="New password" autoComplete="new-password" minLength={12} />
+      </AuthForm>
+    </Frame>
   );
 }

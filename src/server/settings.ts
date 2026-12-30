@@ -48,11 +48,38 @@ export async function publicContacts(): Promise<Record<string, { phone: string; 
   }
 }
 
-export async function reply(): Promise<Reply> {
-  return (
-    (await readSetting<Reply>("reply")) ?? {
-      subject: "We have your message",
-      text: "Dear {name},\n\nThank you for writing to Afri Ventures. Your message has reached our {team} team, and we will answer you by email.\n\nAfri Ventures\nTouching Lives Across Africa",
-    }
-  );
+/** The addresses typed for a team, one or several. */
+export const addresses = (text: string) => text.split(/[,;\s]+/).filter(Boolean);
+export const isEmail = (s: string) => /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(s);
+
+const TEMPLATES: Record<"reply" | "notice", Reply> = {
+  reply: {
+    subject: "We have your message",
+    text: "Dear {name},\n\nThank you for writing to Afri Ventures. Your message has reached our {team} team, and we will answer you by email.\n\nYour reference: {number}\n\nAfri Ventures\nTouching Lives Across Africa",
+  },
+  notice: { subject: "Website enquiry {number}: {team}", text: "{details}\n\n{message}\n\nOpen it: {link}" },
+};
+
+export async function template(name: keyof typeof TEMPLATES): Promise<Reply> {
+  return (await readSetting<Reply>(name)) ?? TEMPLATES[name];
+}
+
+/** How long CVs are kept, in months. */
+export async function cvMonths(): Promise<number> {
+  if (!hasDatabase()) return 12;
+  try {
+    return (await readSetting<number>("cv_months")) ?? 12;
+  } catch {
+    return 12;
+  }
+}
+
+/** The name the assistant goes by, set in the admin. */
+export async function assistantName(): Promise<string> {
+  if (!hasDatabase()) return "Chanrai";
+  try {
+    return (await readSetting<{ name?: string }>("assistant"))?.name || "Chanrai";
+  } catch {
+    return "Chanrai";
+  }
 }

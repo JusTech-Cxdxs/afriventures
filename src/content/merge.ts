@@ -4,6 +4,7 @@ export function merge<T>(base: T, saved: unknown): T {
   const plain = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
   if (!plain(base) || !plain(saved)) return saved as T;
   const out: Record<string, unknown> = { ...base };
-  for (const [key, value] of Object.entries(saved)) out[key] = merge((base as Record<string, unknown>)[key], value);
+  // A field the site no longer has is left behind, so that an old save can still be opened and published.
+  for (const [key, value] of Object.entries(saved)) if (key in base) out[key] = merge((base as Record<string, unknown>)[key], value);
   return out as T;
 }

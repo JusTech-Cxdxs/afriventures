@@ -10,7 +10,9 @@ export const isPlain = (v: unknown): v is Plain => typeof v === "object" && v !=
 export const CHOICES = ["layout", "role", "place", "code"];
 
 /** Lists whose entries are pages or teams of the site: they can be reworded, not added or removed. */
-export const FIXED = ["businessPages", "companyPages", "legalPages", "contactPage.teams"];
+export const FIXED = ["businessPages", "companyPages", "legalPages", "contactPage.teams", "home.layout"];
+/** Of those, the ones that may still be moved and hidden. */
+export const MOVABLE = ["home.layout"];
 
 /** Lists that start empty still need an example of their entries. */
 export function samplesFor(section: keyof SiteContent, base: unknown): unknown {
@@ -33,23 +35,26 @@ export function keysOf(samples: unknown[]) {
 export const under = (samples: unknown[], key: string) => samples.filter(isPlain).map((o) => o[key]).filter((v) => v !== undefined);
 export const entries = (samples: unknown[]) => samples.filter(Array.isArray).flat();
 
-/** Returns what is wrong with a value, or nothing. */
-export function problem(value: unknown, samples: unknown[], name = "content"): string | null {
+/** Returns what is wrong with a value, or nothing. `listed` says that it is an entry of a list, so it may be hidden. */
+export function problem(value: unknown, samples: unknown[], name = "content", listed = false): string | null {
   if (!samples.length) return `${name} is not a field of this site.`;
   if (Array.isArray(value)) {
     const items = entries(samples);
     if (!samples.some(Array.isArray) || value.length > 200) return `${name} is not right.`;
     for (const item of value) {
-      const found = problem(item, items, name);
+      const found = problem(item, items, name, true);
       if (found) return found;
     }
     return null;
   }
   if (isPlain(value)) {
     const { all, required } = keysOf(samples);
-    const missing = required.find((k) => !(k in value));
+    // Logos saved before they had an id are still known by their name.
+    const missing = required.find((k) => !(k in value) && !(k === "id" && "hidden" in value));
     if (missing) return `${name} needs ${missing}.`;
+    if (value.src && "alt" in value && !String(value.alt).trim()) return "Every picture needs a description. One is missing.";
     for (const [key, v] of Object.entries(value)) {
+      if (key === "hidden" && listed && typeof v === "boolean") continue;
       const found = all.includes(key) ? problem(v, under(samples, key), key) : `${key} is not a field of this site.`;
       if (found) return found;
     }
@@ -61,7 +66,11 @@ export function problem(value: unknown, samples: unknown[], name = "content"): s
   if (CHOICES.includes(name) && !samples.includes(value)) return `${name} must be one of the offered choices.`;
   if (name === "href" && value && !/^(\/(?!\/)|https:\/\/|mailto:|tel:|#)/.test(value)) return `A link must start with /, # or https://.`;
   if (name === "src" && !value) return "A picture is missing.";
-  if (isMedia(samples) && value && !/^\/(images|brands|opening|uploads|logos(\/(certifications|community))?)\/[\w.-]+$/.test(value)) return `${name} must be a picture or film from the list.`;
+  const web = samples.some((s) => String(s).endsWith(".mp4")) && /^https:\/\/[^\s"'<>]+$/.test(value);
+  if (isMedia(samples) && value && !web && !/^\/(images|brands|opening|uploads|logos(\/(certifications|community))?)\/[\w.-]+$/.test(value)) return `${name} must be a picture or film from the list.`;
   if (name === "slug" && !/^[a-z0-9-]+$/.test(value)) return "An address (slug) uses small letters, numbers and hyphens only.";
   return null;
 }
+
+/** Fields the design does not show anywhere, so the editor does not offer them. */
+export const UNUSED = ["company.website", "home.businesses.cards.picture.caption", "home.companies.cards.picture.caption", "home.impact.picture.caption", "home.join.picture.caption"];

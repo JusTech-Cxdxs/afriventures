@@ -1,10 +1,10 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import type { Slide } from "@/content/types";
+import type { Film } from "@/content/types";
 import styles from "./Opening.module.css";
 
 type Props = {
-  film: NonNullable<Slide["film"]>;
+  film: Film;
   upright: boolean;
   /** Its slide is the one on show */
   active: boolean;
@@ -41,7 +41,11 @@ export function SlideFilm({ film, upright, active, load, away, stoodIn, onPlayin
   // Each time its slide comes, the film starts from the beginning.
   useEffect(() => {
     const el = video.current!;
-    if (!active) return el.pause();
+    if (!active) {
+      // It goes on moving while its slide fades away.
+      const later = setTimeout(() => el.pause(), 1100);
+      return () => clearTimeout(later);
+    }
     el.currentTime = 0;
     setRunning(false);
   }, [active]);
@@ -89,6 +93,11 @@ export function SlideFilm({ film, upright, active, load, away, stoodIn, onPlayin
         onPlaying(e.currentTarget.duration);
       }}
       onEnded={onEnded}
+      // The show moves on a moment before the end, while the film is still in movement.
+      onTimeUpdate={(e) => {
+        const el = e.currentTarget;
+        if (active && el.duration - el.currentTime <= 0.85) onEnded();
+      }}
     >
       {load ? (
         <>

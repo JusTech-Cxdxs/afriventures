@@ -112,3 +112,59 @@ create table if not exists cv_parts (
   at timestamptz not null default now(),
   primary key (id, part)
 );
+
+-- Fourth review: more kinds of enquiry, more roles, the news blog, large files and a record of mail.
+alter table users drop constraint if exists users_role_check;
+alter table users add constraint users_role_check check (role in ('admin', 'editor', 'member', 'hr'));
+alter table users add column if not exists last_sign_in timestamptz;
+alter table users add column if not exists totp text not null default '';
+alter table users add column if not exists totp_on boolean not null default false;
+-- A sign-in waiting for its code from the authenticator app.
+alter table sessions add column if not exists pending boolean not null default false;
+
+alter table enquiries add column if not exists kind text not null default 'other';
+alter table enquiries add column if not exists business text not null default '';
+alter table enquiries add column if not exists position text not null default '';
+alter table enquiries add column if not exists stage text not null default 'new';
+alter table enquiries add column if not exists chat text not null default '';
+-- Enquiries saved before there were kinds take theirs from the team they were sent to.
+update enquiries set kind = case team when 'careers' then 'cv' when 'media' then 'press' when 'partner' then 'partnership' when 'supplier' then 'supply' else 'buy' end where kind = 'other' and business = '' and position = '' and id <= coalesce((select (value #>> '{}')::int from settings where key = 'kinds_from'), 2147483647);
+insert into settings (key, value) select 'kinds_from', to_jsonb(coalesce(max(id), 0)) from enquiries on conflict (key) do nothing;
+alter table notes add column if not exists subject text not null default '';
+
+create table if not exists articles (
+  id serial primary key,
+  slug text not null unique,
+  -- What visitors see; empty until first published.
+  live jsonb,
+  draft jsonb,
+  publish_at timestamptz,
+  views integer not null default 0,
+  updated_at timestamptz not null default now()
+);
+
+-- Large uploads are kept in pieces; files.bytes stays empty for them.
+alter table files alter column bytes drop not null;
+alter table files add column if not exists size bigint not null default 0;
+alter table files add column if not exists alt text not null default '';
+update files set size = octet_length(bytes) where size = 0 and bytes is not null;
+create table if not exists file_parts (
+  file_id text not null,
+  part integer not null,
+  bytes bytea not null,
+  at timestamptz not null default now(),
+  primary key (file_id, part)
+);
+
+create table if not exists mail_log (
+  id serial primary key,
+  at timestamptz not null default now(),
+  recipient text not null,
+  subject text not null,
+  message jsonb not null,
+  enquiry_id integer references enquiries on delete cascade,
+  error text not null default ''
+);
+
+-- One row for each piece.
+create unique index if not exists file_parts_one on file_parts (file_id, part);

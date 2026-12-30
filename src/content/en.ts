@@ -63,7 +63,7 @@ export const en: SiteContent = {
   offices,
   // Added by the client in the admin. While empty, nothing is shown.
   jobs: { title: "Current openings", closing: "Closes", apply: "Apply", openings: [] },
-  theme: { label: "Colour mode", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
+  theme: { label: "Colour mode", appearance: "Appearance", light: "Light", dark: "Dark", system: "Same as my device", device: "Device" },
   language: { label: "Language", note: "Translated by Google. Some words may be imperfect." },
   cookies: {
     title: "Your choice on cookies",
@@ -115,13 +115,14 @@ export const en: SiteContent = {
     none: "Nothing matches “{query}”. Try one of these:",
     contact: { label: "Or ask us directly", href: "/contact" },
   },
+  // The leaf, name and tagline shown while a page arrives.
+  welcome: { show: true, seconds: "3" },
   header: {
     start: { label: "Home", href: "/" },
     about: { label: "About", href: "/about" },
     businesses: "Our Businesses",
     esg: { label: "ESG", href: "/esg" },
     careers: { label: "Careers", href: "/careers" },
-    contact: { label: "Contact", href: "/contact" },
     more: newsLinks,
     contactButton: { label: "Contact us", href: "/contact" },
     home: "Afri Ventures, home",
@@ -253,6 +254,17 @@ export const en: SiteContent = {
     line: "Touching lives across Africa through agriculture, mobility and other ventures.",
   },
   home: {
+    layout: [
+      { id: "figures", title: "Figures under the opening" },
+      { id: "businesses", title: "Our businesses" },
+      { id: "companies", title: "Our companies" },
+      { id: "brands", title: "Vehicle brands and partners" },
+      { id: "map", title: "Where we work" },
+      { id: "film", title: "Corporate film and heritage" },
+      { id: "impact", title: "Impact" },
+      { id: "news", title: "Latest news" },
+      { id: "join", title: "Work with us" },
+    ],
     opening: {
       label: "Highlights",
       controls: { slide: "Slide {n} of {total}", previous: "Previous slide", next: "Next slide" },

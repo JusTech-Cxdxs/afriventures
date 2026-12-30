@@ -11,7 +11,6 @@ import { VisitCount } from "@/components/VisitCount";
 import { getContent, locales } from "@/content";
 import { siteUrl } from "@/lib/site-url";
 import { applyTheme } from "@/lib/theme";
-import { markVisit } from "@/lib/welcome";
 import { menuPictures } from "@/lib/menu-pictures";
 import { display, text } from "../fonts";
 import "../globals.css";
@@ -42,10 +41,10 @@ export default async function Layout({ children, params }: Props & { children: R
   return (
     <html lang={locale === "en" ? "en-GB" : locale} className={`${display.variable} ${text.variable}`} data-theme="light" suppressHydrationWarning>
       <head>
-        <script dangerouslySetInnerHTML={{ __html: `(${applyTheme.toString()})();(${markVisit.toString()})()` }} />
+        <script dangerouslySetInnerHTML={{ __html: `(${applyTheme.toString()})()` }} />
       </head>
       <body id="top">
-        <Welcome name={content.company.name} tagline={content.company.tagline} />
+        {content.welcome.show ? <Welcome name={content.company.name} tagline={content.company.tagline} seconds={Number(content.welcome.seconds) || 3} /> : null}
         <NavProgress />
         <a className="visually-hidden skip" href="#main">
           {content.header.skip}

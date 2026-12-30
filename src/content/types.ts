@@ -1,3 +1,4 @@
+import type { Article as NewsArticle } from "@/lib/article";
 /** The shape of every editable word on the site. One object of this shape exists per language. */
 
 export type Link = { label: string; href: string };
@@ -9,6 +10,18 @@ export type Picture = {
   focus?: string;
   /** Never crop: signs or logos reach its edges */
   whole?: boolean;
+  /** A silent film that plays over it, on the sliders at the top of pages */
+  film?: Film;
+};
+
+/** A silent film with its phone version. */
+export type Film = {
+  wide: string;
+  phone: string;
+  /** The same film in a smaller format (HEVC), for browsers that can play it */
+  light?: { wide: string; phone: string };
+  /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
+  moving?: { avif: string; webp: string; seconds: string };
 };
 
 export type SliderLabels = {
@@ -104,7 +117,7 @@ export type ContentPage = {
 
 export type LegalPage = { slug: string; title: string; description: string; updated: string; sections: { title: string; text: string[] }[] };
 
-export type Article = { slug: string; category: string; title: string; date?: string; summary: string; text: string[]; picture: Picture; link: Link };
+export type Article = NewsArticle;
 
 type Band = { title: string; text: string };
 
@@ -123,21 +136,16 @@ export type Slide = {
   place?: "shift" | "aside";
   /** A separate still for upright screens */
   phone?: string;
-  /** `light` is the same film in a smaller format (HEVC), for browsers that can play it */
-  film?: {
-    wide: string;
-    phone: string;
-    light?: { wide: string; phone: string };
-    /** The phone film as a moving picture, for phones that hold back video, and how long it runs */
-    moving?: { avif: string; webp: string; seconds: string };
-  };
+  film?: Film;
 };
 
-export type Logo = { name: string; src: string; href: string; hidden: boolean };
+/** `id` is what pages point to, so that a logo can be renamed. */
+export type Logo = { id?: string; name: string; src: string; href: string; hidden: boolean };
 /** mark is empty where the body does not let companies use its logo. */
-export type Certification = { name: string; note: string; mark: string; href: string; hidden: boolean };
+export type Certification = { id?: string; name: string; note: string; mark: string; href: string; hidden: boolean };
 
 export type SiteContent = {
+  welcome: { show: boolean; seconds: string };
   logos: { partners: Logo[]; certifications: Certification[]; community: Logo[] };
   brands: Brand[];
   businessPages: ContentPage[];
@@ -147,12 +155,20 @@ export type SiteContent = {
     description: string;
     intro: string;
     action: string;
+    emailAction: string;
+    callAction: string;
     picture: Picture;
     teams: { id: string; who: string; text: string }[];
     form: {
       title: string;
-      team: string;
+      kind: string;
+      kinds: { buy: string; supply: string; partnership: string; cv: string; press: string; other: string };
+      business: string;
+      anyBusiness: string;
       choose: string;
+      companyRequired: string;
+      countryRequired: string;
+      position: string;
       name: string;
       email: string;
       phone: string;
@@ -191,10 +207,23 @@ export type SiteContent = {
     homeText: string;
     read: string;
     all: string;
+    by: string;
+    minutes: string;
+    share: string;
+    copy: string;
+    copied: string;
+    previous: string;
+    next: string;
+    related: string;
+    everything: string;
+    search: string;
+    none: string;
+    newer: string;
+    older: string;
     /** Newest first. While empty, News is not linked anywhere and its pages do not exist. */
     articles: Article[];
   };
-  theme: { label: string; light: string; dark: string; system: string; device: string };
+  theme: { label: string; appearance: string; light: string; dark: string; system: string; device: string };
   cookies: { title: string; text: string; accept: string; reject: string; more: Link; settings: string; customise: string; panelTitle: string; intro: string; current: { none: string; accepted: string; rejected: string }; essential: { title: string; text: string; state: string }; stats: { title: string; text: string }; decline: string; save: string; close: string };
   businessLabels: { onThisPage: string; where: string; others: string; certificates: string; email: string; gallery: string };
   slider: SliderLabels;
@@ -235,7 +264,6 @@ export type SiteContent = {
     businesses: string;
     esg: Link;
     careers: Link;
-    contact: Link;
     /** News, once there is an article */
     more: Link[];
     contactButton: Link;
@@ -259,6 +287,8 @@ export type SiteContent = {
     copyright: string;
   };
   home: {
+    /** The order of the blocks below the opening; a hidden one is left out */
+    layout: { id: string; title: string; hidden?: boolean }[];
     opening: {
       label: string;
       slides: Slide[];

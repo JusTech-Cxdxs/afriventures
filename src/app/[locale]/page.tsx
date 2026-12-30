@@ -1,7 +1,9 @@
 import { LogoLine } from "@/components/home/LogoLine";
 import { Mark } from "@/components/Marks";
 import Image from "next/image";
+import { Fragment } from "react";
 import { NewsCards } from "@/components/NewsCards";
+import { teaser } from "@/lib/article";
 import Link from "next/link";
 import { CountUp } from "@/components/home/CountUp";
 import { Film } from "@/components/home/Film";
@@ -19,11 +21,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { news, home, film, brands, slider, offices, company, logos } = await getContent((await params).locale);
   const { opening, businesses, companies, map, impact, join } = home;
 
-  return (
-    <>
-      <Opening opening={opening} />
-
-      {/* 2. Figures, on glass, over the foot of the opening */}
+  const blocks: Record<string, React.ReactNode> = {
+    figures: (
       <ul className={`wrap ${styles.figures}`}>
         {home.figures.map((f) => (
           <li key={f.label}>
@@ -34,8 +33,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </li>
         ))}
       </ul>
-
-      {/* 3. The three businesses */}
+      ),
+    businesses: (
       <section id="businesses" className={styles.band}>
         <div className={`wrap ${styles.head}`} data-reveal>
           <h2>{businesses.title}</h2>
@@ -58,8 +57,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </Rail>
       </section>
-
-      {/* 4. Our companies */}
+      ),
+    companies: (
       <section id="companies" className={`${styles.band} ${styles.forest}`}>
         <div className={`wrap ${styles.head}`} data-reveal>
           <h2>{companies.title}</h2>
@@ -84,8 +83,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </Rail>
       </section>
-
-      {/* 5. Vehicle brands, then the moving line of names */}
+      ),
+    brands: (
       <section id="brands" className={styles.band}>
         <div className="wrap" data-reveal>
           <div className={styles.head}>
@@ -101,8 +100,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           ))}
         </LogoLine>
       </section>
-
-      {/* 6. Where we work */}
+      ),
+    map: (
       <section id="where-we-work" className={`${styles.band} ${styles.night}`}>
         <div className={`wrap ${styles.head}`} data-reveal>
           <h2>{map.title}</h2>
@@ -110,8 +109,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
         <WorldMap map={map} offices={offices} email={company.email} />
       </section>
-
-      {/* 7. Film and heritage */}
+      ),
+    film: (
       <section id="film">
         <Film film={film} picture={home.film.picture}>
           <div className="wrap" data-reveal>
@@ -124,8 +123,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </Film>
       </section>
-
-      {/* 8. Impact */}
+      ),
+    impact: (
       <section id="impact" className={styles.impact}>
         <div className={styles.impactPicture}>
           <Shot picture={impact.picture} sizes="(max-aspect-ratio: 1/1) 330vw, 100vw" quality={90} />
@@ -147,9 +146,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </Link>
         </div>
       </section>
-
-      {/* 9. Careers and work with us */}
-      {news.articles.length ? (
+      ),
+    news: news.articles.length ? (
         <section id="news" className={`section ${styles.news}`}>
           <div className="wrap">
             <div className={styles.newsHead} data-reveal>
@@ -161,11 +159,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                 {news.all}
               </Link>
             </div>
-            <NewsCards news={{ ...news, articles: news.articles.slice(0, 3) }} level="h3" />
+            <NewsCards articles={news.articles.slice(0, 3).map(teaser)} read={news.read} level="h3" row />
           </div>
         </section>
-      ) : null}
-
+      ) : null,
+    join: (
       <section id="work-with-us" className={`${styles.band} ${styles.joinBand}`}>
         <div className={`wrap ${styles.join}`}>
           <div className={styles.careers} data-reveal>
@@ -196,6 +194,16 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </div>
         </div>
       </section>
+      ),
+  };
+
+  return (
+    <>
+      <Opening opening={opening} />
+
+      {home.layout.map((b) => (
+        <Fragment key={b.id}>{blocks[b.id]}</Fragment>
+      ))}
     </>
   );
 }

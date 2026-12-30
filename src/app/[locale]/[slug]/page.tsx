@@ -11,6 +11,7 @@ import { Gallery } from "@/components/slider/Gallery";
 import { builtIn, getContent } from "@/content";
 import type { ContentPage } from "@/content/types";
 import styles from "./slug.module.css";
+import { cvMonths } from "@/server/settings";
 
 type Props = { params: Promise<{ locale: string; slug: string }> };
 
@@ -56,7 +57,12 @@ export default async function Page(props: Props) {
   const { content, page, legal } = await find(props);
   const { header } = content;
   const crumbs = { label: header.breadcrumb, trail: [header.start] };
-  if (!page) return <LegalArticle page={legal!} others={content.footer.legal} crumbs={crumbs} />;
+  if (!page) {
+    // The time CVs are kept is a setting of the admin; the privacy notice states it.
+    const months = String(await cvMonths());
+    const filled = { ...legal!, sections: legal!.sections.map((s) => ({ ...s, text: s.text.map((t) => t.replaceAll("{months}", months)) })) };
+    return <LegalArticle page={filled} others={content.footer.legal} crumbs={crumbs} />;
+  }
   const labels = content.businessLabels;
   const business = content.businessPages.includes(page);
   const context = { logos: content.logos, brands: content.brands, labels, slider: content.slider };

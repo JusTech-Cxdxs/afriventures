@@ -33,8 +33,10 @@
 
 /* wide */
 .wide { padding-bottom: clamp(2rem, 4vw, 3rem); }
-.wideWords { display: grid; gap: 0 4rem; margin-bottom: 1.75rem; }
+/* Heading, then its sentence below it on the same left line, then the picture. */
+.wideWords { margin-bottom: 1.75rem; }
 .wideWords h2 { margin-bottom: 0.75rem; }
+.wideWords > div, .figureRowPlain > div { max-width: 46rem; }
 
 /* duo */
 .duo { display: grid; gap: 2.5rem; margin-top: 0.75rem; }
@@ -81,8 +83,6 @@
   .split[data-flip] { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
   .split[data-flip] > :first-child { order: 2; }
   .figureRow { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .figureRowPlain { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; align-items: center; }
-  .wideWords { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: start; }
 }
 
 /* Cards stand on their own surface, as on the homepage. */

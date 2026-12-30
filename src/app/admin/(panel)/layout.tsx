@@ -1,32 +1,65 @@
-import Image from "next/image";
 import { redirect } from "next/navigation";
-import { Nav } from "@/components/admin/Nav";
-import { credit } from "@/server/credit";
+import { Suspense } from "react";
+import { AdminShell, type Group } from "@/components/admin/AdminShell";
+import { NavProgress } from "@/components/ejo/NavProgress";
+import { Unsaved } from "@/components/admin/Unsaved";
+import { type Area, can, ROLES } from "@/lib/roles";
+import { seen } from "@/server/access";
 import { requireUser } from "@/server/auth";
-import { hasDatabase } from "@/server/db";
+import { hasDatabase, query } from "@/server/db";
+import { platform } from "@/server/platform";
 import { leave } from "./actions";
 
 export const dynamic = "force-dynamic";
 
+type Link = Group["links"][number] & { area: Area };
+const MENU: { title: string; links: Link[] }[] = [
+  {
+    title: "Work",
+    links: [
+      { area: "dashboard", href: "/admin", label: "Dashboard", icon: "dashboard" },
+      { area: "enquiries", href: "/admin/enquiries", label: "Enquiries", icon: "inbox" },
+      { area: "news", href: "/admin/news", label: "News", icon: "news" },
+      { area: "jobs", href: "/admin/jobs", label: "Job openings", icon: "careers" },
+    ],
+  },
+  {
+    title: "Website",
+    links: [
+      { area: "pages", href: "/admin/pages", label: "Pages", icon: "pages" },
+      { area: "media", href: "/admin/media", label: "Media library", icon: "image" },
+      { area: "logos", href: "/admin/logos", label: "Logos and certifications", icon: "badge" },
+      { area: "companies", href: "/admin/companies", label: "Companies and offices", icon: "building" },
+      { area: "menus", href: "/admin/menus", label: "Menus and footer", icon: "menu" },
+    ],
+  },
+  {
+    title: "Settings",
+    links: [
+      { area: "teams", href: "/admin/teams", label: "Teams and addresses", icon: "team" },
+      { area: "email", href: "/admin/email", label: "Email (SMTP)", icon: "mail" },
+      { area: "people", href: "/admin/people", label: "People", icon: "people" },
+      { area: "activity", href: "/admin/activity", label: "Activity", icon: "activity" },
+    ],
+  },
+];
+
 export default async function Layout({ children }: { children: React.ReactNode }) {
   if (!hasDatabase()) redirect("/admin/sign-in");
   const user = await requireUser();
-  const links: [string, string][] = [["/admin/enquiries", "Enquiries"], ["/admin/content", "Website content"], ["/admin/visitors", "Visitors"]];
-  if (user.role === "admin") links.push(["/admin/contacts", "Contacts"], ["/admin/email", "Email"], ["/admin/people", "People"], ["/admin/activity", "Activity"]);
+  const own = seen(user, 1);
+  const [{ count }] = await query<{ count: string }>(`select count(*) from enquiries where status = 'new' and ${own.sql}`, own.values);
+  const groups = MENU.map((g) => ({
+    title: g.title,
+    links: g.links.filter((l) => can(user, l.area)).map(({ area, ...l }) => (area === "enquiries" ? { ...l, count: Number(count) } : l)),
+  })).filter((g) => g.links.length);
   return (
-    <div className="shell">
-      <div className="side">
-        <Image src="/brand/logo.png" alt="Afri Ventures" width={186} height={44} className="onLight" />
-        <Image src="/brand/logo-on-dark.png" alt="Afri Ventures" width={186} height={44} className="onDark" />
-        <Nav links={links} />
-        <form action={leave}>
-          <button type="submit">Sign out ({user.name})</button>
-        </form>
-      </div>
-      <main className="page">
-        {children}
-        {credit() ? <p className="credit">{credit()}</p> : null}
-      </main>
-    </div>
+    <AdminShell groups={groups} user={{ name: user.name, email: user.email, role: ROLES[user.role] }} platform={platform()} enquiries={Number(count)} leave={leave}>
+      <Suspense>
+        <NavProgress />
+      </Suspense>
+      <Unsaved />
+      {children}
+    </AdminShell>
   );
 }
